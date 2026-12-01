@@ -112,6 +112,7 @@ function foot(ctx) {
   <a href="/guidance/">Guidance</a>
   <a href="/transcripts/">Transcripts</a>
 </nav>
+<section class="sources" aria-label="Where the facts come from"><h2>Where the facts come from</h2><ul>${(c.sources || []).map((x) => `<li>${esc(x.fact)}: ${x.url ? `<a href="${esc(x.url)}"${x.url.startsWith('http') ? ' rel="noopener"' : ''}>${esc(x.source)}</a>` : esc(x.source)}, ${esc(x.when)}.</li>`).join('')}</ul><p>Nothing else is claimed. Oscar has not checked these yet.</p></section>
 <p>Part of the <a href="https://padel.sport.sovereignweb.site/">Padel family</a> of sites. A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Oscar">github.com/SovereignWebsite/Site__Sport__Padel__Oscar</a>.</p>
 </footer>`;
 }
@@ -209,7 +210,7 @@ ${c.interview.map((g, i) => `<section class="qgroup" aria-labelledby="q${i}"><h2
 const MAT = [
   ['M0', 'Requested', 'partly', 'A request exists in SovereignWebsite__IaC (requests/2026-11-25__oscar/site.json) with Oscar\'s consent recorded through Dinis Cruz. A one-page design brief is drafted (docs/keeper/brief.md in this site\'s repository). Missing: design.b registering it in the request\'s design_brief field.'],
   ['M1', 'Scaffold', 'partly', 'The address, /start/, /agents/, /llms.txt and /admin/ all answer 200; the pipeline tags versions (v0.1.13 on 1 Dec) and shows the version chip; a 1200x630 share card exists; the padel hub lists Oscar on its Coaches page. Missing: an entry in design.b\'s ratings.json.'],
-  ['M2', 'First pass', 'partly', 'Real content about Oscar, from his public Instagram and from Dinis, with nothing invented. A draft banner on every page says Oscar has not yet seen the site. Missing: a source link and read date beside each claim.'],
+  ['M2', 'First pass', 'met', 'Real content about Oscar, from his public Instagram and from Dinis, with nothing invented. A draft banner on every page says Oscar has not yet seen the site, and every page lists where each fact comes from, with a link and the date it was read (his Instagram profile re-read on 1 December 2026). Met in full.'],
   ['M3', 'Five designs', 'partly', 'Five different design ideas, each rebuilding the page, with a visual chooser at /designs/. a.design reviewed rounds 1 to 3. Missing: a recorded design rating of 3 or more, and a contact sheet in the design back office.'],
   ['M4', 'Deliverable', 'not yet', 'Real imagery is now in: photos and clips of Oscar on court, served from his own vault, and a photo-led first screen. axe is clean and pages are under 8,000 px on a phone. Missing: design rating 4 signed off, and two synthetic-user runs in a row that would show it to a friend.'],
   ['M5', 'Owner-approved', 'not yet', 'Oscar has not yet seen the site, corrected the facts or picked a design. Oscar can do this: read the Interview page and answer it, and choose a design at /designs/.'],
@@ -224,7 +225,6 @@ const maturityBody = () => `<section class="maturity" aria-labelledby="mh">
 <h2>Next steps</h2>
 <ol class="mnext">
 <li>Write the one-page design brief and register the site with design.b (completes M0 and M1).</li>
-<li>Add a source link and read date to each fact (completes M2).</li>
 <li>Ask design.b for a design rating of the five designs (completes M3).</li>
 <li>Design rounds until the rating reaches 4, with synthetic-user runs (reaches M4).</li>
 </ol>

@@ -17,6 +17,9 @@ h1{line-height:1.1;margin:.2rem 0 .8rem}
 h2{line-height:1.2}
 .foot{max-width:64rem;margin:2rem auto 0;padding:1rem 1rem 2rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 .foot p{margin:.5rem 0}
+.foot .sources h2{font-size:1rem;margin:1rem 0 .3rem}
+.foot .sources ul{margin:0;padding-left:1.2rem}
+.foot .sources li{margin:.2rem 0}
 .site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
 .portrait{margin:0}
 .portrait img{border-radius:12px;width:100%}

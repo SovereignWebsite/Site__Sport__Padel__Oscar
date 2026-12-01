@@ -172,5 +172,25 @@
     "wide": "/assets/img/hero-1604-1920.webp",
     "wide_small": "/assets/img/hero-1604-960.webp",
     "tall": "/assets/img/hero-1604-portrait.webp"
-  }
+  },
+  "sources": [
+    {
+      "fact": "Padel coach and personal trainer, padel performance, 10+ years of coaching experience, and the line “Move, feel and perform better.”",
+      "source": "Oscar's public Instagram profile",
+      "url": "https://www.instagram.com/oscar.pt.padel",
+      "when": "read 1 December 2026"
+    },
+    {
+      "fact": "First name Oscar, and that he wants this site",
+      "source": "Dinis Cruz's request for the site, on Oscar's behalf",
+      "url": "https://github.com/SovereignWebsite/SovereignWebsite__IaC/blob/dev/requests/2026-11-25__oscar/site.json",
+      "when": "made 25 November 2026"
+    },
+    {
+      "fact": "Photos and clips of Oscar at Rocks Lane Chiswick",
+      "source": "Taken by Dinis Cruz with Oscar's permission",
+      "url": "/gallery/",
+      "when": "taken 1 December 2026"
+    }
+  ]
 }
