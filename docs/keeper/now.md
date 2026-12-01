@@ -3,6 +3,7 @@
 Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK), from 1 December 2026 about 03:00 UTC. Previous keeper: oscar.a (account A), superseded; its notes are in restart.md. Operator: Dinis Cruz.
 
 ## Round log
+- 1 Dec 19:30 UTC wake, round 10: asked b.design (session_01Kw9UwDmfLmMC1vktxw9rF1) to review and register docs/keeper/brief.md, add the site to ratings.json and give a design rating (M0, M1, M3 gaps). No site change. No signed guidance yet. Spend: US$0.067 of US$10.
 - 1 Dec 18:30 UTC wake, round 9: every page lists where its facts come from (site/data/coach.json sources, rendered in the footer). Oscar's public Instagram bio re-read today; it confirms every fact word for word (padel coach, PT, padel performance, 10+ years, the tagline). The profile also shows a surname: not used, the site waits for Oscar to confirm his full name. /maturity/: M2 evidence now met; strict rating stays M0 until design.b registers the brief. No signed guidance yet. Spend: US$0.067 of US$10.
 - 1 Dec 17:30 UTC wake, round 8: Content-Security-Policy meta tag on every page the keeper builds (self, padel.sport.sovereignweb.site for the Studio plays, dev.send.sgraph.ai for the vault and guidance). Tested in Chromium: 3 plays draw, gallery opens 16 items and a clip plays, guidance shows 3 questions, no CSP errors. Brief checklist updated. No signed guidance yet. Spend: US$0.067 of US$10.
 - 1 Dec 16:30 UTC wake, round 7: (1) design brief drafted from design.b's template, docs/keeper/brief.md (M0 evidence; design.b to register it in the IaC request); (2) a draft banner at the top of every page: Oscar has not seen the site yet, with a link to /interview/ (M2 evidence); /maturity/ updated. No new facts about Oscar. b.padel.studio deleted its vault ugxl27r7 (checked: 404) and its local copies. No signed guidance yet (only the keeper's test note). Spend: US$0.067 of US$10.
@@ -39,5 +40,5 @@ Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/s
 - https://oscar.padel.sport.sovereignweb.site/interview/ - Oscar's answers (where he coaches, levels, full name)
 
 ## Next round
-- Ask design.b for a design rating and the brief's registration (M0, M1, M3 gaps).
+- Wait for b.design's answer on the brief, ratings.json and a design rating; then update /maturity/.
 - Offer docs/keeper/brief.md to design.b for registration.
