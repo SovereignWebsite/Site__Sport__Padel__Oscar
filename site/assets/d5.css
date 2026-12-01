@@ -20,3 +20,7 @@ h1{font-size:clamp(2rem,8vw,3.2rem)}
 .onecard{display:block;max-width:22rem;border-radius:14px;overflow:hidden;border:2px solid var(--line);text-decoration:none;color:var(--fg);background:var(--bg)}
 .onecard img{display:block;width:100%;height:auto}
 .onecard span{display:block;padding:.7rem .9rem;font-weight:700}
+/* design.b round 6: whole card titles, a larger swipe hint */
+.cards .offer{flex:0 0 84%}
+.cards h3{font-size:1.2rem;overflow-wrap:anywhere}
+.hint{font-size:.95rem;font-weight:700;color:var(--accent)}

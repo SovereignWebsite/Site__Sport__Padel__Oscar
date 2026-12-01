@@ -57,3 +57,9 @@ main>.hero-photo{display:block;min-height:0}
 .courtmap .zone p{color:#e8eef8;font-size:.9rem;margin:0}
 .courtmap .zn{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--ball);color:#0b1f3f;font-weight:800}
 @media (max-width:560px){.courtmap .zones{grid-template-columns:1fr}.courtmap .zone{border-left:0;border-top:2px solid #fff;min-height:0}.courtmap .zone:first-child{border-top:0}}
+/* design.b round 6: the court idea on the first screen, three zones of a court */
+.minicourt{list-style:none;padding:0;margin:.2rem 0 .9rem;display:grid;grid-template-columns:repeat(3,1fr);border:2px solid #fff;border-radius:4px;background:var(--court);max-width:30rem}
+.minicourt li{padding:.35rem .4rem;border-left:2px solid #fff;color:#fff;font-size:.8rem;font-weight:700;line-height:1.2}
+.minicourt li:first-child{border-left:0}
+.minicourt span{display:inline-grid;place-items:center;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--ball);color:#0b1f3f;font-size:.75rem;margin-right:.3rem}
+@media (max-width:799px){.hero-photo picture,.hero-photo img{height:26vh}}

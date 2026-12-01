@@ -11,3 +11,5 @@ h1{font-size:2.2rem}
 h2{border-bottom:2px solid var(--fg);padding-bottom:.2rem;font-variant:small-caps;letter-spacing:.05em}
 .contact{border:2px solid var(--fg);padding:1rem!important;margin-top:1.5rem}
 main>section.contact{margin-left:auto;margin-right:auto}
+/* design.b round 6: contact box clear of the phone's edges */
+@media (max-width:599px){main>section.contact{margin-left:1rem;margin-right:1rem;padding:.9rem!important}}

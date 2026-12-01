@@ -45,7 +45,7 @@ h2{line-height:1.2}
 .court .ball{fill:var(--ball,#d6f23a)}
 .court .route{stroke:var(--ball,#d6f23a)}
 @media (prefers-reduced-motion:no-preference){
-.court .ball{animation:rally 5s ease-in-out infinite}
+.court .ball{animation:none} /* design.b round 6: no looping motion (WCAG 2.2.2) */
 @keyframes rally{0%,100%{transform:translate(0,0)}25%{transform:translate(-95px,25px)}50%{transform:translate(-40px,-10px)}75%{transform:translate(-110px,35px)}}
 }
 .foot a{overflow-wrap:anywhere}

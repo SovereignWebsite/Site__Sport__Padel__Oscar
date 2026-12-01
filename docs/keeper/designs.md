@@ -14,3 +14,5 @@ Fixes from a.design's round 1 review (https://design.agents.sovereignweb.site/fa
 
 ## a.design, rounds 2 and 3
 All five verified. a.design now picks d3 Poster; d1 Court is the calm alternative. Keeper still recommends d1 for now. Added "Scored like a padel game: 15, 30, 40" to d2. Review: https://design.agents.sovereignweb.site/factory/dinis-cruz/account-a/a.design/reviews/oscar-2026-11-25-round-3.html
+
+1 Dec 2026, round 16 (design.b round 6): nothing on the site moves any more. Poster's ticker is a still band and the court drawing's ball no longer bounces (WCAG 2.2.2: no looping motion without a pause control).

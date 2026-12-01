@@ -149,6 +149,7 @@ const HOME = {
     <p class="kicker">Padel coach and personal trainer</p>
     <h1>Oscar, padel coach</h1>
     <p class="lead">${esc(P.years_text)}. ${esc(P.tagline)}</p>
+    <ol class="minicourt" aria-label="What he offers">${c.offers.map((o, i) => `<li><span>${i + 1}</span>${esc(o.title)}</li>`).join('')}</ol>
     <p class="hero-actions">${igBtn()} <a class="btn ghost" href="/gallery/">Photos and video</a></p>
     <p class="hero-credit">${esc(photo.credit)}</p>
   </div>
@@ -183,7 +184,7 @@ ${playsBand('board', 'Tactics board')}
     <p class="cover-credit">${esc(photo.credit)}</p>
   </div>
 </section>
-<div class="ticker" aria-hidden="true"><span>${c.offers.map((o) => esc(o.title)).join(' &middot; ')} &middot; ${c.offers.map((o) => esc(o.title)).join(' &middot; ')} &middot; </span></div>
+<div class="ticker" aria-hidden="true"><span>${c.offers.map((o) => esc(o.title)).join(' &middot; ')}</span></div>
 ${photosBand('wall', 'On court', 'Fourteen photos and two short clips, Rocks Lane Chiswick.')}
 <section id="offer"><h2>On the bill</h2><ul class="offers">${offerItems('li', (o) => `<strong>${esc(o.title)}</strong><span>${esc(o.text)}</span>`)}</ul></section>
 <section id="about"><h2>About</h2>${ABOUT[3]}</section>
