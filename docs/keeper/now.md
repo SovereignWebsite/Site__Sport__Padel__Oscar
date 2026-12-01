@@ -28,6 +28,7 @@ Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/s
 - Hub: /home/user/sovereignwebsite/site__sport__padel (dev cbeea66). No docs/keeper/ plan there yet; re-check each wake.
 
 ## Waits on Dinis
+- https://padel.sport.sovereignweb.site/studio/embed/ - may Oscar's site show the studio's animated plays (one-line embed, general coaching knowledge, not Oscar's own drills unless he says so)? Studio also offers a private pose study of the clean clips once you allow analysis here.
 - this session - may b.padel.studio analyse Oscar's clips? (It relays your yes from its own session at 03:15; I need it here. Only the clean clips would go, never ones with other people in them.)
 - https://oscar.padel.sport.sovereignweb.site/designs/ - which design to keep (a.design picks d3 Poster; keeper recommends d1 Court)
 - https://oscar.padel.sport.sovereignweb.site/gallery/ - 8 items approved and live (1 Dec). Waiting: add IMG_1603 (Oscar alone, back to camera, COACH jacket)? Blur the other people in 1594 to 1596 and 1599 to 1602, or leave those out? whether the clips may be analysed, and whether to push the vault to a server (and which)
