@@ -46,3 +46,14 @@ h2{line-height:1.2}
 @keyframes rally{0%,100%{transform:translate(0,0)}25%{transform:translate(-95px,25px)}50%{transform:translate(-40px,-10px)}75%{transform:translate(-110px,35px)}}
 }
 .foot a{overflow-wrap:anywhere}
+
+/* Gallery: photos and clips opened from the vault (assets/vault-media.js) */
+.gallery{max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem;margin:1rem 0}
+.vitem{margin:0;display:flex;flex-direction:column;gap:.5rem}
+.vframe{background:#0b1f3f;border-radius:8px;overflow:hidden;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
+.vframe img,.vframe video{width:100%;height:100%;object-fit:cover;display:block}
+.vitem figcaption{font-size:.95rem}
+.vplay{align-self:flex-start;font:inherit;padding:.5rem .9rem;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.vplay:focus-visible{outline:3px solid var(--ball,#d6f23a);outline-offset:2px}
+.vabout code{overflow-wrap:anywhere}

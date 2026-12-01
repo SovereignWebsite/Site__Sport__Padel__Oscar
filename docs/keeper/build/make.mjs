@@ -192,14 +192,23 @@ const interviewBody = () => `<h1>Interview questions for Oscar</h1>
 <p>Not on the site yet: ${c.not_yet.join(', ')}.</p>
 ${c.interview.map((g, i) => `<section class="qgroup" aria-labelledby="q${i}"><h2 id="q${i}">${i + 1}. ${esc(g.title)}</h2><ul>${g.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul></section>`).join('\n')}`;
 
+const V = c.media_vault;
+const galleryBody = () => `<section class="gallery" aria-labelledby="gh" data-vault-server="${V.server}" data-vault-id="${V.vault_id}" data-vault-read-key="${V.read_key}" data-vault-refs="${V.refs.join(' ')}">
+<h1 id="gh">Photos and video</h1>
+<p>${esc(V.credit)}</p>
+<p class="vstatus" role="status">These photos open from Oscar's vault and need JavaScript.</p>
+<div class="vgrid"></div>
+<details class="vabout"><summary>Where these photos are kept</summary><p>${esc(V.about)}</p><p>Vault <code>${V.vault_id}</code> on <code>${V.server.replace('https://', '')}</code>.</p></details>
+</section>`;
+
 function page(ctx, kind) {
-  const home = kind === 'home';
-  const url = home ? ctx.base : `${ctx.base}interview/`;
-  const title = home ? S.name : `Interview questions: ${S.name}`;
-  const desc = home ? S.description : 'The questions to ask Oscar so that he can extend this site: where he coaches, levels, prices, availability, achievements, fundraising, photos and contact.';
+  const home = kind === 'home', gal = kind === 'gallery';
+  const url = home ? ctx.base : gal ? `${ctx.base}gallery/` : `${ctx.base}interview/`;
+  const title = home ? S.name : gal ? `Photos and video: ${S.name}` : `Interview questions: ${S.name}`;
+  const desc = home ? S.description : gal ? 'Photos and short clips of Oscar on court, served from his own encrypted vault.' : 'The questions to ask Oscar so that he can extend this site: where he coaches, levels, prices, availability, achievements, fundraising, photos and contact.';
   const hdr = `<header class="hd"><a class="brand" href="${ctx.base}">Oscar, padel coach</a>
-  <nav aria-label="This site"><a href="${path(ctx, '#offer')}">What Oscar offers</a><a href="${path(ctx, '#contact')}">Get in touch</a></nav></header>`;
-  const main = home ? HOME[ctx.n]() : `<section class="interview">${interviewBody()}</section>`;
+  <nav aria-label="This site"><a href="${path(ctx, '#offer')}">What Oscar offers</a><a href="/gallery/">Photos and video</a><a href="${path(ctx, '#contact')}">Get in touch</a></nav></header>`;
+  const main = home ? HOME[ctx.n]() : gal ? galleryBody() : `<section class="interview">${interviewBody()}</section>`;
   return `${head(ctx, { title, desc, url })}
 <body class="d${ctx.n}">
 <a class="skip" href="#main">Skip to content</a>
@@ -208,7 +217,7 @@ ${hdr}
 <main id="main">
 ${main}
 </main>
-${foot(ctx)}
+${foot(ctx)}${gal ? '\n<script src="/assets/vault-media.js" defer></script>' : ''}
 </body>
 </html>
 `;
@@ -222,6 +231,7 @@ for (const d of DESIGNS) {
   const root = live ? 'site' : `site/d/${d.n}`;
   write(`${root}/index.html`, page(ctx, 'home'));
   write(`${root}/interview/index.html`, page(ctx, 'interview'));
+  if (live) write(`${root}/gallery/index.html`, page(ctx, 'gallery'));
 }
 
 // /designs/ : the five side by side, the table, the recommendations, the pick, how to choose, the rounds.

@@ -14,13 +14,19 @@ Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/s
 - Only web-sized copies under 500 KB, of items Dinis approves, go into the repository. Nothing new about Oscar is published before Dinis approves the exact version.
 - Clips are offered to b.padel.studio for analysis only once Dinis says they may be analysed.
 
+## Site media vault (public)
+- Vault oscar-site-media, id w43u4qmw, on https://dev.send.sgraph.ai (created and pushed with SG_SEND_ACCESS_TOKEN, 1 Dec 2026). Holds only web copies: 6 photos with their moving clips (IMG_1604 to 1609) and 2 clips (IMG_1597, 1598), no metadata, no sound, plus gallery.json.
+- The READ key is public on purpose, in site/data/coach.json (media_vault) and on /gallery/. The vault key (write) is in this session only (~/.sw-secret), never in git.
+- /gallery/ fetches the encrypted objects from the server and decrypts them in the browser (site/assets/vault-media.js, adapted from IaC seed/gate-template/site/open.js). To add or change items: edit the vault, update gallery.json, sgit commit, sgit push; the site picks up the newest commit with no rebuild.
+- Held back from the public vault: IMG_1594, 1595, 1596, 1599 (other people in shot) and 1600 to 1603 (club name on banners). They stay in the private vault oscar-media.
+
 ## Reference repositories (read only, cloned 1 Dec 2026)
 - Template: /home/user/sovereignwebsite/site__template__sport__padel-coach (9b6833c). Fictional coach, AI-made photos: borrow layout, fonts and structure only, never its images.
 - Hub: /home/user/sovereignwebsite/site__sport__padel (dev cbeea66). No docs/keeper/ plan there yet; re-check each wake.
 
 ## Waits on Dinis
 - https://oscar.padel.sport.sovereignweb.site/designs/ - which design to keep (a.design picks d3 Poster; keeper recommends d1 Court)
-- this session - which of the 29 items may go on the site, whether the clips may be analysed, and whether to push the vault to a server (and which)
+- https://oscar.padel.sport.sovereignweb.site/gallery/ - yes to the 8 items (held until then); and whether the held-back items may go on with blurring, whether the clips may be analysed, and whether to push the vault to a server (and which)
 - https://oscar.padel.sport.sovereignweb.site/interview/ - Oscar's answers (where he coaches, levels, full name, other people's agreement)
 
 ## Next round

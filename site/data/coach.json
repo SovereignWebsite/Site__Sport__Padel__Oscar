@@ -145,5 +145,16 @@
   "theme": {
     "court": "#1b4f9c",
     "ball": "#d6f23a"
+  },
+  "media_vault": {
+    "server": "https://dev.send.sgraph.ai",
+    "vault_id": "w43u4qmw",
+    "read_key": "82ac0c22791eb83afd90a7d7164063b7a29da21190bc8c6b5a061ccb3b4be562",
+    "refs": [
+      "ref-pid-muw-46c5547be70f",
+      "ref-pid-snw-ba2a916d2a5c"
+    ],
+    "about": "Oscar's photos and clips live in a public sgit vault on SG Send, not in this repository. The read key is public on purpose: it opens the vault for reading only. The write key stays with the keeper.",
+    "credit": "Photos and clips taken by Dinis Cruz with Oscar's permission, 1 December 2026. Web copies, no location data, no sound."
   }
 }
