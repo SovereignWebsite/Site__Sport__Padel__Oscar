@@ -152,6 +152,7 @@ const HOME = {
     <li><span class="big">${c.offers.length}</span><span>things he offers, below</span></li>
   </ul>
   <p>${igBtn()}</p>
+  <figure class="lead-photo screen"><img src="/assets/img/court-1606-800.webp" width="600" height="800" alt="Oscar on court at Rocks Lane Chiswick, racket raised in his right hand."></figure>
 </section>
 <section id="offer"><h2>The score</h2><p class="note">Scored like a padel game: 15, 30, 40.</p><ol class="offers">${offerItems('li', (o, i) => `<span class="num">${['15', '30', '40'][i] || i + 1}</span><span><strong>${esc(o.title)}</strong><br>${esc(o.text)}</span>`)}</ol></section>
 <section id="about"><h2>About Oscar</h2>${aboutText}${portrait('small')}</section>
@@ -175,6 +176,7 @@ const HOME = {
   <p class="lead">${esc(P.role)}, with ${esc(P.years_text)}. ${esc(P.tagline)}</p>
   <p>${esc(c.contact.text)}</p>
   <p>${igBtn()}</p>
+  <figure class="lead-photo plate"><img src="/assets/img/court-1607-800.webp" width="600" height="800" alt="Oscar on court at Rocks Lane Chiswick, holding his racket up at chest height."></figure>
 </section>
 <section id="offer"><h2>What Oscar offers</h2><dl class="offers">${c.offers.map((o) => `<dt>${esc(o.title)}</dt><dd>${esc(o.text)}</dd>`).join('')}</dl></section>
 <section id="about"><h2>About Oscar</h2>${aboutText}${portrait('small')}</section>
@@ -184,6 +186,7 @@ const HOME = {
   <p class="kicker">Padel coach and personal trainer</p>
   <h1>Oscar, padel coach</h1>
   <p class="lead">${esc(P.years_text)}. ${esc(P.tagline)}</p>
+  <figure class="lead-photo card"><img src="/assets/img/court-1609-800.webp" width="600" height="800" alt="Oscar on court at Rocks Lane Chiswick, racket raised above his shoulder."></figure>
 </section>
 <section id="offer" aria-labelledby="offer-h"><h2 id="offer-h">What Oscar offers <span class="hint">Swipe for more</span></h2>
   <ul class="cards" tabindex="0" aria-label="Services, scroll sideways">${offerItems('li', (o, i) => `${court('mini', ROUTES[i % 3])}<span class="step">${i + 1} of ${c.offers.length}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>`)}</ul>
