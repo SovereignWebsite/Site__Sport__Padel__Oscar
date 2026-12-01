@@ -3,7 +3,7 @@
 Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK), from 1 December 2026 about 03:00 UTC. Previous keeper: oscar.a (account A), superseded; its notes are in restart.md. Operator: Dinis Cruz.
 
 ## Round log
-- 1 Dec 03:27 UTC wake: live /gallery/ checked in Chromium (8 items open from the vault, clips play, no errors). Home (d1) now has a "Photos and video" band linking to /gallery/ (text only, no new media). Closer look at IMG_1600 to 1603: 1600 and 1601 show a man behind the glass, 1602 a player on the far court; only 1603 is Oscar alone. Spend: US$0 of US$10.
+- 1 Dec 03:27 UTC wake: live /gallery/ checked in Chromium (8 items open from the vault, clips play, no errors). Home (d1) now has a "Photos and video" band linking to /gallery/ (text only, no new media). Closer look at IMG_1600 to 1603: 1600 and 1601 show a man behind the glass, 1602 a player on the far court; only 1603 is Oscar alone. Spend: US$0 of US$10. 03:31: b.padel.studio asked for the clips; I replied with facts about the footage and am waiting for Dinis's word here before sharing anything.
 
 ## State (1 Dec 2026)
 - Own key published: site/keys/b.site.oscar.json (signing sha256:56e032595f02dff6). Every commit signed with it.
@@ -28,6 +28,7 @@ Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/s
 - Hub: /home/user/sovereignwebsite/site__sport__padel (dev cbeea66). No docs/keeper/ plan there yet; re-check each wake.
 
 ## Waits on Dinis
+- this session - may b.padel.studio analyse Oscar's clips? (It relays your yes from its own session at 03:15; I need it here. Only the clean clips would go, never ones with other people in them.)
 - https://oscar.padel.sport.sovereignweb.site/designs/ - which design to keep (a.design picks d3 Poster; keeper recommends d1 Court)
 - https://oscar.padel.sport.sovereignweb.site/gallery/ - 8 items approved and live (1 Dec). Waiting: add IMG_1603 (Oscar alone, back to camera, COACH jacket)? Blur the other people in 1594 to 1596 and 1599 to 1602, or leave those out? whether the clips may be analysed, and whether to push the vault to a server (and which)
 - https://oscar.padel.sport.sovereignweb.site/interview/ - Oscar's answers (where he coaches, levels, full name, other people's agreement)
