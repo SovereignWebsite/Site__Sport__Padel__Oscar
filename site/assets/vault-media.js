@@ -86,7 +86,7 @@
     const cap = document.createElement('figcaption');
     cap.textContent = item.alt;
     fig.append(cap);
-    const still = item.kind === 'live' ? item.photo : item.poster;
+    const still = item.poster || item.photo;
     url(still).then(async (src) => {
       const img = document.createElement('img');
       img.src = src; img.alt = item.alt; img.width = item.width; img.height = item.height; img.loading = 'lazy';

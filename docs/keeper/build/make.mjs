@@ -108,8 +108,10 @@ function foot(ctx) {
   <a href="/policy/">How this site is governed</a>
   <a href="/designs/">Designs</a>
   <a href="/maturity/">Design maturity</a>
+  <a href="/guidance/">Guidance</a>
+  <a href="/transcripts/">Transcripts</a>
 </nav>
-<p>A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Oscar">github.com/SovereignWebsite/Site__Sport__Padel__Oscar</a>.</p>
+<p>Part of the <a href="https://padel.sport.sovereignweb.site/">Padel family</a> of sites. A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Oscar">github.com/SovereignWebsite/Site__Sport__Padel__Oscar</a>.</p>
 </footer>`;
 }
 
@@ -142,7 +144,7 @@ const HOME = {
 <div class="strip">${court()}</div>
 <section id="offer" class="band"><h2>What Oscar offers</h2><ul class="offers">${offerItems()}</ul></section>
 <section id="about" class="band"><h2>About Oscar</h2>${aboutText}</section>
-<section id="photos" class="band"><h2>Photos and video</h2><p>Oscar on court at Rocks Lane Chiswick: six photos and two short clips.</p><p><a href="/gallery/">See the photos and video</a></p></section>
+<section id="photos" class="band"><h2>Photos and video</h2><p>Oscar on court at Rocks Lane Chiswick: fourteen photos and two short clips.</p><p><a href="/gallery/">See the photos and video</a></p></section>
 <section id="contact" class="band contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   2: () => `<section class="top">
@@ -232,6 +234,53 @@ const maturityBody = () => `<section class="maturity" aria-labelledby="mh">
 <p class="credit">Model: docs/maturity.md in SovereignWebsite/site__agents__design (first draft, 23 November 2026).</p>
 </section>`;
 
+
+const guidanceBody = () => `<section id="guidance" class="guidance" aria-labelledby="gh2">
+<h1 id="gh2">Guidance for the keeper</h1>
+<p class="lead">For Dinis Cruz: answer the open questions about this site here, and add a note. Your answers are signed with a key made in this browser and sent to the site's keeper, which acts on them at its next wake.</p>
+<p class="g-noscript">This page needs JavaScript.</p>
+<div class="g-register"><h2>1. Register this browser</h2>
+<p>This makes a key pair in this browser. The private half never leaves it. Afterwards, tell the keeper the fingerprint once, so it knows the key is yours.</p>
+<form><label for="g-who">Your name</label> <input id="g-who" autocomplete="name" required> <button class="btn" type="submit">Make my key</button></form></div>
+<div class="g-key" hidden><h2>Your key</h2><p>Registered as <strong class="g-name"></strong>. Fingerprint: <code class="g-fp"></code></p><p><button class="linkish g-forget" type="button">Forget this key on this device</button></p></div>
+<div class="g-form" hidden><h2>2. Answer and send</h2>
+<div class="g-decisions"></div>
+<label for="g-note">A note for the keeper (optional)</label>
+<textarea id="g-note" rows="4"></textarea>
+<label for="g-token">Your SG Send access token, to send it now (kept in memory only, never stored)</label>
+<input id="g-token" type="password" autocomplete="off" spellcheck="false">
+<p class="g-actions"><button class="btn g-send" type="button">Sign and send</button> <button class="btn ghost-dark g-copy" type="button">Sign and copy instead</button></p>
+<textarea id="g-out" rows="6" readonly hidden aria-label="Signed note"></textarea></div>
+<p class="g-status" role="status"></p>
+<details class="vabout"><summary>How this works</summary><p>The key is ECDSA P-256, made with the browser's own WebCrypto and kept in this browser's IndexedDB; its private half cannot be exported. A signed note is sent to SG Send (dev.send.sgraph.ai) as an encrypted transfer named oscar-guidance-0001, -0002 and so on. The keeper reads them in order and acts only on notes whose signature matches a key Dinis has confirmed in the keeper's own session. Anyone could send a note; only a confirmed key's note is acted on. No cookies and no tracking.</p></details>
+</section>`;
+
+
+const PLAYS = [['lob-to-take-net', 'chalk', 'top', 'Lob to take the net'], ['bandeja-and-recovery', 'broadcast', 'behind', 'Bandeja and recovery'], ['back-glass-defence', 'chalk', 'top', 'Back-glass defence']];
+const playsBody = () => `<section class="plays" aria-labelledby="ph">
+<h1 id="ph">Padel plays</h1>
+<p class="lead">Animated plays from the Padel Studio, part of the Padel family. Press play on any of them.</p>
+<p class="note">These show general padel coaching from the Studio's library, not drills of Oscar's own. Message Oscar on Instagram to work on them with him.</p>
+${PLAYS.map(([id, theme, view, name]) => `<h2>${name}</h2><div data-padel-play="${id}" data-theme="${theme}" data-view="${view}"></div>`).join('\n')}
+<p class="credit">Plays and player by the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a>.</p>
+</section>`;
+const transcriptsBody = () => `<section class="transcripts" aria-labelledby="th">
+<h1 id="th">Transcripts of the clips</h1>
+<p class="lead">How the words spoken in the clips of Oscar are turned into text with an AI model, step by step.</p>
+<p class="mstat"><strong>The transcripts themselves are not shown yet.</strong> They are words spoken on court, so they appear here only after Dinis Cruz approves the exact text. Until then they are kept as a private draft in Oscar's encrypted vault.</p>
+<h2>How it was done</h2>
+<ol>
+<li>The sound was taken from each of the 16 original clips (1 December 2026) with ffmpeg, as 16 kHz mono audio. The originals stay in the private vault.</li>
+<li>Each clip's sound was sent to the model <code>google/gemini-3.8-flash</code> through OpenRouter, with one instruction: write down any speech word for word, mark unclear words, and say so when there is no clear speech.</li>
+<li>Every call was logged before it was made, in the site's spend log (docs/keeper/spend.json in the repository).</li>
+<li>The draft goes to Dinis for checking: who is speaking, and whether the names of other people must come out.</li>
+</ol>
+<h2>What it cost</h2>
+<p>16 calls, US$0.067 in total, for about 50 seconds of sound.</p>
+<h2>What the model found</h2>
+<p>Four of the 16 clips have no clear speech. The rest are short calls on court, a few words each, mostly in English and, in one clip, Italian.</p>
+</section>`;
+
 const V = c.media_vault;
 const galleryBody = () => `<section class="gallery" aria-labelledby="gh" data-vault-server="${V.server}" data-vault-id="${V.vault_id}" data-vault-read-key="${V.read_key}" data-vault-refs="${V.refs.join(' ')}">
 <h1 id="gh">Photos and video</h1>
@@ -242,13 +291,13 @@ const galleryBody = () => `<section class="gallery" aria-labelledby="gh" data-va
 </section>`;
 
 function page(ctx, kind) {
-  const home = kind === 'home', gal = kind === 'gallery', mat = kind === 'maturity';
-  const url = home ? ctx.base : gal ? `${ctx.base}gallery/` : mat ? `${ctx.base}maturity/` : `${ctx.base}interview/`;
-  const title = home ? S.name : gal ? `Photos and video: ${S.name}` : mat ? `Design maturity: ${S.name}` : `Interview questions: ${S.name}`;
-  const desc = home ? S.description : gal ? 'Photos and short clips of Oscar on court, served from his own encrypted vault.' : mat ? 'Where this site stands on the design maturity model, M0 to M8, with the evidence and the next steps.' : 'The questions to ask Oscar so that he can extend this site: where he coaches, levels, prices, availability, achievements, fundraising, photos and contact.';
-  const hdr = `<header class="hd"><a class="brand" href="${ctx.base}">Oscar, padel coach</a>
-  <nav aria-label="This site"><a href="${path(ctx, '#offer')}">What Oscar offers</a><a href="/gallery/">Photos and video</a><a href="${path(ctx, '#contact')}">Get in touch</a></nav></header>`;
-  const main = home ? HOME[ctx.n]() : gal ? galleryBody() : mat ? maturityBody() : `<section class="interview">${interviewBody()}</section>`;
+  const home = kind === 'home', gal = kind === 'gallery', mat = kind === 'maturity', gui = kind === 'guidance', ply = kind === 'plays', trn = kind === 'transcripts';
+  const url = home ? ctx.base : gal ? `${ctx.base}gallery/` : mat ? `${ctx.base}maturity/` : gui ? `${ctx.base}guidance/` : ply ? `${ctx.base}plays/` : trn ? `${ctx.base}transcripts/` : `${ctx.base}interview/`;
+  const title = home ? S.name : gal ? `Photos and video: ${S.name}` : mat ? `Design maturity: ${S.name}` : gui ? `Guidance: ${S.name}` : ply ? `Padel plays: ${S.name}` : trn ? `Transcripts: ${S.name}` : `Interview questions: ${S.name}`;
+  const desc = home ? S.description : gal ? 'Photos and short clips of Oscar on court, served from his own encrypted vault.' : mat ? 'Where this site stands on the design maturity model, M0 to M8, with the evidence and the next steps.' : gui ? 'Where Dinis Cruz answers open questions about this site and leaves signed notes for its keeper.' : ply ? 'Animated padel plays from the Padel Studio, part of the Padel family.' : trn ? 'How the words in the clips of Oscar are transcribed with an AI model: the steps, the model and the cost.' : 'The questions to ask Oscar so that he can extend this site: where he coaches, levels, prices, availability, achievements, fundraising, photos and contact.';
+  const hdr = `<header class="hd"><p class="padel-family"><a href="https://padel.sport.sovereignweb.site/">Part of the Padel family</a> <a class="ask" href="/guidance/">Ask for guidance</a></p><a class="brand" href="${ctx.base}">Oscar, padel coach</a>
+  <nav aria-label="This site"><a href="${path(ctx, '#offer')}">What Oscar offers</a><a href="/gallery/">Photos and video</a><a href="/plays/">Plays</a><a href="${path(ctx, '#contact')}">Get in touch</a></nav></header>`;
+  const main = home ? HOME[ctx.n]() : gal ? galleryBody() : mat ? maturityBody() : gui ? guidanceBody() : ply ? playsBody() : trn ? transcriptsBody() : `<section class="interview">${interviewBody()}</section>`;
   return `${head(ctx, { title, desc, url })}
 <body class="d${ctx.n}">
 <a class="skip" href="#main">Skip to content</a>
@@ -257,7 +306,7 @@ ${hdr}
 <main id="main">
 ${main}
 </main>
-${foot(ctx)}${gal ? '\n<script src="/assets/vault-media.js" defer></script>' : ''}
+${foot(ctx)}${gal ? '\n<script src="/assets/vault-media.js" defer></script>' : ''}${gui ? '\n<script src="/assets/guidance.js" defer></script>' : ''}${ply ? '\n<script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>' : ''}
 </body>
 </html>
 `;
@@ -271,7 +320,7 @@ for (const d of DESIGNS) {
   const root = live ? 'site' : `site/d/${d.n}`;
   write(`${root}/index.html`, page(ctx, 'home'));
   write(`${root}/interview/index.html`, page(ctx, 'interview'));
-  if (live) { write(`${root}/gallery/index.html`, page(ctx, 'gallery')); write(`${root}/maturity/index.html`, page(ctx, 'maturity')); }
+  if (live) { write(`${root}/gallery/index.html`, page(ctx, 'gallery')); write(`${root}/maturity/index.html`, page(ctx, 'maturity')); write(`${root}/guidance/index.html`, page(ctx, 'guidance')); write(`${root}/plays/index.html`, page(ctx, 'plays')); write(`${root}/transcripts/index.html`, page(ctx, 'transcripts')); }
 }
 
 // /designs/ : the five side by side, the table, the recommendations, the pick, how to choose, the rounds.

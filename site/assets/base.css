@@ -75,3 +75,24 @@ h2{line-height:1.2}
 .lead-photo.plate img{border-radius:0;max-height:60vh}
 .lead-photo.card img{border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 @media (min-width:800px){.lead-photo{max-width:28rem}}
+
+/* Guidance page */
+.guidance label{display:block;font-weight:600;margin:.8rem 0 .3rem}
+.guidance input:not([type=radio]),.guidance textarea{width:100%;max-width:36rem;font:inherit;padding:.6rem;border:2px solid var(--line,#99a);border-radius:8px;background:var(--bg,#fff);color:inherit}
+.guidance .g-dec{border:1px solid var(--line,#ccd);border-radius:10px;padding:.6rem 1rem;margin:.8rem 0;max-width:40rem}
+.guidance .g-dec legend{font-weight:700;padding:0 .3rem}
+.guidance .g-dec label{font-weight:400;display:block;margin:.35rem 0;min-height:24px}
+.guidance .g-ctx{margin:.2rem 0;color:var(--muted,#556)}
+.guidance .g-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.guidance .g-fp{font-size:1.1rem;letter-spacing:.05em}
+.guidance .g-status.bad{color:#b00020}
+.btn.ghost-dark{background:transparent;color:var(--fg,#111);border:2px solid currentColor}
+.linkish{background:none;border:0;padding:0;color:var(--accent,#0b5fd0);text-decoration:underline;font:inherit;cursor:pointer}
+button.btn{border:0;cursor:pointer;font:inherit}
+
+/* Padel family link inside the header (Dinis, 1 Dec: "this is like part of the Padel family") */
+.hd{flex-wrap:wrap}
+.padel-family{flex:1 0 100%;margin:0 0 .4rem;display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:space-between;align-items:center;font-size:.85rem}
+.padel-family a{color:inherit;text-underline-offset:3px}
+.padel-family a.ask{color:#0b1f3f;background:#d6f23a;padding:.25rem .8rem;border-radius:999px;font-weight:700;text-decoration:none}
+.padel-family a:focus-visible{outline:3px solid currentColor;outline-offset:2px}

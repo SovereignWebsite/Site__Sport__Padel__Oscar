@@ -1,5 +1,150 @@
 {
  "about": "OpenRouter calls by the keeper, each logged here before it is made. Budget for 1 December 2026: US$10.",
  "budget_usd": 10,
- "calls": []
+ "calls": [
+  {
+   "at": "2026-12-01T15:25:02Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1594 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.0012852675,
+   "tokens": 427
+  },
+  {
+   "at": "2026-12-01T15:25:07Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1595 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.00075438,
+   "tokens": 296
+  },
+  {
+   "at": "2026-12-01T15:25:11Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1596 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.001400355,
+   "tokens": 542
+  },
+  {
+   "at": "2026-12-01T15:25:22Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1597 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.0126870975,
+   "tokens": 3727
+  },
+  {
+   "at": "2026-12-01T15:25:53Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1598 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.0016802775,
+   "tokens": 603
+  },
+  {
+   "at": "2026-12-01T15:25:59Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1599 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.0060521175,
+   "tokens": 1715
+  },
+  {
+   "at": "2026-12-01T15:26:16Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1600 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.0050631075,
+   "tokens": 1471
+  },
+  {
+   "at": "2026-12-01T15:26:30Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1601 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.0039775725,
+   "tokens": 1177
+  },
+  {
+   "at": "2026-12-01T15:26:41Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1602 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.002573505,
+   "tokens": 790
+  },
+  {
+   "at": "2026-12-01T15:26:48Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1603 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.0018614475,
+   "tokens": 583
+  },
+  {
+   "at": "2026-12-01T15:26:53Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1604 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.00329373,
+   "tokens": 992
+  },
+  {
+   "at": "2026-12-01T15:27:01Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1605 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.0048626325,
+   "tokens": 1413
+  },
+  {
+   "at": "2026-12-01T15:27:14Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1606 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.0010016325,
+   "tokens": 373
+  },
+  {
+   "at": "2026-12-01T15:27:17Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1607 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.012796245,
+   "tokens": 3550
+  },
+  {
+   "at": "2026-12-01T15:27:52Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1608 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.0020530125,
+   "tokens": 653
+  },
+  {
+   "at": "2026-12-01T15:27:57Z",
+   "model": "google/gemini-3.8-flash",
+   "purpose": "transcribe IMG_1609 audio (Dinis approved, 1 Dec)",
+   "estimate_usd": 0.002,
+   "status": "done",
+   "cost_usd": 0.0057239325,
+   "tokens": 1629
+  }
+ ]
 }

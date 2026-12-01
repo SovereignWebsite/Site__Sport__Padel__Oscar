@@ -1,0 +1,52 @@
+{
+ "about": "Open decisions for Dinis Cruz, answered on /guidance/ and signed with his browser key. Kept by b.site.oscar. Nothing new about Oscar is published until Dinis answers here or in the keeper's session.",
+ "open": [
+  {
+   "id": "design-pick",
+   "question": "Which design should the live site use?",
+   "options": [
+    "1 Court",
+    "2 Scoreboard",
+    "3 Poster",
+    "4 Plain page",
+    "5 Drill cards"
+   ]
+  },
+  {
+   "id": "transcripts",
+   "question": "Oscar's transcripts, once drafted: publish them as drafted?",
+   "context": "The keeper will post the exact text here and in its session first.",
+   "options": [
+    "Publish as drafted",
+    "Hold them"
+   ]
+  }
+ ],
+ "answered": [
+  {
+   "id": "transcribe",
+   "answer": "Yes",
+   "by": "Dinis Cruz, in the keeper's session, 1 Dec 2026 ~15:30 UTC"
+  },
+  {
+   "id": "studio-analysis",
+   "answer": "Yes",
+   "by": "Dinis Cruz, in the keeper's session, 1 Dec 2026 ~15:30 UTC"
+  },
+  {
+   "id": "studio-plays",
+   "answer": "Yes",
+   "by": "Dinis Cruz, in the keeper's session, 1 Dec 2026 ~15:30 UTC"
+  },
+  {
+   "id": "img-1603",
+   "answer": "Add it",
+   "by": "Dinis Cruz, in the keeper's session, 1 Dec 2026 ~15:30 UTC"
+  },
+  {
+   "id": "seven-photos",
+   "answer": "Blur the other people and add them",
+   "by": "Dinis Cruz, in the keeper's session, 1 Dec 2026 ~15:30 UTC"
+  }
+ ]
+}
