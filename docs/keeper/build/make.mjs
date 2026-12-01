@@ -39,7 +39,7 @@ function head(ctx, { title, desc, url }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script src="/assets/menus.js" defer></script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://padel.sport.sovereignweb.site; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://dev.send.sgraph.ai; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://padel.sport.sovereignweb.site; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://padel.sport.sovereignweb.site; media-src 'self' blob: https://padel.sport.sovereignweb.site; connect-src 'self' https://dev.send.sgraph.ai https://padel.sport.sovereignweb.site; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${ctx.live ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:type" content="website">
@@ -281,7 +281,16 @@ const playsBody = () => `<section class="plays" aria-labelledby="ph">
 <h1 id="ph">Padel plays</h1>
 <p class="lead">Animated plays from the Padel Studio, part of the Padel family. Press play on any of them.</p>
 <p class="note">These show general padel coaching from the Studio's library, not drills of Oscar's own. Message Oscar on Instagram to work on them with him.</p>
-${PLAYS.map(([id, theme, view, name]) => `<h2>${name}</h2><div data-padel-play="${id}" data-theme="${theme}" data-view="${view}"></div>`).join('\n')}
+${PLAYS.map(([id, theme, view, name]) => `<h2>${name}</h2><div data-padel-play="${id}" data-theme="${theme}" data-view="${view}" data-figures="on"></div>`).join('\n')}
+<h2>A guided tour of padel</h2>
+<p>A short film from the Padel Studio: six lessons, from the serve to the middle, in under three minutes. The voice is AI-made. It starts only when you press Play.</p>
+<div data-padel-film="https://padel.sport.sovereignweb.site/studio/films/lesson-tour/v0.5/scenes.json"></div>
+<h2>Try the Studio's tools</h2>
+<ul class="tools">
+<li><a href="https://padel.sport.sovereignweb.site/studio/editor/">Play editor</a>: draw your own play and watch it move.</li>
+<li><a href="https://padel.sport.sovereignweb.site/studio/video/">Video desk</a>: mark up a rally frame by frame. Its demo rally is AI-made, not a real match.</li>
+<li><a href="https://padel.sport.sovereignweb.site/studio/sheet/">Session sheet</a>: plan a training session on one page.</li>
+</ul>
 <p class="credit">Plays and player by the <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a>.</p>
 </section>`;
 const transcriptsBody = () => `<section class="transcripts" aria-labelledby="th">
@@ -326,7 +335,7 @@ ${hdr}
 <main id="main">
 ${main}
 </main>
-${foot(ctx)}${gal ? '\n<script src="/assets/vault-media.js" defer></script>' : ''}${gui ? '\n<script src="/assets/guidance.js" defer></script>' : ''}${ply ? '\n<script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>' : ''}
+${foot(ctx)}${gal ? '\n<script src="/assets/vault-media.js" defer></script>' : ''}${gui ? '\n<script src="/assets/guidance.js" defer></script>' : ''}${ply ? '\n<script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>\n<script src="https://padel.sport.sovereignweb.site/studio/film-embed.js" defer></script>' : ''}
 </body>
 </html>
 `;
