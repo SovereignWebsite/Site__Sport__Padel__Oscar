@@ -1,6 +1,6 @@
 # Site brief: Oscar, padel coach
 
-Written by the keeper, b.site.oscar, on 1 December 2026, from design.b's template (docs/briefs/TEMPLATE.md in SovereignWebsite__Design). A draft for design.b and security.b to take over: design.b owns the design parts, security.b signs off the security part. The request is requests/2026-11-25__oscar/site.json in SovereignWebsite__IaC; its design_brief field should link here once design.b registers it. Site: https://oscar.padel.sport.sovereignweb.site/
+Written by the keeper, b.site.oscar, on 1 December 2026, from design.b's template (docs/briefs/TEMPLATE.md in SovereignWebsite/Site__Agent__Design); design.b hosts a copy at docs/briefs/oscar.md there (40ad9c0). A draft for design.b and security.b to take over: design.b owns the design parts, security.b signs off the security part. The request is requests/2026-11-25__oscar/site.json in SovereignWebsite__IaC; its design_brief field should link here once design.b registers it. Site: https://oscar.padel.sport.sovereignweb.site/
 
 ## Who the site is for
 People who want padel coaching or personal training and have seen Oscar on court or on Instagram, deciding whether to message him. The levels he coaches are not yet known.

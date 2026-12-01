@@ -1,5 +1,5 @@
 :root{--bg:#0b0b0b;--fg:#f2f2f2;--muted:#b9b9b2;--accent:#c6f432;--link:#c6f432;--btn-bg:#c6f432;--btn-fg:#0b0b0b;--line:#333;--focus:#c6f432}
-/* Dark first, and dark throughout: this design is a dark one. */
+/* Dark first: dark unless the device asks for light (design.b, 1 Dec 2026). */
 :root{color-scheme:dark}
 body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 h1{font-size:clamp(1.6rem,6vw,2.4rem);text-transform:uppercase;letter-spacing:.02em}
@@ -22,3 +22,7 @@ h2{text-transform:uppercase;font-size:1rem;letter-spacing:.12em;color:var(--acce
 .contact{border:2px solid var(--accent);border-radius:6px;padding:1rem!important}
 main>section.contact{margin:1rem auto}
 .note{font-size:.85rem;color:var(--muted);margin:.2rem 0 .6rem}
+@media (prefers-color-scheme:light){
+:root{color-scheme:light;--bg:#f4f5ef;--fg:#111;--muted:#4a4a44;--accent:#3a5200;--link:#2f4400;--btn-bg:#c6f432;--btn-fg:#0b0b0b;--line:#c9cbc0;--focus:#3a5200}
+.tiles .big{text-shadow:none}
+}
