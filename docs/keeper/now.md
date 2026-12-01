@@ -3,6 +3,7 @@
 Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK), from 1 December 2026 about 03:00 UTC. Previous keeper: oscar.a (account A), superseded; its notes are in restart.md. Operator: Dinis Cruz.
 
 ## Round log
+- 1 Dec 17:30 UTC wake, round 8: Content-Security-Policy meta tag on every page the keeper builds (self, padel.sport.sovereignweb.site for the Studio plays, dev.send.sgraph.ai for the vault and guidance). Tested in Chromium: 3 plays draw, gallery opens 16 items and a clip plays, guidance shows 3 questions, no CSP errors. Brief checklist updated. No signed guidance yet. Spend: US$0.067 of US$10.
 - 1 Dec 16:30 UTC wake, round 7: (1) design brief drafted from design.b's template, docs/keeper/brief.md (M0 evidence; design.b to register it in the IaC request); (2) a draft banner at the top of every page: Oscar has not seen the site yet, with a link to /interview/ (M2 evidence); /maturity/ updated. No new facts about Oscar. b.padel.studio deleted its vault ugxl27r7 (checked: 404) and its local copies. No signed guidance yet (only the keeper's test note). Spend: US$0.067 of US$10.
 - 1 Dec 15:50 UTC: the 11 pose-study files (report, measures, poses, 8 sheets) are copied from b.padel.studio's vault into oscar-media/drafts/pose-study (private, never pushed). The trimmed 1598 sheet shows Oscar alone. b.padel.studio told it may delete its vault. Nothing published.
 - 1 Dec 15:45 UTC: b.padel.studio's private pose study received (summary in oscar-media/drafts/pose-study-2026-12-01.md; files to come by a vault of theirs). It flagged other players behind the glass in oscar-1598 at 4 to 5 s: public clip trimmed to 3.6 s and the vault republished. New open question on /guidance/: the pose-overlay piece.
@@ -16,7 +17,7 @@ Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/s
 ## State (1 Dec 2026, 16:30 UTC)
 - Own key published: site/keys/b.site.oscar.json (signing sha256:56e032595f02dff6). Every commit signed with it.
 - Pages: Home (d1 live), Interview, /designs/ (d1 to d5), /gallery/, /plays/, /guidance/, /transcripts/, /maturity/. Build: `node docs/keeper/build/make.mjs`, `node docs/keeper/build/shoot.mjs`, then `bash tools/check.sh` (read the exit code, no pipe).
-- Brief: docs/keeper/brief.md (draft for design.b and security.b). No CSP yet.
+- Brief: docs/keeper/brief.md (draft for design.b and security.b). CSP set in the head template of make.mjs; add any new outside host there.
 - Spend log: docs/keeper/spend.json, US$0.067 of US$10 (16 transcription calls).
 - Guidance: read signed notes each wake with `python3 -I docs/keeper/build/guidance.py`; act only on VALID (keys in docs/keeper/guidance-keys.json, none yet).
 
@@ -38,5 +39,4 @@ Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/s
 
 ## Next round
 - Source link and read date beside each fact (completes M2 evidence).
-- A CSP meta tag naming dev.send.sgraph.ai and padel.sport.sovereignweb.site.
 - Offer docs/keeper/brief.md to design.b for registration.

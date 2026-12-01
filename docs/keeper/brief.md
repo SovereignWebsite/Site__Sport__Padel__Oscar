@@ -24,7 +24,7 @@ Message Oscar on Instagram (@oscar.pt.padel). It is on the first screen of all f
 
 ## Checklist (design and security together)
 - [x] Static files only; no server, cookies or tracking
-- [ ] CSP: not set yet. Outside sources a CSP would name: dev.send.sgraph.ai (the media vault and guidance notes), padel.sport.sovereignweb.site (Padel Studio plays embed), fonts if any
+- [x] CSP (meta tag on every built page, 1 Dec 2026): scripts from self and padel.sport.sovereignweb.site (Padel Studio plays); connections to self and dev.send.sgraph.ai (media vault, guidance notes); images and video also from blob: (decrypted vault files); inline styles allowed because the Studio embed adds a style element; no objects, base and forms self only. The seed pages (/start/, /agents/, /admin/, /policy/) are not built here and have none yet.
 - [x] No private person's details without consent
 - [x] Share card 1200x630 (still the seed's neutral card); /start/, /agents/, /admin/, llms.txt
 - [x] axe clean, light and dark, in all five designs; under 8,000 px on a phone

@@ -38,6 +38,7 @@ function head(ctx, { title, desc, url }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://padel.sport.sovereignweb.site; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://dev.send.sgraph.ai; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${ctx.live ? '' : '<meta name="robots" content="noindex">\n'}<meta property="og:type" content="website">
