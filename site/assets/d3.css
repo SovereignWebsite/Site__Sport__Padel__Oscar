@@ -40,3 +40,11 @@ main>section.cover{display:block;min-height:0}
 .cover-text{margin:0;max-width:34rem;padding-left:max(1rem,calc((100vw - 64rem)/2))}
 .cover h1{font-size:clamp(4rem,9vw,7.5rem)}
 }
+/* design.b round 3: on phones the name and button come first, the photo after */
+.cover-credit{font-size:.8rem;color:#d8dde6;margin:.6rem 0 0}
+@media (max-width:699px){
+main>section.cover{display:flex;flex-direction:column}
+.cover-text{order:-1;padding:1rem 1rem 1.25rem}
+.cover-img{height:46vh}
+.cover h1{font-size:clamp(3rem,16vw,5rem)}
+}

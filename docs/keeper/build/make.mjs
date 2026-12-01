@@ -122,6 +122,7 @@ const ROUTES = ['M40 70 L100 30 L160 70', 'M30 30 L80 70 L130 40 L170 60', 'M100
 const igBtn = (cls = 'btn') => `<a class="${cls}" href="${IG}" rel="noopener">Message Oscar on Instagram</a>`;
 const STRIP = [['court-1606', 'Oscar on court at Rocks Lane Chiswick, racket raised in his right hand.'], ['court-1607', 'Oscar on court, holding his racket up at chest height.'], ['court-1609', 'Oscar on court, racket raised above his shoulder.']];
 const photosBand = (cls = '') => `<section id="photos" class="photos ${cls}"><h2>Photos and video</h2><p>Oscar on court at Rocks Lane Chiswick: fourteen photos and two short clips.</p><ul class="pstrip">${STRIP.map(([f, a]) => `<li><a href="/gallery/"><img src="/assets/img/${f}-800.webp" width="600" height="800" loading="lazy" alt="${esc(a)}"></a></li>`).join('')}</ul><p><a href="/gallery/">See all the photos and video</a></p></section>`;
+const playsBand = (cls = '') => `<section id="plays" class="plays-band ${cls}"><h2>Plays on court</h2><figure class="strip">${court()}<figcaption>A padel court seen from above: 20 by 10 metres, with glass walls at both ends.</figcaption></figure><p>Animated padel plays from the Padel Studio, part of the Padel family.</p><p><a href="/plays/">Watch the plays</a></p></section>`;
 const portrait = (cls = '') => `<figure class="portrait ${cls}"><img src="${photo.file}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}"><figcaption>${esc(photo.credit)}</figcaption></figure>`;
 const offerItems = (tag = 'li', wrap = (o, i) => `<h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>`) =>
   c.offers.map((o, i) => `<${tag} class="offer">${wrap(o, i)}</${tag}>`).join('\n');
@@ -148,7 +149,7 @@ const HOME = {
 <section id="offer" class="band"><h2>What Oscar offers</h2><ul class="offers">${offerItems()}</ul></section>
 <section id="about" class="band"><h2>About Oscar</h2>${aboutText}</section>
 ${photosBand('band')}
-<section id="plays" class="band plays-band"><h2>Plays on court</h2><figure class="strip">${court()}<figcaption>A padel court seen from above: 20 by 10 metres, with glass walls at both ends.</figcaption></figure><p>Animated padel plays from the Padel Studio, part of the Padel family.</p><p><a href="/plays/">Watch the plays</a></p></section>
+${playsBand('band')}
 <section id="contact" class="band contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   2: () => `<section class="top">
@@ -163,6 +164,7 @@ ${photosBand('band')}
 <section id="offer"><h2>The score</h2><p class="note">New to padel? A game is scored 15, 30, 40, then game, like tennis. Here each point is one thing Oscar offers.</p><ol class="offers">${offerItems('li', (o, i) => `<span class="num">${['15', '30', '40'][i] || i + 1}</span><span><strong>${esc(o.title)}</strong><br>${esc(o.text)}</span>`)}</ol></section>
 <section id="about"><h2>About Oscar</h2>${aboutText}${portrait('small')}</section>
 ${photosBand()}
+${playsBand()}
 <section id="contact" class="contact"><h2><span class="game">Game.</span> Get in touch</h2>${contactBlock}</section>`,
 
   3: () => `<section class="cover">
@@ -171,12 +173,14 @@ ${photosBand()}
     <h1>Oscar<span>padel coach</span></h1>
     <p class="lead">Personal trainer. ${esc(P.years_text)}.</p>
     <p>${igBtn()}</p>
+    <p class="cover-credit">${esc(photo.credit)}</p>
   </div>
 </section>
 <div class="ticker" aria-hidden="true"><span>${c.offers.map((o) => esc(o.title)).join(' &middot; ')} &middot; ${c.offers.map((o) => esc(o.title)).join(' &middot; ')} &middot; </span></div>
 <section id="offer"><h2>What Oscar offers</h2><ul class="offers">${offerItems('li', (o) => `<strong>${esc(o.title)}</strong><span>${esc(o.text)}</span>`)}</ul></section>
-<section id="about"><h2>About</h2>${aboutText}<p class="credit">${esc(photo.credit)}</p></section>
+<section id="about"><h2>About</h2>${aboutText}</section>
 ${photosBand()}
+${playsBand()}
 <section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   4: () => `<section>
@@ -189,6 +193,7 @@ ${photosBand()}
 <section id="offer"><h2>What Oscar offers</h2><dl class="offers">${c.offers.map((o) => `<dt>${esc(o.title)}</dt><dd>${esc(o.text)}</dd>`).join('')}</dl></section>
 <section id="about"><h2>About Oscar</h2>${aboutText}${portrait('small')}</section>
 ${photosBand()}
+${playsBand()}
 <section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   5: () => `<section class="intro">
@@ -202,6 +207,7 @@ ${photosBand()}
 </section>
 <section id="about"><h2>About Oscar</h2>${aboutText}${portrait()}</section>
 ${photosBand()}
+${playsBand()}
 <section id="contact" class="contact"><h2>Get in touch</h2><p>${esc(c.contact.text)}</p><p class="handle">@${esc(P.instagram.handle)} on Instagram</p><p>${igBtn()}</p></section>
 <div class="fixbar"><a class="btn" href="${IG}" rel="noopener">Message Oscar on Instagram</a></div>`
 };
@@ -218,7 +224,7 @@ const MAT = [
   ['M1', 'Scaffold', 'partly', 'The address, /start/, /agents/, /llms.txt and /admin/ all answer 200; the pipeline tags versions and shows the version chip; a 1200x630 share card exists; registered in design.b\'s ratings.json (1 Dec). Missing: the hub lists Oscar on its Coaches page, not yet on a /building/ page; the share card is still the seed\'s neutral one.'],
   ['M2', 'First pass', 'met', 'Real content about Oscar, from his public Instagram and from Dinis, with nothing invented. A draft banner on every page says Oscar has not yet seen the site, and every page lists where each fact comes from, with a link and the date it was read (his Instagram profile re-read on 1 December 2026). Met in full.'],
   ['M3', 'Five designs', 'met', 'Five different design ideas, each rebuilding the page, with a visual chooser at /designs/. design.b rated the site 3 in its baseline round 1 on 1 December 2026 (docs/reviews/oscar/2026-12-01-round-1.md in Site__Agent__Design); synthetic users could tell the five apart.'],
-  ['M4', 'Deliverable', 'not yet', 'Real imagery is now in: photos and clips of Oscar on court, served from his own vault, and a photo-led first screen. axe is clean and pages are under 8,000 px on a phone. Missing: design rating 4 signed off, and two synthetic-user runs in a row that would show it to a friend.'],
+  ['M4', 'Deliverable', 'met', 'design.b rated the site 4 in round 3 on 1 December 2026 (docs/reviews/oscar/2026-12-01-round-3.md in Site__Agent__Design): Court had four of five synthetic users at a look of 4 or more in two runs in a row; axe clean; the CSP live; every page under 8,000 px on a phone; real photos and clips of Oscar on court.'],
   ['M5', 'Owner-approved', 'not yet', 'Oscar has not yet seen the site, corrected the facts or picked a design. Oscar can do this: read the Interview page and answer it, and choose a design at /designs/.'],
   ['M6', 'Handed over', 'not yet', 'The repository is not yet in Oscar\'s GitHub. Oscar can take it over through /start/.'],
   ['M7', 'Owner-grown', 'not yet', 'Needs Oscar\'s own changes over at least three separate weeks.'],
@@ -303,7 +309,7 @@ function page(ctx, kind) {
   const title = home ? S.name : gal ? `Photos and video: ${S.name}` : mat ? `Design maturity: ${S.name}` : gui ? `Guidance: ${S.name}` : ply ? `Padel plays: ${S.name}` : trn ? `Transcripts: ${S.name}` : `Interview questions: ${S.name}`;
   const desc = home ? S.description : gal ? 'Photos and short clips of Oscar on court, served from his own encrypted vault.' : mat ? 'Where this site stands on the design maturity model, M0 to M8, with the evidence and the next steps.' : gui ? 'Where Dinis Cruz answers open questions about this site and leaves signed notes for its keeper.' : ply ? 'Animated padel plays from the Padel Studio, part of the Padel family.' : trn ? 'How the words in the clips of Oscar are transcribed with an AI model: the steps, the model and the cost.' : 'The questions to ask Oscar so that he can extend this site: where he coaches, levels, prices, availability, achievements, fundraising, photos and contact.';
   const hdr = `<header class="hd"><p class="padel-family"><a href="https://padel.sport.sovereignweb.site/">Part of the Padel family</a> <a class="ask" href="/guidance/">Ask for guidance</a></p><p class="draft-note"><strong>Draft.</strong> Oscar has not seen this site yet. Facts come from his public Instagram and from Dinis Cruz; <a href="/interview/">Oscar can correct them</a>.</p><a class="brand" href="${ctx.base}">Oscar, padel coach</a>
-  <nav aria-label="This site"><a href="${path(ctx, '#offer')}">What Oscar offers</a><a href="/gallery/">Photos and video</a><a href="/plays/">Plays</a><a href="${path(ctx, '#contact')}">Get in touch</a></nav></header>`;
+  <nav aria-label="This site"><a href="${path(ctx, '#offer')}">What Oscar offers</a><a href="/gallery/">Photos and video</a><a href="${home ? path(ctx, '#plays') : '/plays/'}">Plays</a><a href="${path(ctx, '#contact')}">Get in touch</a></nav></header>`;
   const main = home ? HOME[ctx.n]() : gal ? galleryBody() : mat ? maturityBody() : gui ? guidanceBody() : ply ? playsBody() : trn ? transcriptsBody() : `<section class="interview">${interviewBody()}</section>`;
   return `${head(ctx, { title, desc, url })}
 <body class="d${ctx.n}">
