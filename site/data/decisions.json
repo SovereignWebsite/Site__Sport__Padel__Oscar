@@ -20,6 +20,15 @@
     "Publish as drafted",
     "Hold them"
    ]
+  },
+  {
+   "id": "pose-overlay",
+   "question": "Publish a short \"how the Padel Studio sees you\" piece: Oscar's clean clips with the pose skeleton drawn over them?",
+   "context": "Shows Oscar's likeness, so it also needs Oscar's yes. The study found standing and posing only, no strokes yet; rally clips filmed from behind the baseline would make it useful for coaching.",
+   "options": [
+    "Yes, Oscar agrees",
+    "No"
+   ]
   }
  ],
  "answered": [
