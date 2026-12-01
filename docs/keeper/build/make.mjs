@@ -68,7 +68,7 @@ function bar(ctx) {
     const href = d.n === 1 ? '/' : `/d/${d.n}/`;
     return `<li><a class="pcard" href="${href}"${cur ? ' aria-current="page"' : ''}><img src="${shot(d)}" width="${THUMB.w}" height="${THUMB.h}" alt="${esc(d.alt)}" loading="lazy"><span class="pname">${d.n}. ${d.name}${d.n === 1 ? ' (Live)' : ''}</span><span class="pidea">${esc(d.idea)}</span></a></li>`;
   }).join('\n');
-  const note = ctx.live || ctx.n === 0 ? '' : `\n  <p class="pnote">Preview: d${ctx.n}, ${DESIGNS[ctx.n - 1].name}. The live site uses d1. <a href="/designs/">Compare all designs</a></p>`;
+  const note = ctx.live || ctx.n === 0 ? '' : `\n  <p class="pnote">Preview: d${ctx.n}, ${DESIGNS[ctx.n - 1].name}. The live site uses d1. <a href="/designs/">All five, side by side</a></p>`;
   return `<aside class="pbar" aria-label="Design picker">
   <details class="picker">
     <summary>Choose a design</summary>
@@ -76,7 +76,7 @@ function bar(ctx) {
       <ul>
 ${cards}
       </ul>
-      <p><a class="pall" href="/designs/">Compare all designs</a></p>
+      <p><a class="pall" href="/designs/">All five, side by side</a></p>
     </div>
   </details>
   <details class="family-credit">
@@ -120,6 +120,8 @@ function foot(ctx) {
 const court = (cls = '', path = '') => `<svg class="court ${cls}" viewBox="0 0 200 100" width="200" height="100" aria-hidden="true" focusable="false"><rect class="cf" width="200" height="100" rx="4" fill="#1b4f9c"/><g class="cl" fill="none" stroke="#ffffff" stroke-width="1.2"><rect x="6" y="6" width="188" height="88"/><line x1="100" y1="6" x2="100" y2="94"/><line x1="55" y1="6" x2="55" y2="94"/><line x1="145" y1="6" x2="145" y2="94"/><line x1="55" y1="50" x2="145" y2="50"/></g>${path ? `<path class="route" d="${path}" fill="none" stroke="#d6f23a" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>` : ''}<circle class="ball" cx="150" cy="30" r="3.4" fill="#d6f23a"/></svg>`;
 const ROUTES = ['M40 70 L100 30 L160 70', 'M30 30 L80 70 L130 40 L170 60', 'M100 80 L100 50 L150 25'];
 const igBtn = (cls = 'btn') => `<a class="${cls}" href="${IG}" rel="noopener">Message Oscar on Instagram</a>`;
+const STRIP = [['court-1606', 'Oscar on court at Rocks Lane Chiswick, racket raised in his right hand.'], ['court-1607', 'Oscar on court, holding his racket up at chest height.'], ['court-1609', 'Oscar on court, racket raised above his shoulder.']];
+const photosBand = (cls = '') => `<section id="photos" class="photos ${cls}"><h2>Photos and video</h2><p>Oscar on court at Rocks Lane Chiswick: fourteen photos and two short clips.</p><ul class="pstrip">${STRIP.map(([f, a]) => `<li><a href="/gallery/"><img src="/assets/img/${f}-800.webp" width="600" height="800" loading="lazy" alt="${esc(a)}"></a></li>`).join('')}</ul><p><a href="/gallery/">See all the photos and video</a></p></section>`;
 const portrait = (cls = '') => `<figure class="portrait ${cls}"><img src="${photo.file}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}"><figcaption>${esc(photo.credit)}</figcaption></figure>`;
 const offerItems = (tag = 'li', wrap = (o, i) => `<h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>`) =>
   c.offers.map((o, i) => `<${tag} class="offer">${wrap(o, i)}</${tag}>`).join('\n');
@@ -146,20 +148,21 @@ const HOME = {
 <div class="strip">${court()}</div>
 <section id="offer" class="band"><h2>What Oscar offers</h2><ul class="offers">${offerItems()}</ul></section>
 <section id="about" class="band"><h2>About Oscar</h2>${aboutText}</section>
-<section id="photos" class="band"><h2>Photos and video</h2><p>Oscar on court at Rocks Lane Chiswick: fourteen photos and two short clips.</p><p><a href="/gallery/">See the photos and video</a></p></section>
+${photosBand('band')}
 <section id="contact" class="band contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   2: () => `<section class="top">
   <h1>Oscar, padel coach</h1>
   <ul class="tiles">
     <li><span class="big">${esc(P.years)}</span><span>years of coaching experience</span></li>
-    <li><span class="big">${c.offers.length}</span><span>things he offers, below</span></li>
+    <li><span class="big">16</span><span>photos and clips from court</span></li>
   </ul>
   <p>${igBtn()}</p>
   <figure class="lead-photo screen"><img src="/assets/img/court-1606-800.webp" width="600" height="800" alt="Oscar on court at Rocks Lane Chiswick, racket raised in his right hand."></figure>
 </section>
-<section id="offer"><h2>The score</h2><p class="note">Scored like a padel game: 15, 30, 40.</p><ol class="offers">${offerItems('li', (o, i) => `<span class="num">${['15', '30', '40'][i] || i + 1}</span><span><strong>${esc(o.title)}</strong><br>${esc(o.text)}</span>`)}</ol></section>
+<section id="offer"><h2>The score</h2><p class="note">New to padel? A game is scored 15, 30, 40, then game, like tennis. Here each point is one thing Oscar offers.</p><ol class="offers">${offerItems('li', (o, i) => `<span class="num">${['15', '30', '40'][i] || i + 1}</span><span><strong>${esc(o.title)}</strong><br>${esc(o.text)}</span>`)}</ol></section>
 <section id="about"><h2>About Oscar</h2>${aboutText}${portrait('small')}</section>
+${photosBand()}
 <section id="contact" class="contact"><h2><span class="game">Game.</span> Get in touch</h2>${contactBlock}</section>`,
 
   3: () => `<section class="cover">
@@ -173,6 +176,7 @@ const HOME = {
 <div class="ticker" aria-hidden="true"><span>${c.offers.map((o) => esc(o.title)).join(' &middot; ')} &middot; ${c.offers.map((o) => esc(o.title)).join(' &middot; ')} &middot; </span></div>
 <section id="offer"><h2>What Oscar offers</h2><ul class="offers">${offerItems('li', (o) => `<strong>${esc(o.title)}</strong><span>${esc(o.text)}</span>`)}</ul></section>
 <section id="about"><h2>About</h2>${aboutText}<p class="credit">${esc(photo.credit)}</p></section>
+${photosBand()}
 <section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   4: () => `<section>
@@ -184,6 +188,7 @@ const HOME = {
 </section>
 <section id="offer"><h2>What Oscar offers</h2><dl class="offers">${c.offers.map((o) => `<dt>${esc(o.title)}</dt><dd>${esc(o.text)}</dd>`).join('')}</dl></section>
 <section id="about"><h2>About Oscar</h2>${aboutText}${portrait('small')}</section>
+${photosBand()}
 <section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   5: () => `<section class="intro">
@@ -196,6 +201,7 @@ const HOME = {
   <ul class="cards" tabindex="0" aria-label="Services, scroll sideways">${offerItems('li', (o, i) => `${court('mini', ROUTES[i % 3])}<span class="step">${i + 1} of ${c.offers.length}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>`)}</ul>
 </section>
 <section id="about"><h2>About Oscar</h2>${aboutText}${portrait()}</section>
+${photosBand()}
 <section id="contact" class="contact"><h2>Get in touch</h2><p>${esc(c.contact.text)}</p><p class="handle">@${esc(P.instagram.handle)} on Instagram</p></section>
 <div class="fixbar"><a class="btn" href="${IG}" rel="noopener">Message Oscar on Instagram</a></div>`
 };
@@ -208,10 +214,10 @@ ${c.interview.map((g, i) => `<section class="qgroup" aria-labelledby="q${i}"><h2
 
 // Design maturity, rated against design.b's model (site__agents__design docs/maturity.md, read 1 Dec 2026).
 const MAT = [
-  ['M0', 'Requested', 'partly', 'A request exists in SovereignWebsite__IaC (requests/2026-11-25__oscar/site.json) with Oscar\'s consent recorded through Dinis Cruz. A one-page design brief is drafted (docs/keeper/brief.md in this site\'s repository). Missing: design.b registering it in the request\'s design_brief field.'],
-  ['M1', 'Scaffold', 'partly', 'The address, /start/, /agents/, /llms.txt and /admin/ all answer 200; the pipeline tags versions (v0.1.13 on 1 Dec) and shows the version chip; a 1200x630 share card exists; the padel hub lists Oscar on its Coaches page. Missing: an entry in design.b\'s ratings.json.'],
+  ['M0', 'Requested', 'partly', 'A request exists in SovereignWebsite__IaC (requests/2026-11-25__oscar/site.json) with Oscar\'s consent recorded through Dinis Cruz. The one-page design brief is written (docs/keeper/brief.md here) and hosted by design.b (Site__Agent__Design docs/briefs/oscar.md). Missing: the request\'s design_brief field, committed by b.factory (5fb7f9b) and waiting for Dinis Cruz\'s word to push.'],
+  ['M1', 'Scaffold', 'partly', 'The address, /start/, /agents/, /llms.txt and /admin/ all answer 200; the pipeline tags versions and shows the version chip; a 1200x630 share card exists; registered in design.b\'s ratings.json (1 Dec). Missing: the hub lists Oscar on its Coaches page, not yet on a /building/ page; the share card is still the seed\'s neutral one.'],
   ['M2', 'First pass', 'met', 'Real content about Oscar, from his public Instagram and from Dinis, with nothing invented. A draft banner on every page says Oscar has not yet seen the site, and every page lists where each fact comes from, with a link and the date it was read (his Instagram profile re-read on 1 December 2026). Met in full.'],
-  ['M3', 'Five designs', 'partly', 'Five different design ideas, each rebuilding the page, with a visual chooser at /designs/. a.design reviewed rounds 1 to 3. Missing: a recorded design rating of 3 or more, and a contact sheet in the design back office.'],
+  ['M3', 'Five designs', 'met', 'Five different design ideas, each rebuilding the page, with a visual chooser at /designs/. design.b rated the site 3 in its baseline round 1 on 1 December 2026 (docs/reviews/oscar/2026-12-01-round-1.md in Site__Agent__Design); synthetic users could tell the five apart.'],
   ['M4', 'Deliverable', 'not yet', 'Real imagery is now in: photos and clips of Oscar on court, served from his own vault, and a photo-led first screen. axe is clean and pages are under 8,000 px on a phone. Missing: design rating 4 signed off, and two synthetic-user runs in a row that would show it to a friend.'],
   ['M5', 'Owner-approved', 'not yet', 'Oscar has not yet seen the site, corrected the facts or picked a design. Oscar can do this: read the Interview page and answer it, and choose a design at /designs/.'],
   ['M6', 'Handed over', 'not yet', 'The repository is not yet in Oscar\'s GitHub. Oscar can take it over through /start/.'],

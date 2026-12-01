@@ -101,3 +101,5 @@ button.btn{border:0;cursor:pointer;font:inherit}
 .draft-note{flex:1 0 100%;margin:0 0 .5rem;padding:.35rem .7rem;font-size:.85rem;border-left:4px solid #1b4f9c;background:#fbfde8;color:#0b1f3f;border-radius:2px}
 .hd .draft-note a,.draft-note a{color:#0b1f3f;text-underline-offset:3px}
 .padel-family a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.pstrip{list-style:none;padding:0;margin:.6rem 0;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.pstrip img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px}

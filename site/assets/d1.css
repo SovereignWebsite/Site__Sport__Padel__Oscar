@@ -30,7 +30,7 @@ main>.hero-photo{position:relative;max-width:none;margin:0;padding:0;min-height:
 .hero-over .lead{color:#e6edf7;font-size:1.25rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
 .btn.ghost{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none}
-.hero-credit{font-size:.75rem;color:#c9d4e5;margin-top:1rem}
+.hero-credit{font-size:.85rem;color:#c9d4e5;margin-top:1rem}
 @media (min-width:760px){
  main>.hero-photo{align-items:center;justify-content:flex-end}
  .hero-photo img{object-position:center 35%}

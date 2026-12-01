@@ -24,3 +24,5 @@ main>section.cover{margin-top:0}
 .ticker{overflow:hidden;white-space:nowrap;background:var(--ball);color:#0a0a0a;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:.5rem 0;font-size:1rem}
 .ticker span{display:inline-block;padding-left:1rem}
 @media (prefers-reduced-motion:no-preference){.ticker span{animation:tick 22s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}}
+.contact .btn{background:#0a0a0a;color:#fff}
+@media (prefers-color-scheme:dark){.contact .btn{background:#fff;color:#111}}
