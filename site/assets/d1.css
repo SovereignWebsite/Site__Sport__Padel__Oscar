@@ -42,3 +42,18 @@ main>.hero-photo{position:relative;max-width:none;margin:0;padding:0;min-height:
 /* design.b round 4: the first button on the first phone screen; credit on a solid band */
 @media (max-width:799px){main>.hero-photo{min-height:min(64vh,560px)}.hero-over{padding:1.25rem 1rem 1rem}.hero-over h1{font-size:clamp(2.4rem,11vw,3.6rem);margin:.2rem 0 .5rem}.hero-over .lead{font-size:1.1rem;margin:.3rem 0 .7rem}}
 .hero-credit{font-size:.9rem;color:#fff;background:rgba(6,16,31,.92);display:inline-block;padding:.3rem .6rem;border-radius:4px}
+/* design.b round 5: on phones the words sit on the dark band below the photo, not over Oscar */
+@media (max-width:799px){
+main>.hero-photo{display:block;min-height:0}
+.hero-photo picture,.hero-photo img{position:relative;display:block;height:30vh}
+.hero-photo img{object-position:40% 20%}
+.hero-photo::after{display:none}
+.hero-over{padding:.9rem 1rem 1rem}
+}
+.courtmap .zones{list-style:none;padding:0;margin:.8rem 0;display:grid;grid-template-columns:repeat(3,1fr);border:3px solid #fff;outline:6px solid var(--court);background:var(--court);color:#fff;border-radius:6px;overflow:hidden}
+.courtmap .zone{padding:1rem .7rem;border-left:2px solid #fff;min-height:9rem}
+.courtmap .zone:first-child{border-left:0}
+.courtmap .zone h3{color:#fff;font-size:1.05rem;margin:.3rem 0}
+.courtmap .zone p{color:#e8eef8;font-size:.9rem;margin:0}
+.courtmap .zn{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--ball);color:#0b1f3f;font-weight:800}
+@media (max-width:560px){.courtmap .zones{grid-template-columns:1fr}.courtmap .zone{border-left:0;border-top:2px solid #fff;min-height:0}.courtmap .zone:first-child{border-top:0}}

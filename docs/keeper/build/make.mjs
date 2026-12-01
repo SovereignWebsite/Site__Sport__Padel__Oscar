@@ -123,8 +123,14 @@ const ROUTES = ['M40 70 L100 30 L160 70', 'M30 30 L80 70 L130 40 L170 60', 'M100
 const igBtn = (cls = 'btn') => `<a class="${cls}" href="${IG}" rel="noopener">Message Oscar on Instagram</a>`;
 const STRIP = [['court-1606', 'Oscar on court at Rocks Lane Chiswick, racket raised in his right hand.'], ['court-1607', 'Oscar on court, holding his racket up at chest height.'], ['court-1609', 'Oscar on court, racket raised above his shoulder.']];
 const photosBand = (cls = '', h = 'Photos and video', intro = 'Oscar on court at Rocks Lane Chiswick: fourteen photos and two short clips.') => `<section id="photos" class="photos ${cls}"><h2>${h}</h2><p>${intro}</p><ul class="pstrip">${STRIP.map(([f, a]) => `<li><a href="/gallery/"><img src="/assets/img/${f}-800.webp" width="600" height="800" loading="lazy" alt="${esc(a)}"></a></li>`).join('')}</ul><p><a href="/gallery/">See all the photos and video</a></p></section>`;
-const playsBand = (cls = '', h = 'Plays on court') => `<section id="plays" class="plays-band ${cls}"><h2>${h}</h2><figure class="strip">${court()}<figcaption>A padel court seen from above: 20 by 10 metres, with glass walls at both ends.</figcaption></figure><p>Animated padel plays from the Padel Studio, part of the Padel family.</p><p><a href="/plays/">Watch the plays</a></p></section>`;
+const playsBand = (cls = '', h = 'Plays on court', draw = true) => `<section id="plays" class="plays-band ${cls}"><h2>${h}</h2>${draw ? `<figure class="strip">${court()}<figcaption>A padel court seen from above: 20 by 10 metres, with glass walls at both ends.</figcaption></figure>` : ''}<p>Animated padel plays from the Padel Studio, part of the Padel family.</p><p><a href="/plays/">Watch the plays</a></p></section>`;
 const portrait = (cls = '') => `<figure class="portrait ${cls}"><img src="${photo.file}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}"><figcaption>${esc(photo.credit)}</figcaption></figure>`;
+const ABOUT = {
+  2: `<p>Ten-plus years on the scoreboard: ${esc(P.first_name)} has coached for ${esc(P.years)} years. His own line: &ldquo;${esc(P.tagline)}&rdquo;</p><p>The rest of the score, where he coaches and who he works with, Oscar will fill in himself.</p>`,
+  3: `<p>Padel coach. Personal trainer. ${esc(P.years_text)}. And one line from him: &ldquo;${esc(P.tagline)}&rdquo;</p><p>More to come from Oscar himself.</p>`,
+  4: `<p>${esc(P.first_name)}: padel coach and personal trainer.</p><p>Experience: ${esc(P.years_text)}.</p><p>In his words: &ldquo;${esc(P.tagline)}&rdquo;</p><p>Still to come, from Oscar: where he coaches, who he works with, what a session looks like.</p>`,
+  5: `<p>Your coach for these drills is ${esc(P.first_name)}, a padel coach and personal trainer with ${esc(P.years_text)}. What he works on with players: &ldquo;${esc(P.tagline)}&rdquo;</p><p>Oscar will add the details of a session himself.</p>`,
+};
 const offerItems = (tag = 'li', wrap = (o, i) => `<h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>`) =>
   c.offers.map((o, i) => `<${tag} class="offer">${wrap(o, i)}</${tag}>`).join('\n');
 const aboutText = `<p>${esc(P.first_name)} is a padel coach and personal trainer with ${esc(P.years_text.replace(/^10\+ years of /, '10+ years of '))}. His line on Instagram is &ldquo;${esc(P.tagline)}&rdquo;</p>
@@ -147,7 +153,7 @@ const HOME = {
     <p class="hero-credit">${esc(photo.credit)}</p>
   </div>
 </section>
-<section id="offer" class="band"><h2>What Oscar offers</h2><ul class="offers">${offerItems()}</ul></section>
+<section id="offer" class="band courtmap"><h2>What Oscar offers, set out like a court</h2><ol class="zones">${c.offers.map((o, i) => `<li class="zone z${i + 1}"><span class="zn">${i + 1}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p></li>`).join('')}</ol><p class="note">One area for each thing he offers.</p></section>
 <section id="about" class="band"><h2>About Oscar</h2>${aboutText}</section>
 ${photosBand('band')}
 ${playsBand('band')}
@@ -165,7 +171,7 @@ ${playsBand('band')}
 <section id="offer"><h2>The score</h2><p class="note">New to padel? A game is scored 15, 30, 40, then game, like tennis. Here each point is one thing Oscar offers.</p><ol class="offers">${offerItems('li', (o, i) => `<span class="num">${['15', '30', '40'][i] || i + 1}</span><span><strong>${esc(o.title)}</strong><br>${esc(o.text)}</span>`)}</ol></section>
 ${photosBand('replays', 'Replays', 'Fourteen photos and two short clips from court at Rocks Lane Chiswick.')}
 ${playsBand('board', 'Tactics board')}
-<section id="about"><h2>The player</h2>${aboutText}${portrait('small')}</section>
+<section id="about"><h2>The player</h2>${ABOUT[2]}${portrait('small')}</section>
 <section id="contact" class="contact"><h2><span class="game">Game.</span> Get in touch</h2>${contactBlock}</section>`,
 
   3: () => `<section class="cover">
@@ -180,8 +186,8 @@ ${playsBand('board', 'Tactics board')}
 <div class="ticker" aria-hidden="true"><span>${c.offers.map((o) => esc(o.title)).join(' &middot; ')} &middot; ${c.offers.map((o) => esc(o.title)).join(' &middot; ')} &middot; </span></div>
 ${photosBand('wall', 'On court', 'Fourteen photos and two short clips, Rocks Lane Chiswick.')}
 <section id="offer"><h2>On the bill</h2><ul class="offers">${offerItems('li', (o) => `<strong>${esc(o.title)}</strong><span>${esc(o.text)}</span>`)}</ul></section>
-<section id="about"><h2>About</h2>${aboutText}</section>
-${playsBand('', 'Also showing: padel plays')}
+<section id="about"><h2>About</h2>${ABOUT[3]}</section>
+${playsBand('', 'Also showing: padel plays', false)}
 <section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   4: () => `<section>
@@ -192,7 +198,7 @@ ${playsBand('', 'Also showing: padel plays')}
   <figure class="lead-photo plate"><img src="/assets/img/court-1607-800.webp" width="600" height="800" alt="Oscar on court at Rocks Lane Chiswick, holding his racket up at chest height."></figure>
 </section>
 <section id="offer"><h2>What Oscar offers</h2><dl class="offers">${c.offers.map((o) => `<dt>${esc(o.title)}</dt><dd>${esc(o.text)}</dd>`).join('')}</dl></section>
-<section id="about"><h2>About Oscar</h2>${aboutText}${portrait('small')}</section>
+<section id="about"><h2>About Oscar</h2>${ABOUT[4]}${portrait('small')}</section>
 <section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>
 <section id="photos" class="seealso"><h2>See also</h2><ul><li><a href="/gallery/">Photos and video</a>: fourteen photos and two short clips of Oscar on court at Rocks Lane Chiswick.</li><li id="plays"><a href="/plays/">Padel plays</a>: animated plays from the Padel Studio, part of the Padel family.</li></ul></section>`,
 
@@ -205,9 +211,9 @@ ${playsBand('', 'Also showing: padel plays')}
 <section id="offer" aria-labelledby="offer-h"><h2 id="offer-h">What Oscar offers <span class="hint">Swipe for more</span></h2>
   <ul class="cards" tabindex="0" aria-label="Services, scroll sideways">${offerItems('li', (o, i) => `${court('mini', ROUTES[i % 3])}<span class="step">${i + 1} of ${c.offers.length}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>`)}</ul>
 </section>
-${playsBand('drill', 'Drill 4: watch a play')}
-${photosBand('drill', 'Drill 5: see him on court', 'Fourteen photos and two short clips from Rocks Lane Chiswick.')}
-<section id="about"><h2>About Oscar</h2>${aboutText}${portrait()}</section>
+${playsBand('drill', 'Drill 4: watch a play', false)}
+<section id="photos" class="drill"><h2>Drill 5: see him on court</h2><a class="onecard" href="/gallery/"><img src="/assets/img/court-1607-800.webp" width="600" height="800" loading="lazy" alt="Oscar on court, holding his racket up at chest height."><span>Fourteen photos and two short clips from Rocks Lane Chiswick</span></a></section>
+<section id="about"><h2>About Oscar</h2>${ABOUT[5]}${portrait()}</section>
 <section id="contact" class="contact"><h2>Get in touch</h2><p>${esc(c.contact.text)}</p><p class="handle">@${esc(P.instagram.handle)} on Instagram</p><p>${igBtn()}</p></section>
 <div class="fixbar"><a class="btn" href="${IG}" rel="noopener">Message Oscar on Instagram</a></div>`
 };

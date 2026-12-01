@@ -17,3 +17,6 @@ h1{font-size:clamp(2rem,8vw,3.2rem)}
 /* design.b round 3: darker body text */
 @media not (prefers-color-scheme:dark){:root{--muted:#22362c}}
 .cards p,.lead{color:var(--fg)}
+.onecard{display:block;max-width:22rem;border-radius:14px;overflow:hidden;border:2px solid var(--line);text-decoration:none;color:var(--fg);background:var(--bg)}
+.onecard img{display:block;width:100%;height:auto}
+.onecard span{display:block;padding:.7rem .9rem;font-weight:700}
