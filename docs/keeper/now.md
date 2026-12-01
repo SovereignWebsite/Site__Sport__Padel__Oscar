@@ -13,14 +13,14 @@ Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/s
 - Only web-sized copies under 500 KB, of items Dinis approves, go into the repository. Nothing new about Oscar is published before Dinis approves the exact version.
 - Clips are offered to b.padel.studio for analysis only once Dinis says they may be analysed.
 
-## Blocked
-- Reading SovereignWebsite/Site__Template__Sport__Padel-Coach and Site__Sport__Padel (b.site.padel's plan): attaching them was refused in this session. Needs Dinis to allow it, or a copy of the relevant notes.
+## Reference repositories (read only, cloned 1 Dec 2026)
+- Template: /home/user/sovereignwebsite/site__template__sport__padel-coach (9b6833c). Fictional coach, AI-made photos: borrow layout, fonts and structure only, never its images.
+- Hub: /home/user/sovereignwebsite/site__sport__padel (dev cbeea66). No docs/keeper/ plan there yet; re-check each wake.
 
 ## Waits on Dinis
 - https://oscar.padel.sport.sovereignweb.site/designs/ - which design to keep (a.design picks d3 Poster; keeper recommends d1 Court)
 - this session - Oscar's videos and photos, attached here
 - https://oscar.padel.sport.sovereignweb.site/interview/ - Oscar's answers (where he coaches, levels, full name, other people's agreement)
-- this session - allow read access to the template and hub repositories
 
 ## Next round
 - When media arrives: vault the originals, make web copies, show Dinis a gallery draft for approval.
