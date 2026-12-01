@@ -206,9 +206,9 @@ ${c.interview.map((g, i) => `<section class="qgroup" aria-labelledby="q${i}"><h2
 
 // Design maturity, rated against design.b's model (site__agents__design docs/maturity.md, read 1 Dec 2026).
 const MAT = [
-  ['M0', 'Requested', 'partly', 'A request exists in SovereignWebsite__IaC (requests/2026-11-25__oscar/site.json) with Oscar\'s consent recorded through Dinis Cruz. Missing: a one-page design brief in its design_brief field, registered with design.b.'],
+  ['M0', 'Requested', 'partly', 'A request exists in SovereignWebsite__IaC (requests/2026-11-25__oscar/site.json) with Oscar\'s consent recorded through Dinis Cruz. A one-page design brief is drafted (docs/keeper/brief.md in this site\'s repository). Missing: design.b registering it in the request\'s design_brief field.'],
   ['M1', 'Scaffold', 'partly', 'The address, /start/, /agents/, /llms.txt and /admin/ all answer 200; the pipeline tags versions (v0.1.13 on 1 Dec) and shows the version chip; a 1200x630 share card exists; the padel hub lists Oscar on its Coaches page. Missing: an entry in design.b\'s ratings.json.'],
-  ['M2', 'First pass', 'partly', 'Real content about Oscar, from his public Instagram and from Dinis, with nothing invented. Missing: a source link and read date beside each claim, and a draft banner saying Oscar has not yet seen the site.'],
+  ['M2', 'First pass', 'partly', 'Real content about Oscar, from his public Instagram and from Dinis, with nothing invented. A draft banner on every page says Oscar has not yet seen the site. Missing: a source link and read date beside each claim.'],
   ['M3', 'Five designs', 'partly', 'Five different design ideas, each rebuilding the page, with a visual chooser at /designs/. a.design reviewed rounds 1 to 3. Missing: a recorded design rating of 3 or more, and a contact sheet in the design back office.'],
   ['M4', 'Deliverable', 'not yet', 'Real imagery is now in: photos and clips of Oscar on court, served from his own vault, and a photo-led first screen. axe is clean and pages are under 8,000 px on a phone. Missing: design rating 4 signed off, and two synthetic-user runs in a row that would show it to a friend.'],
   ['M5', 'Owner-approved', 'not yet', 'Oscar has not yet seen the site, corrected the facts or picked a design. Oscar can do this: read the Interview page and answer it, and choose a design at /designs/.'],
@@ -223,7 +223,7 @@ const maturityBody = () => `<section class="maturity" aria-labelledby="mh">
 <h2>Next steps</h2>
 <ol class="mnext">
 <li>Write the one-page design brief and register the site with design.b (completes M0 and M1).</li>
-<li>Add a source link and read date to each fact, and a draft banner (completes M2).</li>
+<li>Add a source link and read date to each fact (completes M2).</li>
 <li>Ask design.b for a design rating of the five designs (completes M3).</li>
 <li>Design rounds until the rating reaches 4, with synthetic-user runs (reaches M4).</li>
 </ol>
@@ -295,7 +295,7 @@ function page(ctx, kind) {
   const url = home ? ctx.base : gal ? `${ctx.base}gallery/` : mat ? `${ctx.base}maturity/` : gui ? `${ctx.base}guidance/` : ply ? `${ctx.base}plays/` : trn ? `${ctx.base}transcripts/` : `${ctx.base}interview/`;
   const title = home ? S.name : gal ? `Photos and video: ${S.name}` : mat ? `Design maturity: ${S.name}` : gui ? `Guidance: ${S.name}` : ply ? `Padel plays: ${S.name}` : trn ? `Transcripts: ${S.name}` : `Interview questions: ${S.name}`;
   const desc = home ? S.description : gal ? 'Photos and short clips of Oscar on court, served from his own encrypted vault.' : mat ? 'Where this site stands on the design maturity model, M0 to M8, with the evidence and the next steps.' : gui ? 'Where Dinis Cruz answers open questions about this site and leaves signed notes for its keeper.' : ply ? 'Animated padel plays from the Padel Studio, part of the Padel family.' : trn ? 'How the words in the clips of Oscar are transcribed with an AI model: the steps, the model and the cost.' : 'The questions to ask Oscar so that he can extend this site: where he coaches, levels, prices, availability, achievements, fundraising, photos and contact.';
-  const hdr = `<header class="hd"><p class="padel-family"><a href="https://padel.sport.sovereignweb.site/">Part of the Padel family</a> <a class="ask" href="/guidance/">Ask for guidance</a></p><a class="brand" href="${ctx.base}">Oscar, padel coach</a>
+  const hdr = `<header class="hd"><p class="padel-family"><a href="https://padel.sport.sovereignweb.site/">Part of the Padel family</a> <a class="ask" href="/guidance/">Ask for guidance</a></p><p class="draft-note"><strong>Draft.</strong> Oscar has not seen this site yet. Facts come from his public Instagram and from Dinis Cruz; <a href="/interview/">Oscar can correct them</a>.</p><a class="brand" href="${ctx.base}">Oscar, padel coach</a>
   <nav aria-label="This site"><a href="${path(ctx, '#offer')}">What Oscar offers</a><a href="/gallery/">Photos and video</a><a href="/plays/">Plays</a><a href="${path(ctx, '#contact')}">Get in touch</a></nav></header>`;
   const main = home ? HOME[ctx.n]() : gal ? galleryBody() : mat ? maturityBody() : gui ? guidanceBody() : ply ? playsBody() : trn ? transcriptsBody() : `<section class="interview">${interviewBody()}</section>`;
   return `${head(ctx, { title, desc, url })}
