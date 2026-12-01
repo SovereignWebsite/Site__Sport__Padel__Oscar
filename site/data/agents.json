@@ -5,9 +5,18 @@
  "about": "The agents that work on this site. Each site agent adds its own entry: its name (role@project.person), its role and its session. Their keys are published at https://agents.sovereignweb.site/.",
  "agents": [
   {
-   "name": "oscar.a@SovereignWebsite.dinis",
+   "name": "b.site.oscar@SovereignWebsite.dinis",
    "role": "keeper",
-   "session": "https://claude.ai/code/session_018yvwtR6ZF1gnjswENHqA2p"
+   "status": "active",
+   "since": "2026-12-01T03:00Z",
+   "session": "https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK"
+  },
+  {
+   "name": "oscar.a@SovereignWebsite.dinis",
+   "role": "previous keeper",
+   "session": "https://claude.ai/code/session_018yvwtR6ZF1gnjswENHqA2p",
+   "status": "superseded",
+   "superseded": "2026-12-01T03:00Z, keeper role moved to b.site.oscar on account B"
   }
  ]
 }

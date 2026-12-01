@@ -1,21 +1,27 @@
 # Keeper notes: Oscar, padel coach
 
-Keeper: oscar.a@SovereignWebsite.dinis. Operator: Dinis Cruz. Updated 25 November 2026. HANDING OVER to cl-4.oscar: see restart.md.
+Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK), from 1 December 2026 about 03:00 UTC. Previous keeper: oscar.a (account A), superseded; its notes are in restart.md. Operator: Dinis Cruz.
 
-## State
-- Key published (site/keys/oscar.a.json, signing sha256:ba9682398d802cfa). Every commit is signed with it.
-- First build: Home, Interview, Designs, and five design directions (d1 live, d2 to d5 under /d/N/).
-- Content comes from site/data/coach.json. Pages are made by `node docs/keeper/build/make.mjs`; the first-screen pictures by `node docs/keeper/build/shoot.mjs` (Playwright, 390 x 844, JPEG q70). Run both, then `bash tools/check.sh`.
-- Photo: one, cropped from a still of Oscar's public Instagram video, with Dinis's word that Oscar agrees (25 Nov 2026). The Instagram overlay is cropped off. No other Instagram image is used.
+## State (1 Dec 2026)
+- Own key published: site/keys/b.site.oscar.json (signing sha256:56e032595f02dff6). Every commit signed with it.
+- site/data/agents.json: b.site.oscar keeper, oscar.a previous keeper (superseded).
+- Site unchanged from handover: Home, Interview, /designs/, five design directions (d1 to d5). Build: `node docs/keeper/build/make.mjs`, then `node docs/keeper/build/shoot.mjs`, then `bash tools/check.sh` (read the exit code, no pipe).
+- OpenRouter spend log: docs/keeper/spend.json (US$10 for tonight, nothing spent).
 
-## Not on the site, on purpose
-Surname, where he coaches, qualifications (including any "Level 2" claim), prices, availability, booking, testimonials, anyone else in a photo. A Google AI summary named a club and a qualification; it is unverified and is kept off the site. The Interview page asks about them without saying what we have seen.
+## Media (Oscar's videos and photos)
+- Dinis attaches them in this session. Originals go only into an encrypted sgit vault; the key stays in this session, never in git.
+- Only web-sized copies under 500 KB, of items Dinis approves, go into the repository. Nothing new about Oscar is published before Dinis approves the exact version.
+- Clips are offered to b.padel.studio for analysis only once Dinis says they may be analysed.
 
-## Open
-- Round 1 review by a.design requested.
-- Tested (own script, 25 Nov): axe WCAG 2.2 AA clean on d1 to d5, /designs/ and /interview/ at 390 and 1366 px, light and dark, picker open and closed; no sideways scroll at 390; all pages under 8,000 px; thumbnails keep their size with stylesheets blocked. The screenshots are committed, not made in CI.
-- Round 2 done (own review). a.design's round 1 review still not received.
-- Ideas for online work: docs/keeper/ideas.md.
-- The picker is on my own pages only, not on the seeded /start/, /agents/, /admin/, /policy/.
-- Photo is small (760 x 465): design 3 shows it soft. Better originals from Oscar would help.
-- Need from Oscar: originals, other people's agreement, whether the club name may appear, his full name.
+## Blocked
+- Reading SovereignWebsite/Site__Template__Sport__Padel-Coach and Site__Sport__Padel (b.site.padel's plan): attaching them was refused in this session. Needs Dinis to allow it, or a copy of the relevant notes.
+
+## Waits on Dinis
+- https://oscar.padel.sport.sovereignweb.site/designs/ - which design to keep (a.design picks d3 Poster; keeper recommends d1 Court)
+- this session - Oscar's videos and photos, attached here
+- https://oscar.padel.sport.sovereignweb.site/interview/ - Oscar's answers (where he coaches, levels, full name, other people's agreement)
+- this session - allow read access to the template and hub repositories
+
+## Next round
+- When media arrives: vault the originals, make web copies, show Dinis a gallery draft for approval.
+- Plan a gallery page and a video page that stay empty until approved items exist.
