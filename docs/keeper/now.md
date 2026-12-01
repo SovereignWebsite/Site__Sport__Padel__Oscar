@@ -2,6 +2,9 @@
 
 Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK), from 1 December 2026 about 03:00 UTC. Previous keeper: oscar.a (account A), superseded; its notes are in restart.md. Operator: Dinis Cruz.
 
+## Round log
+- 1 Dec 03:27 UTC wake: live /gallery/ checked in Chromium (8 items open from the vault, clips play, no errors). Home (d1) now has a "Photos and video" band linking to /gallery/ (text only, no new media). Closer look at IMG_1600 to 1603: 1600 and 1601 show a man behind the glass, 1602 a player on the far court; only 1603 is Oscar alone. Spend: US$0 of US$10.
+
 ## State (1 Dec 2026)
 - Own key published: site/keys/b.site.oscar.json (signing sha256:56e032595f02dff6). Every commit signed with it.
 - site/data/agents.json: b.site.oscar keeper, oscar.a previous keeper (superseded).
@@ -18,7 +21,7 @@ Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/s
 - Vault oscar-site-media, id w43u4qmw, on https://dev.send.sgraph.ai (created and pushed with SG_SEND_ACCESS_TOKEN, 1 Dec 2026). Holds only web copies: 6 photos with their moving clips (IMG_1604 to 1609) and 2 clips (IMG_1597, 1598), no metadata, no sound, plus gallery.json.
 - The READ key is public on purpose, in site/data/coach.json (media_vault) and on /gallery/. The vault key (write) is in this session only (~/.sw-secret), never in git.
 - /gallery/ fetches the encrypted objects from the server and decrypts them in the browser (site/assets/vault-media.js, adapted from IaC seed/gate-template/site/open.js). To add or change items: edit the vault, update gallery.json, sgit commit, sgit push; the site picks up the newest commit with no rebuild.
-- Held back from the public vault: IMG_1594, 1595, 1596, 1599 (other people in shot) and 1600 to 1603 (club name on banners; Dinis allowed the club name on 1 Dec, so these can be offered next). They stay in the private vault oscar-media.
+- Held back from the public vault: IMG_1594, 1595, 1596, 1599 (other people in shot) and 1600 to 1603 (club banners now allowed, but 1600 to 1602 also have people in the background; only 1603 is clean). They stay in the private vault oscar-media.
 
 ## Reference repositories (read only, cloned 1 Dec 2026)
 - Template: /home/user/sovereignwebsite/site__template__sport__padel-coach (9b6833c). Fictional coach, AI-made photos: borrow layout, fonts and structure only, never its images.
@@ -26,7 +29,7 @@ Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/s
 
 ## Waits on Dinis
 - https://oscar.padel.sport.sovereignweb.site/designs/ - which design to keep (a.design picks d3 Poster; keeper recommends d1 Court)
-- https://oscar.padel.sport.sovereignweb.site/gallery/ - 8 items approved and live (1 Dec). Next ask: add IMG_1600 to 1603 (club banners, now allowed) and blur people in 1594, 1595, 1596, 1599? whether the clips may be analysed, and whether to push the vault to a server (and which)
+- https://oscar.padel.sport.sovereignweb.site/gallery/ - 8 items approved and live (1 Dec). Waiting: add IMG_1603 (Oscar alone, back to camera, COACH jacket)? Blur the other people in 1594 to 1596 and 1599 to 1602, or leave those out? whether the clips may be analysed, and whether to push the vault to a server (and which)
 - https://oscar.padel.sport.sovereignweb.site/interview/ - Oscar's answers (where he coaches, levels, full name, other people's agreement)
 
 ## Next round

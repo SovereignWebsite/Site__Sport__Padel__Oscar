@@ -137,6 +137,7 @@ const HOME = {
 <div class="strip">${court()}</div>
 <section id="offer" class="band"><h2>What Oscar offers</h2><ul class="offers">${offerItems()}</ul></section>
 <section id="about" class="band"><h2>About Oscar</h2>${aboutText}</section>
+<section id="photos" class="band"><h2>Photos and video</h2><p>Oscar on court at Rocks Lane Chiswick: six photos that move when you play them, and two short clips.</p><p><a href="/gallery/">See the photos and video</a></p></section>
 <section id="contact" class="band contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   2: () => `<section class="top">
