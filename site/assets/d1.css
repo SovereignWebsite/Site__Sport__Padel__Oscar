@@ -39,3 +39,6 @@ main>.hero-photo{position:relative;max-width:none;margin:0;padding:0;min-height:
 }
 .plays-band .strip{padding:0;margin:.5rem 0}
 .plays-band figcaption{font-size:.9rem;color:var(--muted);margin-top:.3rem}
+/* design.b round 4: the first button on the first phone screen; credit on a solid band */
+@media (max-width:799px){main>.hero-photo{min-height:min(64vh,560px)}.hero-over{padding:1.25rem 1rem 1rem}.hero-over h1{font-size:clamp(2.4rem,11vw,3.6rem);margin:.2rem 0 .5rem}.hero-over .lead{font-size:1.1rem;margin:.3rem 0 .7rem}}
+.hero-credit{font-size:.9rem;color:#fff;background:rgba(6,16,31,.92);display:inline-block;padding:.3rem .6rem;border-radius:4px}

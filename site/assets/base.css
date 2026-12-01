@@ -103,3 +103,10 @@ button.btn{border:0;cursor:pointer;font:inherit}
 .padel-family a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .pstrip{list-style:none;padding:0;margin:.6rem 0;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
 .pstrip img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.seealso ul{padding-left:1.2rem}
+.replays .pstrip{grid-template-columns:repeat(3,1fr);gap:2px}
+.replays .pstrip img{border-radius:0;border:2px solid var(--accent)}
+.wall .pstrip{grid-template-columns:1fr 1fr}
+.wall .pstrip li:first-child{grid-row:span 2}
+.wall .pstrip li:first-child img{aspect-ratio:auto;height:100%}
+.drill .pstrip{grid-template-columns:repeat(3,1fr)}

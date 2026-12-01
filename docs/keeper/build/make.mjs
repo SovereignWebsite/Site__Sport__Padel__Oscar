@@ -38,6 +38,7 @@ function head(ctx, { title, desc, url }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<script src="/assets/menus.js" defer></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://padel.sport.sovereignweb.site; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://dev.send.sgraph.ai; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -121,8 +122,8 @@ const court = (cls = '', path = '') => `<svg class="court ${cls}" viewBox="0 0 2
 const ROUTES = ['M40 70 L100 30 L160 70', 'M30 30 L80 70 L130 40 L170 60', 'M100 80 L100 50 L150 25'];
 const igBtn = (cls = 'btn') => `<a class="${cls}" href="${IG}" rel="noopener">Message Oscar on Instagram</a>`;
 const STRIP = [['court-1606', 'Oscar on court at Rocks Lane Chiswick, racket raised in his right hand.'], ['court-1607', 'Oscar on court, holding his racket up at chest height.'], ['court-1609', 'Oscar on court, racket raised above his shoulder.']];
-const photosBand = (cls = '') => `<section id="photos" class="photos ${cls}"><h2>Photos and video</h2><p>Oscar on court at Rocks Lane Chiswick: fourteen photos and two short clips.</p><ul class="pstrip">${STRIP.map(([f, a]) => `<li><a href="/gallery/"><img src="/assets/img/${f}-800.webp" width="600" height="800" loading="lazy" alt="${esc(a)}"></a></li>`).join('')}</ul><p><a href="/gallery/">See all the photos and video</a></p></section>`;
-const playsBand = (cls = '') => `<section id="plays" class="plays-band ${cls}"><h2>Plays on court</h2><figure class="strip">${court()}<figcaption>A padel court seen from above: 20 by 10 metres, with glass walls at both ends.</figcaption></figure><p>Animated padel plays from the Padel Studio, part of the Padel family.</p><p><a href="/plays/">Watch the plays</a></p></section>`;
+const photosBand = (cls = '', h = 'Photos and video', intro = 'Oscar on court at Rocks Lane Chiswick: fourteen photos and two short clips.') => `<section id="photos" class="photos ${cls}"><h2>${h}</h2><p>${intro}</p><ul class="pstrip">${STRIP.map(([f, a]) => `<li><a href="/gallery/"><img src="/assets/img/${f}-800.webp" width="600" height="800" loading="lazy" alt="${esc(a)}"></a></li>`).join('')}</ul><p><a href="/gallery/">See all the photos and video</a></p></section>`;
+const playsBand = (cls = '', h = 'Plays on court') => `<section id="plays" class="plays-band ${cls}"><h2>${h}</h2><figure class="strip">${court()}<figcaption>A padel court seen from above: 20 by 10 metres, with glass walls at both ends.</figcaption></figure><p>Animated padel plays from the Padel Studio, part of the Padel family.</p><p><a href="/plays/">Watch the plays</a></p></section>`;
 const portrait = (cls = '') => `<figure class="portrait ${cls}"><img src="${photo.file}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}"><figcaption>${esc(photo.credit)}</figcaption></figure>`;
 const offerItems = (tag = 'li', wrap = (o, i) => `<h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>`) =>
   c.offers.map((o, i) => `<${tag} class="offer">${wrap(o, i)}</${tag}>`).join('\n');
@@ -162,9 +163,9 @@ ${playsBand('band')}
   <figure class="lead-photo screen"><img src="/assets/img/court-1606-800.webp" width="600" height="800" alt="Oscar on court at Rocks Lane Chiswick, racket raised in his right hand."></figure>
 </section>
 <section id="offer"><h2>The score</h2><p class="note">New to padel? A game is scored 15, 30, 40, then game, like tennis. Here each point is one thing Oscar offers.</p><ol class="offers">${offerItems('li', (o, i) => `<span class="num">${['15', '30', '40'][i] || i + 1}</span><span><strong>${esc(o.title)}</strong><br>${esc(o.text)}</span>`)}</ol></section>
-<section id="about"><h2>About Oscar</h2>${aboutText}${portrait('small')}</section>
-${photosBand()}
-${playsBand()}
+${photosBand('replays', 'Replays', 'Fourteen photos and two short clips from court at Rocks Lane Chiswick.')}
+${playsBand('board', 'Tactics board')}
+<section id="about"><h2>The player</h2>${aboutText}${portrait('small')}</section>
 <section id="contact" class="contact"><h2><span class="game">Game.</span> Get in touch</h2>${contactBlock}</section>`,
 
   3: () => `<section class="cover">
@@ -177,10 +178,10 @@ ${playsBand()}
   </div>
 </section>
 <div class="ticker" aria-hidden="true"><span>${c.offers.map((o) => esc(o.title)).join(' &middot; ')} &middot; ${c.offers.map((o) => esc(o.title)).join(' &middot; ')} &middot; </span></div>
-<section id="offer"><h2>What Oscar offers</h2><ul class="offers">${offerItems('li', (o) => `<strong>${esc(o.title)}</strong><span>${esc(o.text)}</span>`)}</ul></section>
+${photosBand('wall', 'On court', 'Fourteen photos and two short clips, Rocks Lane Chiswick.')}
+<section id="offer"><h2>On the bill</h2><ul class="offers">${offerItems('li', (o) => `<strong>${esc(o.title)}</strong><span>${esc(o.text)}</span>`)}</ul></section>
 <section id="about"><h2>About</h2>${aboutText}</section>
-${photosBand()}
-${playsBand()}
+${playsBand('', 'Also showing: padel plays')}
 <section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   4: () => `<section>
@@ -192,9 +193,8 @@ ${playsBand()}
 </section>
 <section id="offer"><h2>What Oscar offers</h2><dl class="offers">${c.offers.map((o) => `<dt>${esc(o.title)}</dt><dd>${esc(o.text)}</dd>`).join('')}</dl></section>
 <section id="about"><h2>About Oscar</h2>${aboutText}${portrait('small')}</section>
-${photosBand()}
-${playsBand()}
-<section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>`,
+<section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>
+<section id="photos" class="seealso"><h2>See also</h2><ul><li><a href="/gallery/">Photos and video</a>: fourteen photos and two short clips of Oscar on court at Rocks Lane Chiswick.</li><li id="plays"><a href="/plays/">Padel plays</a>: animated plays from the Padel Studio, part of the Padel family.</li></ul></section>`,
 
   5: () => `<section class="intro">
   <p class="kicker">Before the drills: meet the coach</p>
@@ -205,9 +205,9 @@ ${playsBand()}
 <section id="offer" aria-labelledby="offer-h"><h2 id="offer-h">What Oscar offers <span class="hint">Swipe for more</span></h2>
   <ul class="cards" tabindex="0" aria-label="Services, scroll sideways">${offerItems('li', (o, i) => `${court('mini', ROUTES[i % 3])}<span class="step">${i + 1} of ${c.offers.length}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>`)}</ul>
 </section>
+${playsBand('drill', 'Drill 4: watch a play')}
+${photosBand('drill', 'Drill 5: see him on court', 'Fourteen photos and two short clips from Rocks Lane Chiswick.')}
 <section id="about"><h2>About Oscar</h2>${aboutText}${portrait()}</section>
-${photosBand()}
-${playsBand()}
 <section id="contact" class="contact"><h2>Get in touch</h2><p>${esc(c.contact.text)}</p><p class="handle">@${esc(P.instagram.handle)} on Instagram</p><p>${igBtn()}</p></section>
 <div class="fixbar"><a class="btn" href="${IG}" rel="noopener">Message Oscar on Instagram</a></div>`
 };
