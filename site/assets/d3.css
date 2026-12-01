@@ -18,8 +18,8 @@ h2{font-size:clamp(1.4rem,5vw,2rem);text-transform:uppercase}
 main>section.cover{margin-top:0}
 .hd+main{margin-top:0}
 .hd{position:relative;background:#0a1830}
-.cover-img{filter:grayscale(1) contrast(1.05) brightness(1.5)}
-.cover::before{content:"";position:absolute;inset:0;z-index:1;background:var(--court);mix-blend-mode:multiply;opacity:.8}
+.cover-img{filter:none;object-position:40% 30%}
+.cover::before{content:"";position:absolute;inset:0;z-index:1;background:var(--court);mix-blend-mode:multiply;opacity:.25}
 .cover::after{z-index:1}
 .ticker{overflow:hidden;white-space:nowrap;background:var(--ball);color:#0a0a0a;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:.5rem 0;font-size:1rem}
 .ticker span{display:inline-block;padding-left:1rem}

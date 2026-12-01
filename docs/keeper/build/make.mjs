@@ -13,11 +13,11 @@ const TAKEN = '25 November 2026';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const DESIGNS = [
-  { n: 1, slug: 'court', name: 'Court', idea: 'A clean, photo-led page: who Oscar is, what he offers, one button.', best: 'Saying who Oscar is quickly, with his face first.', weak: 'The least surprising of the five.', dark: 'no',
+  { n: 1, slug: 'court', name: 'Court', idea: 'A full-screen court photo of Oscar with his name and one button over it.', best: 'A strong first screen that says who Oscar is at once.', weak: 'The least surprising of the five.', dark: 'no',
     alt: 'Design 1, Court: a headline, a Message Oscar on Instagram button and the top of Oscar\'s photo.' },
   { n: 2, slug: 'scoreboard', name: 'Scoreboard', idea: 'Dark first, with big numbers and short lines, like a match scoreboard.', best: 'Standing out, and showing 10+ years at a glance.', weak: 'Photo is small; needs more facts to fill the tiles.', dark: 'yes',
     alt: 'Design 2, Scoreboard: dark screen with tiles for 10+ years, padel coach and personal trainer, and an Instagram button.' },
-  { n: 3, slug: 'poster', name: 'Poster', idea: 'One big photo with the name across it and a single button.', best: 'The wow of a first impression on a phone.', weak: 'Needs better photos than the one we have; little room for text.', dark: 'no',
+  { n: 3, slug: 'poster', name: 'Poster', idea: 'One big photo with the name across it and a single button.', best: 'The wow of a first impression on a phone.', weak: 'Little room for text below the first screen.', dark: 'no',
     alt: 'Design 3, Poster: Oscar\'s photo filling the screen, his name in large type and an Instagram button.' },
   { n: 4, slug: 'plain', name: 'Plain page', idea: 'Text first, serif, no decoration: it reads like a short letter and prints cleanly.', best: 'Speed, print, and people on slow phones.', weak: 'Looks like the least energetic of the five for a sports coach.', dark: 'no',
     alt: 'Design 4, Plain page: a serif headline and short text, with a link to message Oscar on Instagram.' },
