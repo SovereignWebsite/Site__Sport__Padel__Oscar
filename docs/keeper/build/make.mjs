@@ -145,10 +145,10 @@ const HOME = {
     <p class="hero-credit">${esc(photo.credit)}</p>
   </div>
 </section>
-<div class="strip">${court()}</div>
 <section id="offer" class="band"><h2>What Oscar offers</h2><ul class="offers">${offerItems()}</ul></section>
 <section id="about" class="band"><h2>About Oscar</h2>${aboutText}</section>
 ${photosBand('band')}
+<section id="plays" class="band plays-band"><h2>Plays on court</h2><figure class="strip">${court()}<figcaption>A padel court seen from above: 20 by 10 metres, with glass walls at both ends.</figcaption></figure><p>Animated padel plays from the Padel Studio, part of the Padel family.</p><p><a href="/plays/">Watch the plays</a></p></section>
 <section id="contact" class="band contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   2: () => `<section class="top">
@@ -192,9 +192,9 @@ ${photosBand()}
 <section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   5: () => `<section class="intro">
-  <p class="kicker">Padel coach and personal trainer</p>
-  <h1>Oscar, padel coach</h1>
-  <p class="lead">${esc(P.years_text)}. ${esc(P.tagline)}</p>
+  <p class="kicker">Before the drills: meet the coach</p>
+  <h1>Train with Oscar</h1>
+  <p class="lead">Padel coach and personal trainer, ${esc(P.years_text)}. Three drill cards below, one for each thing he offers.</p>
   <figure class="lead-photo card"><img src="/assets/img/court-1609-800.webp" width="600" height="800" alt="Oscar on court at Rocks Lane Chiswick, racket raised above his shoulder."></figure>
 </section>
 <section id="offer" aria-labelledby="offer-h"><h2 id="offer-h">What Oscar offers <span class="hint">Swipe for more</span></h2>
@@ -202,7 +202,7 @@ ${photosBand()}
 </section>
 <section id="about"><h2>About Oscar</h2>${aboutText}${portrait()}</section>
 ${photosBand()}
-<section id="contact" class="contact"><h2>Get in touch</h2><p>${esc(c.contact.text)}</p><p class="handle">@${esc(P.instagram.handle)} on Instagram</p></section>
+<section id="contact" class="contact"><h2>Get in touch</h2><p>${esc(c.contact.text)}</p><p class="handle">@${esc(P.instagram.handle)} on Instagram</p><p>${igBtn()}</p></section>
 <div class="fixbar"><a class="btn" href="${IG}" rel="noopener">Message Oscar on Instagram</a></div>`
 };
 

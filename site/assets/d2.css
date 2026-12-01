@@ -26,3 +26,10 @@ main>section.contact{margin:1rem auto}
 :root{color-scheme:light;--bg:#f4f5ef;--fg:#111;--muted:#4a4a44;--accent:#3a5200;--link:#2f4400;--btn-bg:#c6f432;--btn-fg:#0b0b0b;--line:#c9cbc0;--focus:#3a5200}
 .tiles .big{text-shadow:none}
 }
+/* design.b round 2: heavier, larger type, fewer spaced capitals */
+body{font-size:1.08rem}
+p,li,dd{font-weight:500}
+h2{text-transform:none;letter-spacing:0;font-size:1.35rem;font-weight:800}
+.btn{text-transform:none;letter-spacing:0;font-weight:800;font-size:1.05rem}
+.tiles li{font-size:.95rem}
+.tiles .big{font-size:2.6rem}

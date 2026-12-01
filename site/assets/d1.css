@@ -37,3 +37,5 @@ main>.hero-photo{position:relative;max-width:none;margin:0;padding:0;min-height:
  .hero-photo::after{background:linear-gradient(270deg,rgba(6,16,31,.9) 0%,rgba(6,16,31,.7) 38%,rgba(6,16,31,0) 62%)}
  .hero-over{margin-right:4vw;padding:3rem 1rem}
 }
+.plays-band .strip{padding:0;margin:.5rem 0}
+.plays-band figcaption{font-size:.9rem;color:var(--muted);margin-top:.3rem}
