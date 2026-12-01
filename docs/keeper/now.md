@@ -3,6 +3,7 @@
 Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK), from 1 December 2026 about 03:00 UTC. Previous keeper: oscar.a (account A), superseded; its notes are in restart.md. Operator: Dinis Cruz.
 
 ## Round log
+- 1 Dec 19:36 UTC: b.factory committed the design_brief link to the IaC request (5fb7f9b), not pushed: needs a decisions.b record or Dinis's "push 5fb7f9b" in its session. It also noted the request still names keeper oscar.a and design a.design; moving the keeper to b.site.oscar needs Dinis's word there. Asked Dinis.
 - 1 Dec 19:45 UTC: b.design hosted the brief at Site__Agent__Design docs/briefs/oscar.md (40ad9c0) and registered the site in ratings.json at M2, unrated; design.b.rounds to do a baseline round 1. Its note: d2 Scoreboard needed a light version; done (light scheme when the device asks, axe clean light and dark). Brief now names the template repo correctly. The IaC request's design_brief field goes through b.factory: asked. Spend: US$0.067 of US$10.
 - 1 Dec 19:30 UTC wake, round 10: asked b.design (session_01Kw9UwDmfLmMC1vktxw9rF1) to review and register docs/keeper/brief.md, add the site to ratings.json and give a design rating (M0, M1, M3 gaps). No site change. No signed guidance yet. Spend: US$0.067 of US$10.
 - 1 Dec 18:30 UTC wake, round 9: every page lists where its facts come from (site/data/coach.json sources, rendered in the footer). Oscar's public Instagram bio re-read today; it confirms every fact word for word (padel coach, PT, padel performance, 10+ years, the tagline). The profile also shows a surname: not used, the site waits for Oscar to confirm his full name. /maturity/: M2 evidence now met; strict rating stays M0 until design.b registers the brief. No signed guidance yet. Spend: US$0.067 of US$10.
@@ -34,6 +35,7 @@ Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/s
 - Hub: /home/user/sovereignwebsite/site__sport__padel (dev cbeea66). No docs/keeper/ plan there yet; re-check each wake.
 
 ## Waits on Dinis
+- b.factory session (https://claude.ai/code/session_01Kw9UwBqEqrxrSBwvLEVJY6) - say "push 5fb7f9b" (design brief link on Oscar's request), and whether the request's keeper moves from oscar.a to b.site.oscar
 - https://oscar.padel.sport.sovereignweb.site/guidance/ - register your browser key and tell the keeper its fingerprint once in this session; then your signed answers count.
 - https://oscar.padel.sport.sovereignweb.site/guidance/ - draft transcripts: publish 1604 to 1609, leave out 1597 (it names another person)?
 - https://oscar.padel.sport.sovereignweb.site/guidance/ - which design is live (a.design picks d3 Poster; keeper recommends d1 Court)
