@@ -19,3 +19,21 @@ main>section.contact{margin-top:1rem}
 .offer{position:relative;overflow:hidden}
 .offer::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--court)}
 .portrait.framed{padding:0 10px 10px 0}
+/* Round 4: photo-led hero (a real court photo of Oscar, 1 Dec 2026) */
+main>.hero-photo{position:relative;max-width:none;margin:0;padding:0;min-height:min(92vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#0b1f3f}
+.hero-photo picture,.hero-photo img{position:absolute;inset:0;width:100%;height:100%}
+.hero-photo img{object-fit:cover;object-position:40% 30%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,31,0) 35%,rgba(6,16,31,.88) 82%)}
+.hero-over{position:relative;z-index:1;padding:2rem 1rem 1.5rem;max-width:34rem}
+.hero-over .kicker{color:#d6f23a}
+.hero-over h1{color:#fff;font-size:clamp(2.6rem,10vw,5rem);line-height:.95;margin:.3rem 0 .8rem;letter-spacing:-.02em}
+.hero-over .lead{color:#e6edf7;font-size:1.25rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none}
+.hero-credit{font-size:.75rem;color:#c9d4e5;margin-top:1rem}
+@media (min-width:760px){
+ main>.hero-photo{align-items:center;justify-content:flex-end}
+ .hero-photo img{object-position:center 35%}
+ .hero-photo::after{background:linear-gradient(270deg,rgba(6,16,31,.9) 0%,rgba(6,16,31,.7) 38%,rgba(6,16,31,0) 62%)}
+ .hero-over{margin-right:4vw;padding:3rem 1rem}
+}

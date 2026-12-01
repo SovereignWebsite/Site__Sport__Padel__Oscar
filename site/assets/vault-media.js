@@ -86,12 +86,13 @@
     const cap = document.createElement('figcaption');
     cap.textContent = item.alt;
     fig.append(cap);
-    const still = item.kind === 'live' ? item.thumb : item.poster;
+    const still = item.kind === 'live' ? item.photo : item.poster;
     url(still).then(async (src) => {
       const img = document.createElement('img');
-      img.src = src; img.alt = item.alt; img.width = item.kind === 'live' ? 600 : item.width; img.height = item.kind === 'live' ? 800 : item.height;
+      img.src = src; img.alt = item.alt; img.width = item.width; img.height = item.height; img.loading = 'lazy';
       img.decoding = 'async';
       box.append(img);
+      if (item.kind !== 'video') return; // moving photos show their still only (Dinis, 1 Dec)
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'vplay';
       btn.textContent = item.kind === 'live' ? 'Play the moving photo' : 'Play the clip';

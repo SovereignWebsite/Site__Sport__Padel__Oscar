@@ -42,6 +42,13 @@
   },
   "photos": [
     {
+      "file": "/assets/img/hero-1604-portrait.webp",
+      "width": 900,
+      "height": 1200,
+      "alt": "Oscar on an indoor padel court in a blue Adidas jacket and beanie, holding his racket out to the side.",
+      "credit": "Photo taken by Dinis Cruz with Oscar's permission at Rocks Lane Chiswick, 1 December 2026."
+    },
+    {
       "file": "/assets/img/oscar-portrait.jpg",
       "width": 760,
       "height": 465,
@@ -160,5 +167,10 @@
   "club_name_ok": {
     "name": "Rocks Lane Chiswick",
     "note": "Dinis Cruz, 1 Dec 2026: the club may be named; it is where these photos were taken. Not yet stated on the site as where Oscar coaches."
+  },
+  "hero": {
+    "wide": "/assets/img/hero-1604-1920.webp",
+    "wide_small": "/assets/img/hero-1604-960.webp",
+    "tall": "/assets/img/hero-1604-portrait.webp"
   }
 }

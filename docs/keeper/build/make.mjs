@@ -107,6 +107,7 @@ function foot(ctx) {
   <a href="/admin/">How this site was made</a>
   <a href="/policy/">How this site is governed</a>
   <a href="/designs/">Designs</a>
+  <a href="/maturity/">Design maturity</a>
 </nav>
 <p>A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Oscar">github.com/SovereignWebsite/Site__Sport__Padel__Oscar</a>.</p>
 </footer>`;
@@ -125,19 +126,23 @@ const instagramLink = `<a href="${IG}" rel="noopener">@${esc(P.instagram.handle)
 
 // Each design has its own structure on a phone, not only its own colours.
 const HOME = {
-  1: () => `<section class="hero">
-  <div class="hero-text">
+  1: () => `<section class="hero-photo">
+  <picture>
+    <source media="(min-width: 760px)" srcset="${c.hero.wide_small} 960w, ${c.hero.wide} 1920w" sizes="100vw">
+    <img src="${c.hero.tall}" width="900" height="1200" alt="${esc(photo.alt)}" fetchpriority="high">
+  </picture>
+  <div class="hero-over">
     <p class="kicker">Padel coach and personal trainer</p>
     <h1>Oscar, padel coach</h1>
     <p class="lead">${esc(P.years_text)}. ${esc(P.tagline)}</p>
-    <p>${igBtn()}</p>
+    <p class="hero-actions">${igBtn()} <a class="btn ghost" href="/gallery/">Photos and video</a></p>
+    <p class="hero-credit">${esc(photo.credit)}</p>
   </div>
-  ${portrait('framed')}
 </section>
 <div class="strip">${court()}</div>
 <section id="offer" class="band"><h2>What Oscar offers</h2><ul class="offers">${offerItems()}</ul></section>
 <section id="about" class="band"><h2>About Oscar</h2>${aboutText}</section>
-<section id="photos" class="band"><h2>Photos and video</h2><p>Oscar on court at Rocks Lane Chiswick: six photos that move when you play them, and two short clips.</p><p><a href="/gallery/">See the photos and video</a></p></section>
+<section id="photos" class="band"><h2>Photos and video</h2><p>Oscar on court at Rocks Lane Chiswick: six photos and two short clips.</p><p><a href="/gallery/">See the photos and video</a></p></section>
 <section id="contact" class="band contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   2: () => `<section class="top">
@@ -193,6 +198,37 @@ const interviewBody = () => `<h1>Interview questions for Oscar</h1>
 <p>Not on the site yet: ${c.not_yet.join(', ')}.</p>
 ${c.interview.map((g, i) => `<section class="qgroup" aria-labelledby="q${i}"><h2 id="q${i}">${i + 1}. ${esc(g.title)}</h2><ul>${g.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul></section>`).join('\n')}`;
 
+
+// Design maturity, rated against design.b's model (site__agents__design docs/maturity.md, read 1 Dec 2026).
+const MAT = [
+  ['M0', 'Requested', 'partly', 'A request exists in SovereignWebsite__IaC (requests/2026-11-25__oscar/site.json) with Oscar\'s consent recorded through Dinis Cruz. Missing: a one-page design brief in its design_brief field, registered with design.b.'],
+  ['M1', 'Scaffold', 'partly', 'The address, /start/, /agents/, /llms.txt and /admin/ all answer 200; the pipeline tags versions (v0.1.13 on 1 Dec) and shows the version chip; a 1200x630 share card exists; the padel hub lists Oscar on its Coaches page. Missing: an entry in design.b\'s ratings.json.'],
+  ['M2', 'First pass', 'partly', 'Real content about Oscar, from his public Instagram and from Dinis, with nothing invented. Missing: a source link and read date beside each claim, and a draft banner saying Oscar has not yet seen the site.'],
+  ['M3', 'Five designs', 'partly', 'Five different design ideas, each rebuilding the page, with a visual chooser at /designs/. a.design reviewed rounds 1 to 3. Missing: a recorded design rating of 3 or more, and a contact sheet in the design back office.'],
+  ['M4', 'Deliverable', 'not yet', 'Real imagery is now in: photos and clips of Oscar on court, served from his own vault, and a photo-led first screen. axe is clean and pages are under 8,000 px on a phone. Missing: design rating 4 signed off, and two synthetic-user runs in a row that would show it to a friend.'],
+  ['M5', 'Owner-approved', 'not yet', 'Oscar has not yet seen the site, corrected the facts or picked a design. Oscar can do this: read the Interview page and answer it, and choose a design at /designs/.'],
+  ['M6', 'Handed over', 'not yet', 'The repository is not yet in Oscar\'s GitHub. Oscar can take it over through /start/.'],
+  ['M7', 'Owner-grown', 'not yet', 'Needs Oscar\'s own changes over at least three separate weeks.'],
+  ['M8', 'Professional', 'not yet', 'Needs credited professional work, Oscar\'s own domain and a named partner or budget.'],
+];
+const maturityBody = () => `<section class="maturity" aria-labelledby="mh">
+<h1 id="mh">Design maturity</h1>
+<p class="lead">Where this site stands on the design maturity model (M0 to M8) made for every Sovereign Website by design.b. A site sits at the highest level whose evidence it fully meets; each level needs everything below it.</p>
+<p class="mstat"><strong>Rating: M0, partly met.</strong> Most of the work for M1 to M3 is done and some of M4, but each level still misses a piece of evidence, so the strict rating stays at the bottom until those pieces are in. Rated by the site's keeper on 1 December 2026, from the evidence below.</p>
+<h2>Next steps</h2>
+<ol class="mnext">
+<li>Write the one-page design brief and register the site with design.b (completes M0 and M1).</li>
+<li>Add a source link and read date to each fact, and a draft banner (completes M2).</li>
+<li>Ask design.b for a design rating of the five designs (completes M3).</li>
+<li>Design rounds until the rating reaches 4, with synthetic-user runs (reaches M4).</li>
+</ol>
+<h2>Level by level</h2>
+<table class="mtable"><caption>Evidence for each level</caption>
+<thead><tr><th scope="col">Level</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead>
+<tbody>${MAT.map(([l, n, st, ev]) => `<tr><th scope="row">${l} ${n}</th><td class="st st-${st.replace(' ', '-')}">${st}</td><td>${esc(ev)}</td></tr>`).join('')}</tbody></table>
+<p class="credit">Model: docs/maturity.md in SovereignWebsite/site__agents__design (first draft, 23 November 2026).</p>
+</section>`;
+
 const V = c.media_vault;
 const galleryBody = () => `<section class="gallery" aria-labelledby="gh" data-vault-server="${V.server}" data-vault-id="${V.vault_id}" data-vault-read-key="${V.read_key}" data-vault-refs="${V.refs.join(' ')}">
 <h1 id="gh">Photos and video</h1>
@@ -203,13 +239,13 @@ const galleryBody = () => `<section class="gallery" aria-labelledby="gh" data-va
 </section>`;
 
 function page(ctx, kind) {
-  const home = kind === 'home', gal = kind === 'gallery';
-  const url = home ? ctx.base : gal ? `${ctx.base}gallery/` : `${ctx.base}interview/`;
-  const title = home ? S.name : gal ? `Photos and video: ${S.name}` : `Interview questions: ${S.name}`;
-  const desc = home ? S.description : gal ? 'Photos and short clips of Oscar on court, served from his own encrypted vault.' : 'The questions to ask Oscar so that he can extend this site: where he coaches, levels, prices, availability, achievements, fundraising, photos and contact.';
+  const home = kind === 'home', gal = kind === 'gallery', mat = kind === 'maturity';
+  const url = home ? ctx.base : gal ? `${ctx.base}gallery/` : mat ? `${ctx.base}maturity/` : `${ctx.base}interview/`;
+  const title = home ? S.name : gal ? `Photos and video: ${S.name}` : mat ? `Design maturity: ${S.name}` : `Interview questions: ${S.name}`;
+  const desc = home ? S.description : gal ? 'Photos and short clips of Oscar on court, served from his own encrypted vault.' : mat ? 'Where this site stands on the design maturity model, M0 to M8, with the evidence and the next steps.' : 'The questions to ask Oscar so that he can extend this site: where he coaches, levels, prices, availability, achievements, fundraising, photos and contact.';
   const hdr = `<header class="hd"><a class="brand" href="${ctx.base}">Oscar, padel coach</a>
   <nav aria-label="This site"><a href="${path(ctx, '#offer')}">What Oscar offers</a><a href="/gallery/">Photos and video</a><a href="${path(ctx, '#contact')}">Get in touch</a></nav></header>`;
-  const main = home ? HOME[ctx.n]() : gal ? galleryBody() : `<section class="interview">${interviewBody()}</section>`;
+  const main = home ? HOME[ctx.n]() : gal ? galleryBody() : mat ? maturityBody() : `<section class="interview">${interviewBody()}</section>`;
   return `${head(ctx, { title, desc, url })}
 <body class="d${ctx.n}">
 <a class="skip" href="#main">Skip to content</a>
@@ -232,7 +268,7 @@ for (const d of DESIGNS) {
   const root = live ? 'site' : `site/d/${d.n}`;
   write(`${root}/index.html`, page(ctx, 'home'));
   write(`${root}/interview/index.html`, page(ctx, 'interview'));
-  if (live) write(`${root}/gallery/index.html`, page(ctx, 'gallery'));
+  if (live) { write(`${root}/gallery/index.html`, page(ctx, 'gallery')); write(`${root}/maturity/index.html`, page(ctx, 'maturity')); }
 }
 
 // /designs/ : the five side by side, the table, the recommendations, the pick, how to choose, the rounds.

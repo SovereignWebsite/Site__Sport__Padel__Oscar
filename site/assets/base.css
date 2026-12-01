@@ -57,3 +57,13 @@ h2{line-height:1.2}
 .vplay{align-self:flex-start;font:inherit;padding:.5rem .9rem;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 .vplay:focus-visible{outline:3px solid var(--ball,#d6f23a);outline-offset:2px}
 .vabout code{overflow-wrap:anywhere}
+
+/* Design maturity page */
+.maturity{max-width:64rem}
+.mstat{padding:1rem;border-left:6px solid var(--court,#1b4f9c);background:rgba(27,79,156,.08);border-radius:8px}
+.mtable{width:100%;border-collapse:collapse;margin:1rem 0}
+.mtable caption{text-align:left;font-weight:700;padding-bottom:.5rem}
+.mtable th,.mtable td{text-align:left;vertical-align:top;padding:.6rem .5rem;border-top:1px solid var(--line,#ccd)}
+.mtable th[scope=row]{white-space:nowrap}
+.st{font-weight:700;white-space:nowrap}
+@media (max-width:600px){.mtable,.mtable tbody,.mtable tr,.mtable th,.mtable td{display:block}.mtable thead{position:absolute;left:-9999px}.mtable tr{border-top:1px solid var(--line,#ccd);padding:.5rem 0}.mtable th,.mtable td{border:0;padding:.2rem 0}}

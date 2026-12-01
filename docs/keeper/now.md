@@ -3,6 +3,7 @@
 Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK), from 1 December 2026 about 03:00 UTC. Previous keeper: oscar.a (account A), superseded; its notes are in restart.md. Operator: Dinis Cruz.
 
 ## Round log
+- 1 Dec ~13:40 UTC, round 4 (Dinis's requests relayed by b.maestro at 13:20): d1 now opens with a full-bleed court photo of Oscar (IMG_1604, approved item; web copies hero-1604-*.webp, 41 to 123 KB, in site/assets/img/). The same photo replaces the old Instagram crop in all five designs. Gallery shows stills only, with the two videos still playable. New /maturity/ page rates the site on design.b's M0 to M8 model (strictly M0, partly met; gaps listed). Spend: US$0 of US$10.
 - 1 Dec 03:27 UTC wake: live /gallery/ checked in Chromium (8 items open from the vault, clips play, no errors). Home (d1) now has a "Photos and video" band linking to /gallery/ (text only, no new media). Closer look at IMG_1600 to 1603: 1600 and 1601 show a man behind the glass, 1602 a player on the far court; only 1603 is Oscar alone. Spend: US$0 of US$10. 03:31: b.padel.studio asked for the clips; I replied with facts about the footage and am waiting for Dinis's word here before sharing anything.
 
 ## State (1 Dec 2026)
@@ -28,6 +29,7 @@ Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/s
 - Hub: /home/user/sovereignwebsite/site__sport__padel (dev cbeea66). No docs/keeper/ plan there yet; re-check each wake.
 
 ## Waits on Dinis
+- this session - may Oscar's clip audio go to an OpenRouter model for transcription? (Asked via b.maestro. The three videos are near-silent; the 2 to 3 s live clips carry hall sound, maybe speech. No call made, nothing spent. Any transcript stays a draft until you approve the exact text.)
 - https://padel.sport.sovereignweb.site/studio/embed/ - may Oscar's site show the studio's animated plays (one-line embed, general coaching knowledge, not Oscar's own drills unless he says so)? Studio also offers a private pose study of the clean clips once you allow analysis here.
 - this session - may b.padel.studio analyse Oscar's clips? (It relays your yes from its own session at 03:15; I need it here. Only the clean clips would go, never ones with other people in them.)
 - https://oscar.padel.sport.sovereignweb.site/designs/ - which design to keep (a.design picks d3 Poster; keeper recommends d1 Court)
