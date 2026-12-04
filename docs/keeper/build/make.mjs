@@ -14,7 +14,9 @@ const FACE = {
   a: { tall: '/assets/img/face-court-portrait.webp', wide: '/assets/img/face-1606-1600.webp', wide_small: '/assets/img/face-1606-960.webp', alt: 'Oscar on court in a blue beanie and jacket, racket out to his side, talking as he coaches.', credit: 'Photos by Dinis Cruz, 26 November and 1 December 2026.' },
   b: { tall: '/assets/img/face-1609-portrait.webp', alt: 'Oscar on court at Rocks Lane Chiswick in a blue beanie and jacket, racket raised, mid-sentence.' },
 };
-const faceFig = (f, cls) => `<figure class="lead-photo face ${cls}"><img src="${f.tall}" width="900" height="1200" alt="${esc(f.alt)}" fetchpriority="high"></figure>`;
+FACE.serve = { tall: '/assets/img/ig-serve-load.webp', w: 800, h: 1000, alt: 'Oscar in white on an indoor court, racket raised behind his head, about to serve.' };
+FACE.volley = { tall: '/assets/img/ig-low-volley.webp', w: 640, h: 800, alt: 'Oscar in a light blue shirt at Rocks Lane, crouching low to play a ball off the floor.' };
+const faceFig = (f, cls) => `<figure class="lead-photo face ${cls}"><img src="${f.tall}" width="${f.w || 900}" height="${f.h || 1200}" alt="${esc(f.alt)}" fetchpriority="high"></figure>`;
 const TAKEN = '25 November 2026';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -72,7 +74,7 @@ ${css}
 function bar(ctx) {
   const cards = DESIGNS.map((d) => {
     const cur = d.n === ctx.n;
-    const href = d.n === 1 ? '/' : `/d/${d.n}/`;
+    const href = (d.n === 1 ? '/' : `/d/${d.n}/`) + (ctx.rest || '');
     return `<li><a class="pcard" href="${href}"${cur ? ' aria-current="page"' : ''}><img src="${shot(d)}" width="${THUMB.w}" height="${THUMB.h}" alt="${esc(d.alt)}" loading="lazy"><span class="pname">${d.n}. ${d.name}${d.n === 1 ? ' (Live)' : ''}</span><span class="pidea">${esc(d.idea)}</span></a></li>`;
   }).join('\n');
   const note = ctx.live || ctx.n === 0 ? '' : `\n  <p class="pnote">Preview: d${ctx.n}, ${DESIGNS[ctx.n - 1].name}. The live site uses d1. <a href="/designs/">All five, side by side</a></p>`;
@@ -120,7 +122,6 @@ function foot(ctx) {
   <a href="/transcripts/">Transcripts</a>
 </nav>
 <section class="sources" aria-label="Where the facts come from"><h2>Where the facts come from</h2><ul>${(c.sources || []).map((x) => `<li>${esc(x.fact)}: ${x.url ? `<a href="${esc(x.url)}"${x.url.startsWith('http') ? ' rel="noopener"' : ''}>${esc(x.source)}</a>` : esc(x.source)}, ${esc(x.when)}.</li>`).join('')}</ul><p>Nothing else is claimed. Oscar has not checked these yet.</p></section>
-<section class="yours" aria-labelledby="yours-h"><h2 id="yours-h">This site is yours, Oscar</h2><p>Everything here lives in one repository: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Oscar">github.com/SovereignWebsite/Site__Sport__Padel__Oscar</a>. Ask Dinis Cruz for edit access, then change it yourself or with Claude, which can read the repository and make the edits for you.</p><p>Things you can change: your words, where and whom you coach, prices, a timetable, a way to book, which photos and videos appear, and which of the five designs is live, or a mix of them.</p></section>
 <p class="licence">The site's own words, code and drawings are shared under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>. Photos and videos of Oscar stay his and are not covered by that licence.</p>
 <p>Part of the <a href="https://padel.sport.sovereignweb.site/">Padel family</a> of sites. A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Oscar">github.com/SovereignWebsite/Site__Sport__Padel__Oscar</a>.</p>
 </footer>`;
@@ -166,10 +167,9 @@ const HOME = {
   </picture>
   <div class="hero-over">
     <p class="kicker">Padel coach and personal trainer</p>
-    <h1>Oscar, padel coach</h1>
+    <h1 class="bigname">Oscar<span class="visually-hidden">, padel coach</span></h1>
     <p class="lead">${esc(P.years_text)}. ${esc(P.tagline)}</p>
-    <ol class="minicourt" aria-label="What he offers">${c.offers.map((o, i) => `<li><span>${i + 1}</span>${esc(o.title)}</li>`).join('')}</ol>
-    <p class="hero-actions">${igBtn()} <a class="btn ghost" href="/gallery/">Photos and video</a></p>
+    <p class="hero-actions">${igBtn()}</p>
     <p class="hero-credit">${esc(FACE.a.credit)}</p>
   </div>
 </section>
@@ -180,7 +180,7 @@ ${playsBand('band')}
 <section id="contact" class="band contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   2: () => `<section class="top">
-  ${faceFig(FACE.a, 'screen')}
+  ${faceFig(FACE.serve, 'screen')}
   <h1>Oscar, padel coach</h1>
   <p>${igBtn()}</p>
   <ul class="tiles">
@@ -223,7 +223,7 @@ ${playsBand('', 'Also showing: padel plays', false)}
 <section id="photos" class="seealso"><h2>See also</h2><ul><li><a href="/gallery/">Photos and video</a>: stills from Oscar's Instagram reels, and fourteen photos and two short clips of him on court at Rocks Lane Chiswick.</li><li id="plays"><a href="/plays/">Padel plays</a>: animated plays from the Padel Studio, part of the Padel family.</li></ul></section>`,
 
   5: () => `<section class="intro">
-  ${faceFig(FACE.a, 'card')}
+  ${faceFig(FACE.volley, 'card')}
   <p class="kicker">Before the drills: meet the coach</p>
   <h1>Train with Oscar</h1>
   <p class="lead">Padel coach and personal trainer, ${esc(P.years_text)}. Three drill cards below, one for each thing he offers.</p>
@@ -231,13 +231,15 @@ ${playsBand('', 'Also showing: padel plays', false)}
 <section id="offer" aria-labelledby="offer-h"><h2 id="offer-h">What Oscar offers <span class="hint">Swipe for more</span></h2>
   <ul class="cards" tabindex="0" aria-label="Services, scroll sideways">${offerItems('li', (o, i) => `${court('mini', ROUTES[i % 3])}<span class="step">${i + 1} of ${c.offers.length}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>`)}</ul>
 </section>
-${playsBand('drill', 'Drill 4: watch a play', false)}
-<section id="photos" class="drill"><h2>Drill 5: see him on court</h2><a class="onecard" href="/gallery/"><img src="/assets/img/court-1607-800.webp" width="600" height="800" loading="lazy" alt="Oscar on court, holding his racket up at chest height."><span>Fourteen photos and two short clips from Rocks Lane Chiswick</span></a></section>
+${playsBand('drill', 'Next card: watch a play', false)}
+<section id="photos" class="drill"><h2>Last card: see him on court</h2><a class="onecard" href="/gallery/"><img src="/assets/img/court-1607-800.webp" width="600" height="800" loading="lazy" alt="Oscar on court, holding his racket up at chest height."><span>Fourteen photos and two short clips from Rocks Lane Chiswick</span></a></section>
 <section id="about"><h2>About Oscar</h2>${ABOUT[5]}${portrait()}</section>
 <section id="contact" class="contact"><h2>Get in touch</h2><p>${esc(c.contact.text)}</p><p class="handle">@${esc(P.instagram.handle)} on Instagram</p><p>${igBtn()}</p></section>
 <div class="fixbar"><a class="btn" href="${IG}" rel="noopener">Message Oscar on Instagram</a></div>`
 };
 
+const YOURS = `<section class="yours" aria-labelledby="yours-h"><h2 id="yours-h">This site is yours, Oscar</h2><p>Everything here lives in one repository: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Oscar">github.com/SovereignWebsite/Site__Sport__Padel__Oscar</a>. Ask Dinis Cruz for edit access, then change it yourself or with Claude, which can read the repository and make the edits for you.</p><p>Things you can change: your words, where and whom you coach, prices, a timetable, a way to book, which photos and videos appear, and which of the five designs is live, or a mix of them.</p></section>
+`;
 const interviewBody = () => `<h1>Interview questions for Oscar</h1>
 <p class="lead">For Dinis Cruz to ask Oscar, so that Oscar can extend this site himself. Nothing here is on the site until Oscar has answered and agreed.</p>
 <p>Not on the site yet: ${c.not_yet.join(', ')}.</p>
@@ -348,7 +350,7 @@ ${volleysBody()}
 
 // Floating "5 designs" button (Dinis, 4 Dec, via b.padel.studio: the five designs always visible, to mix and match).
 // Adapted from dima.b's tools/fab.py: details/summary, CSS only, no script.
-const fab = (here) => `<details class="fab"><summary>5<span class="fab-l"> designs</span></summary><div class="fab-panel"><p>Five looks for this site. Open one, then mix and match: Oscar chooses what the site keeps.</p><ul>${DESIGNS.map((d) => { const href = d.n === 1 ? '/' : `/d/${d.n}/`; return `<li><a href="${href}"${here === href ? ' aria-current="page"' : ''}><img src="/assets/designs/d${d.n}.jpg" width="117" height="253" alt="" loading="lazy"><span class="fab-n">${d.n}. ${esc(d.name)}</span></a></li>`; }).join('')}</ul><p class="fab-all"><a href="/designs/">Compare all five</a></p></div></details>`;
+const fab = (cur, rest = '') => `<details class="fab"><summary>5<span class="fab-l"> designs</span></summary><div class="fab-panel"><p>Five looks for this site. Open one, then mix and match: Oscar chooses what the site keeps. The one you pick stays as you move around.</p><ul>${DESIGNS.map((d) => { const href = (d.n === 1 ? '/' : `/d/${d.n}/`) + rest; return `<li><a href="${href}"${cur === d.n ? ' aria-current="page"' : ''}><img src="/assets/designs/d${d.n}.jpg" width="117" height="253" alt="" loading="lazy"><span class="fab-n">${d.n}. ${esc(d.name)}</span></a></li>`; }).join('')}</ul><p class="fab-all"><a href="/designs/">Compare all five</a></p></div></details>`;
 
 // "Working on volleys with this legend": Oscar's own Instagram post with @rockslanepadel, Richard coaching him.
 // Silent clips and pose videos from the Padel Studio (b.padel.studio), passed on at Dinis's word on 4 Dec 2026.
@@ -365,24 +367,29 @@ const volleysBody = () => `<section id="volleys" class="volleys" aria-labelledby
 <p class="igcredit">Video: <a href="${IG}" rel="noopener">@${esc(P.instagram.handle)}</a> with <a href="https://www.instagram.com/rockslanepadel/" rel="noopener">@rockslanepadel</a>. Captions as posted. Pose analysis: <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a>.</p>
 <ol class="vclips">${VOLLEYS.map(([f, secs, title, point, lines, pose]) => `<li><figure><video controls muted playsinline preload="none" width="360" height="546" poster="/assets/img/volleys-${f}.webp"><source src="/assets/video/volleys-${f}.mp4" type="video/mp4"></video><figcaption><strong>${esc(title)}</strong> (${secs} s). ${esc(point)}</figcaption></figure><details><summary>The captions as text</summary><p>${lines.map(esc).join(' / ')}</p></details>${pose ? `<details class="pose"><summary>With the Studio's pose figure</summary><video controls muted playsinline preload="none" width="640" height="486" poster="/assets/img/volleys-${f}-avatar.webp"><source src="/assets/video/volleys-${f}-avatar.mp4" type="video/mp4"></video><p class="note">The Padel Studio's estimate of Oscar's pose, seen from behind: left and right can swap, and only the knee angles are measured.</p></details>` : ''}</li>`).join('')}</ol></section>`;
 const DRAFT = `<p class="draft-note"><strong>Draft.</strong> Oscar has not seen this site yet. Facts come from his public Instagram and from Dinis Cruz; <a href="/interview/">Oscar can correct them</a>.</p>`;
-function page(ctx, kind) {
+// Keep the chosen design on every internal page (Dinis, 4 Dec: "make sure that you don't lose the design ... as I navigated").
+const keep = (ctx, html) => ctx.live ? html : html.replace(/href="\/(gallery|plays|maturity|guidance|transcripts|interview)\//g, `href="${ctx.base}$1/`);
+const REST = { home: '', gallery: 'gallery/', maturity: 'maturity/', guidance: 'guidance/', plays: 'plays/', transcripts: 'transcripts/', interview: 'interview/' };
+function page(ctx0, kind) {
+  const ctx = { ...ctx0, rest: REST[kind] };
   const home = kind === 'home', gal = kind === 'gallery', mat = kind === 'maturity', gui = kind === 'guidance', ply = kind === 'plays', trn = kind === 'transcripts';
   const url = home ? ctx.base : gal ? `${ctx.base}gallery/` : mat ? `${ctx.base}maturity/` : gui ? `${ctx.base}guidance/` : ply ? `${ctx.base}plays/` : trn ? `${ctx.base}transcripts/` : `${ctx.base}interview/`;
   const title = home ? S.name : gal ? `Photos and video: ${S.name}` : mat ? `Design maturity: ${S.name}` : gui ? `Guidance: ${S.name}` : ply ? `Padel plays: ${S.name}` : trn ? `Transcripts: ${S.name}` : `Interview questions: ${S.name}`;
   const desc = home ? S.description : gal ? 'Photos and short clips of Oscar on court, served from his own encrypted vault.' : mat ? 'Where this site stands on the design maturity model, M0 to M8, with the evidence and the next steps.' : gui ? 'Where Dinis Cruz answers open questions about this site and leaves signed notes for its keeper.' : ply ? 'Animated padel plays from the Padel Studio, part of the Padel family.' : trn ? 'How the words in the clips of Oscar are transcribed with an AI model: the steps, the model and the cost.' : 'The questions to ask Oscar so that he can extend this site: where he coaches, levels, prices, availability, achievements, fundraising, photos and contact.';
   const hdr = `<header class="hd"><p class="padel-family"><a href="https://padel.sport.sovereignweb.site/">Part of the Padel family</a> <a class="ask" href="/guidance/">Ask for guidance</a></p>${home ? '' : DRAFT}<a class="brand" href="${ctx.base}">Oscar, padel coach</a>
-  <nav aria-label="This site"><a href="${path(ctx, '#offer')}">What Oscar offers</a><a href="/gallery/">Photos and video</a><a href="${home ? path(ctx, '#plays') : '/plays/'}">Plays</a><a href="${path(ctx, '#contact')}">Get in touch</a></nav></header>`;
-  const main = home ? HOME[ctx.n]().replace('</section>', `</section>\n<div class="draft-after">${DRAFT}</div>`) : gal ? galleryBody() : mat ? maturityBody() : gui ? guidanceBody() : ply ? playsBody() : trn ? transcriptsBody() : `<section class="interview">${interviewBody()}</section>`;
+  <nav aria-label="This site"><a href="${path(ctx, '#offer')}">Offers</a><a href="/gallery/">Photos and video</a><a href="${home ? path(ctx, '#plays') : '/plays/'}">Plays</a><a href="${path(ctx, '#contact')}">Contact</a></nav></header>`;
+  const main = home ? HOME[ctx.n]().replace('</section>', `</section>\n<div class="draft-after">${DRAFT}</div>`) : gal ? galleryBody() : mat ? maturityBody() : gui ? guidanceBody() : ply ? playsBody() : trn ? transcriptsBody() : `<section class="interview">${interviewBody()}</section>
+${YOURS}`;
   return `${head(ctx, { title, desc, url })}
 <body class="d${ctx.n}">
 <a class="skip" href="#main">Skip to content</a>
 ${bar(ctx)}
-${hdr}
+${keep(ctx, hdr)}
 <main id="main">
-${main}
+${keep(ctx, main)}
 </main>
-${foot(ctx)}
-${fab(home ? ctx.base : '')}${gal ? '\n<script src="/assets/vault-media.js" defer></script>' : ''}${gui ? '\n<script src="/assets/guidance.js" defer></script>' : ''}${ply ? '\n<script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>\n<script src="https://padel.sport.sovereignweb.site/studio/film-embed.js" defer></script>\n<script src="https://padel.sport.sovereignweb.site/lib/level-finder.js" defer></script>\n<script src="https://padel.sport.sovereignweb.site/lib/court-lab.js" defer></script>' : ''}
+${keep(ctx, foot(ctx))}
+${fab(ctx.n, ctx.rest)}${gal ? '\n<script src="/assets/vault-media.js" defer></script>' : ''}${gui ? '\n<script src="/assets/guidance.js" defer></script>' : ''}${ply ? '\n<script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>\n<script src="https://padel.sport.sovereignweb.site/studio/film-embed.js" defer></script>\n<script src="https://padel.sport.sovereignweb.site/lib/level-finder.js" defer></script>\n<script src="https://padel.sport.sovereignweb.site/lib/court-lab.js" defer></script>' : ''}
 </body>
 </html>
 `;
@@ -396,7 +403,7 @@ for (const d of DESIGNS) {
   const root = live ? 'site' : `site/d/${d.n}`;
   write(`${root}/index.html`, page(ctx, 'home'));
   write(`${root}/interview/index.html`, page(ctx, 'interview'));
-  if (live) { write(`${root}/gallery/index.html`, page(ctx, 'gallery')); write(`${root}/maturity/index.html`, page(ctx, 'maturity')); write(`${root}/guidance/index.html`, page(ctx, 'guidance')); write(`${root}/plays/index.html`, page(ctx, 'plays')); write(`${root}/transcripts/index.html`, page(ctx, 'transcripts')); }
+  { write(`${root}/gallery/index.html`, page(ctx, 'gallery')); write(`${root}/maturity/index.html`, page(ctx, 'maturity')); write(`${root}/guidance/index.html`, page(ctx, 'guidance')); write(`${root}/plays/index.html`, page(ctx, 'plays')); write(`${root}/transcripts/index.html`, page(ctx, 'transcripts')); }
 }
 
 // /designs/ : the five side by side, the table, the recommendations, the pick, how to choose, the rounds.
@@ -445,7 +452,7 @@ ${DESIGNS.map((d) => `<tr><th scope="row"><a href="${d.n === 1 ? '/' : `/d/${d.n
 ${row(true)}
 </main>
 ${foot({ base: '/' })}
-${fab('/designs/')}
+${fab(0)}
 </body>
 </html>
 `);

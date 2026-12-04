@@ -71,3 +71,14 @@ main>.hero-photo{display:block;min-height:0}
 /* Face-led (4 Dec): on phones a tall photo framed on his face, words on the dark band below */
 @media (max-width:799px){.hero-photo picture,.hero-photo img{height:36vh}.hero-photo img{object-position:center 12%}}
 @media (min-width:800px){.hero-photo img{object-position:left 25%}}
+/* Dinis, 4 Dec: design 1 is the big-photo design: a full-bleed photo, his name huge, one line, one button */
+.hero-over h1.bigname{font-size:clamp(5rem,26vw,10rem);line-height:.82;margin:.1rem 0 .6rem;color:#d6f23a;text-transform:uppercase;letter-spacing:-.03em}
+.hero-over .kicker{color:#fff;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
+@media (max-width:799px){
+main>.hero-photo{display:flex;align-items:flex-end;min-height:calc(100vh - 8rem);min-height:calc(100svh - 8rem)}
+.hero-photo picture,.hero-photo img{position:absolute;inset:0;height:100%;width:100%}
+.hero-photo img{object-position:center 12%}
+.hero-photo::after{display:block;background:linear-gradient(180deg,rgba(6,16,31,0) 30%,rgba(6,16,31,.75) 55%,rgba(6,16,31,.95) 75%)}
+.hero-over{padding:1rem 1rem 1.25rem}
+.hero-over .lead{font-size:1.05rem;margin:.2rem 0 .8rem}
+}

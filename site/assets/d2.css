@@ -39,3 +39,4 @@ h2{text-transform:none;letter-spacing:0;font-size:1.35rem;font-weight:800}
 h1{text-transform:none;letter-spacing:0;font-weight:800}
 p,li,dd{font-weight:600}
 .plays-band .court{max-width:100%;height:auto}
+@media (max-width:599px){.d2 .hd nav{gap:.55rem;font-size:.9rem}}
