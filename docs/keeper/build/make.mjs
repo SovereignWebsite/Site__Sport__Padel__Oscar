@@ -9,6 +9,12 @@ import { dirname } from 'node:path';
 
 const c = JSON.parse(readFileSync('site/data/coach.json', 'utf8'));
 const S = c.site, P = c.coach, IG = P.instagram.url, photo = c.photos[0];
+// Face-led first screens (Dinis, 4 Dec: coach sites built around the coach's face). Crops of the approved photos IMG_1606 and IMG_1609.
+const FACE = {
+  a: { tall: '/assets/img/face-1606-portrait.webp', wide: '/assets/img/face-1606-1600.webp', wide_small: '/assets/img/face-1606-960.webp', alt: 'Oscar on court at Rocks Lane Chiswick in a blue beanie and jacket, racket out to his side, talking as he coaches.' },
+  b: { tall: '/assets/img/face-1609-portrait.webp', alt: 'Oscar on court at Rocks Lane Chiswick in a blue beanie and jacket, racket raised, mid-sentence.' },
+};
+const faceFig = (f, cls) => `<figure class="lead-photo face ${cls}"><img src="${f.tall}" width="900" height="1200" alt="${esc(f.alt)}" fetchpriority="high"></figure>`;
 const TAKEN = '25 November 2026';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -142,8 +148,8 @@ const instagramLink = `<a href="${IG}" rel="noopener">@${esc(P.instagram.handle)
 const HOME = {
   1: () => `<section class="hero-photo">
   <picture>
-    <source media="(min-width: 760px)" srcset="${c.hero.wide_small} 960w, ${c.hero.wide} 1920w" sizes="100vw">
-    <img src="${c.hero.tall}" width="900" height="1200" alt="${esc(photo.alt)}" fetchpriority="high">
+    <source media="(min-width: 760px)" srcset="${FACE.a.wide_small} 960w, ${FACE.a.wide} 1600w" sizes="100vw">
+    <img src="${FACE.a.tall}" width="900" height="1200" alt="${esc(FACE.a.alt)}" fetchpriority="high">
   </picture>
   <div class="hero-over">
     <p class="kicker">Padel coach and personal trainer</p>
@@ -161,13 +167,13 @@ ${playsBand('band')}
 <section id="contact" class="band contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   2: () => `<section class="top">
+  ${faceFig(FACE.a, 'screen')}
   <h1>Oscar, padel coach</h1>
+  <p>${igBtn()}</p>
   <ul class="tiles">
     <li><span class="big">${esc(P.years)}</span><span>years of coaching experience</span></li>
     <li><span class="big">16</span><span>photos and clips from court</span></li>
   </ul>
-  <p>${igBtn()}</p>
-  <figure class="lead-photo screen"><img src="/assets/img/court-1606-800.webp" width="600" height="800" alt="Oscar on court at Rocks Lane Chiswick, racket raised in his right hand."></figure>
 </section>
 <section id="offer"><h2>The score</h2><p class="note">New to padel? A game is scored 15, 30, 40, then game, like tennis. Here each point is one thing Oscar offers.</p><ol class="offers">${offerItems('li', (o, i) => `<span class="num">${['15', '30', '40'][i] || i + 1}</span><span><strong>${esc(o.title)}</strong><br>${esc(o.text)}</span>`)}</ol></section>
 ${photosBand('replays', 'Replays', 'Fourteen photos and two short clips from court at Rocks Lane Chiswick.')}
@@ -176,7 +182,7 @@ ${playsBand('board', 'Tactics board')}
 <section id="contact" class="contact"><h2><span class="game">Game.</span> Get in touch</h2>${contactBlock}</section>`,
 
   3: () => `<section class="cover">
-  <img class="cover-img" src="${photo.file}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}">
+  <img class="cover-img" src="${FACE.b.tall}" width="900" height="1200" alt="${esc(FACE.b.alt)}" fetchpriority="high">
   <div class="cover-text">
     <h1>Oscar<span>padel coach</span></h1>
     <p class="lead">Personal trainer. ${esc(P.years_text)}.</p>
@@ -192,11 +198,11 @@ ${playsBand('', 'Also showing: padel plays', false)}
 <section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   4: () => `<section>
+  ${faceFig(FACE.b, 'plate')}
   <h1>Oscar, padel coach</h1>
   <p class="lead">${esc(P.role)}, with ${esc(P.years_text)}. ${esc(P.tagline)}</p>
-  <p>${esc(c.contact.text)}</p>
   <p>${igBtn()}</p>
-  <figure class="lead-photo plate"><img src="/assets/img/court-1607-800.webp" width="600" height="800" alt="Oscar on court at Rocks Lane Chiswick, holding his racket up at chest height."></figure>
+  <p>${esc(c.contact.text)}</p>
 </section>
 <section id="offer"><h2>What Oscar offers</h2><dl class="offers">${c.offers.map((o) => `<dt>${esc(o.title)}</dt><dd>${esc(o.text)}</dd>`).join('')}</dl></section>
 <section id="about"><h2>About Oscar</h2>${ABOUT[4]}${portrait('small')}</section>
@@ -204,10 +210,10 @@ ${playsBand('', 'Also showing: padel plays', false)}
 <section id="photos" class="seealso"><h2>See also</h2><ul><li><a href="/gallery/">Photos and video</a>: fourteen photos and two short clips of Oscar on court at Rocks Lane Chiswick.</li><li id="plays"><a href="/plays/">Padel plays</a>: animated plays from the Padel Studio, part of the Padel family.</li></ul></section>`,
 
   5: () => `<section class="intro">
+  ${faceFig(FACE.a, 'card')}
   <p class="kicker">Before the drills: meet the coach</p>
   <h1>Train with Oscar</h1>
   <p class="lead">Padel coach and personal trainer, ${esc(P.years_text)}. Three drill cards below, one for each thing he offers.</p>
-  <figure class="lead-photo card"><img src="/assets/img/court-1609-800.webp" width="600" height="800" alt="Oscar on court at Rocks Lane Chiswick, racket raised above his shoulder."></figure>
 </section>
 <section id="offer" aria-labelledby="offer-h"><h2 id="offer-h">What Oscar offers <span class="hint">Swipe for more</span></h2>
   <ul class="cards" tabindex="0" aria-label="Services, scroll sideways">${offerItems('li', (o, i) => `${court('mini', ROUTES[i % 3])}<span class="step">${i + 1} of ${c.offers.length}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>`)}</ul>
@@ -323,14 +329,15 @@ const galleryBody = () => `<section class="gallery" aria-labelledby="gh" data-va
 <details class="vabout"><summary>Where these photos are kept</summary><p>${esc(V.about)}</p><p>Vault <code>${V.vault_id}</code> on <code>${V.server.replace('https://', '')}</code>.</p></details>
 </section>`;
 
+const DRAFT = `<p class="draft-note"><strong>Draft.</strong> Oscar has not seen this site yet. Facts come from his public Instagram and from Dinis Cruz; <a href="/interview/">Oscar can correct them</a>.</p>`;
 function page(ctx, kind) {
   const home = kind === 'home', gal = kind === 'gallery', mat = kind === 'maturity', gui = kind === 'guidance', ply = kind === 'plays', trn = kind === 'transcripts';
   const url = home ? ctx.base : gal ? `${ctx.base}gallery/` : mat ? `${ctx.base}maturity/` : gui ? `${ctx.base}guidance/` : ply ? `${ctx.base}plays/` : trn ? `${ctx.base}transcripts/` : `${ctx.base}interview/`;
   const title = home ? S.name : gal ? `Photos and video: ${S.name}` : mat ? `Design maturity: ${S.name}` : gui ? `Guidance: ${S.name}` : ply ? `Padel plays: ${S.name}` : trn ? `Transcripts: ${S.name}` : `Interview questions: ${S.name}`;
   const desc = home ? S.description : gal ? 'Photos and short clips of Oscar on court, served from his own encrypted vault.' : mat ? 'Where this site stands on the design maturity model, M0 to M8, with the evidence and the next steps.' : gui ? 'Where Dinis Cruz answers open questions about this site and leaves signed notes for its keeper.' : ply ? 'Animated padel plays from the Padel Studio, part of the Padel family.' : trn ? 'How the words in the clips of Oscar are transcribed with an AI model: the steps, the model and the cost.' : 'The questions to ask Oscar so that he can extend this site: where he coaches, levels, prices, availability, achievements, fundraising, photos and contact.';
-  const hdr = `<header class="hd"><p class="padel-family"><a href="https://padel.sport.sovereignweb.site/">Part of the Padel family</a> <a class="ask" href="/guidance/">Ask for guidance</a></p><p class="draft-note"><strong>Draft.</strong> Oscar has not seen this site yet. Facts come from his public Instagram and from Dinis Cruz; <a href="/interview/">Oscar can correct them</a>.</p><a class="brand" href="${ctx.base}">Oscar, padel coach</a>
+  const hdr = `<header class="hd"><p class="padel-family"><a href="https://padel.sport.sovereignweb.site/">Part of the Padel family</a> <a class="ask" href="/guidance/">Ask for guidance</a></p>${home ? '' : DRAFT}<a class="brand" href="${ctx.base}">Oscar, padel coach</a>
   <nav aria-label="This site"><a href="${path(ctx, '#offer')}">What Oscar offers</a><a href="/gallery/">Photos and video</a><a href="${home ? path(ctx, '#plays') : '/plays/'}">Plays</a><a href="${path(ctx, '#contact')}">Get in touch</a></nav></header>`;
-  const main = home ? HOME[ctx.n]() : gal ? galleryBody() : mat ? maturityBody() : gui ? guidanceBody() : ply ? playsBody() : trn ? transcriptsBody() : `<section class="interview">${interviewBody()}</section>`;
+  const main = home ? HOME[ctx.n]().replace('</section>', `</section>\n<div class="draft-after">${DRAFT}</div>`) : gal ? galleryBody() : mat ? maturityBody() : gui ? guidanceBody() : ply ? playsBody() : trn ? transcriptsBody() : `<section class="interview">${interviewBody()}</section>`;
   return `${head(ctx, { title, desc, url })}
 <body class="d${ctx.n}">
 <a class="skip" href="#main">Skip to content</a>

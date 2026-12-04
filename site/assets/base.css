@@ -110,3 +110,10 @@ button.btn{border:0;cursor:pointer;font:inherit}
 .wall .pstrip li:first-child{grid-row:span 2}
 .wall .pstrip li:first-child img{aspect-ratio:auto;height:100%}
 .drill .pstrip{grid-template-columns:repeat(3,1fr)}
+/* Face-led first screens (Dinis, 4 Dec 2026): the coach's face leads every design */
+.lead-photo.face{margin:0 0 1rem}
+.lead-photo.face img{max-height:56vh;object-position:center 12%}
+.draft-after{max-width:64rem;margin:.75rem auto 0;padding:0 1rem}
+.draft-after .draft-note{margin:0}
+@media (min-width:800px){.lead-photo.face{max-width:30rem}}
+@media (max-width:799px){.lead-photo.face img{max-height:40vh}.d5 .lead-photo.face img{max-height:52vh}}
