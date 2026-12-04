@@ -208,3 +208,6 @@ body>aside.pbar{position:sticky;top:0}
 .vgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem}
 .vgrid .vitem{scroll-snap-align:start}
 }
+/* design.b round 2 (clean run): on phones the preview line goes, so every design's top bar is 45 px like design 1 */
+@media (max-width:599px){.pbar .pnote{display:none}}
+@media (max-width:799px){.d2 .lead-photo.face img{max-height:58vh}.d4 .lead-photo.face img{max-height:56vh}.d5 .lead-photo.face img{max-height:62vh}}
