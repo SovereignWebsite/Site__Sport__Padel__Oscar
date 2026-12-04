@@ -37,3 +37,5 @@ h1{font-size:clamp(2rem,8vw,3.2rem)}
 .intro .overtext{grid-column:2;grid-row:1;align-self:end}
 .intro .lead{grid-column:2;grid-row:2;align-self:start}
 }
+/* cl-8.padel.studio, round 34 note: the kicker on a solid band over the photo, for contrast */
+@media (max-width:599px){.overphoto .kicker{display:inline-block;background:rgba(0,0,0,.8);padding:.1rem .45rem;border-radius:3px}}

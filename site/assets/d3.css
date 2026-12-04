@@ -76,3 +76,5 @@ main>section.cover{min-height:min(80vh,42rem)}
 .cover-img{left:auto;right:max(0px,calc((100vw - 72rem)/2));width:auto;max-width:55%;height:100%;aspect-ratio:4/5;object-position:center 20%}
 .cover::after{background:linear-gradient(to right,#0a1830 0,#0a1830 35%,rgba(10,24,48,0) 60%)}
 }
+/* cl-8.padel.studio, round 34 note: on wide screens the words are centred on the photo's height and start on the header's left edge */
+@media (min-width:700px){main>section.cover{align-items:center}.cover-text{padding-left:1rem;padding-top:1.5rem;padding-bottom:1.5rem}}

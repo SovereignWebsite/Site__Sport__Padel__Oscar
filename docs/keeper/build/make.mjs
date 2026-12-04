@@ -143,8 +143,9 @@ const IGS = [
 ];
 // design.b round 5: a picture on each of Court's offers, and two inline on the Plain page (stills from Oscar's reels)
 const igImg = (id, cls = '') => { const g = IGS.find((x) => x[0] === id); return `<img class="${cls}" src="/assets/img/${g[0]}.webp" width="${g[1]}" height="${g[2]}" alt="${esc(g[3])}" loading="lazy">`; };
-const ZONE_PICS = ['ig-low-volley', 'ig-lunge', 'ig-serve-load'];
-const zonePic = (i) => igImg(ZONE_PICS[i % ZONE_PICS.length], 'zpic');
+// No still on Personal training: none of the reels shows the gym (cl-8.padel.studio, round 34 note).
+const ZONE_PICS = ['ig-ready-look', 'ig-lunge', null];
+const zonePic = (i) => (ZONE_PICS[i] ? igImg(ZONE_PICS[i], 'zpic') : '');
 const igCredit = () => `<p class="igcredit">Stills from Oscar's Instagram reels, <a href="${IG}" rel="noopener">@${esc(P.instagram.handle)}</a>.</p>`;
 const STRIP = IGS.slice(0, 3);
 const photosBand = (cls = '', h = 'Photos and video', intro = 'Moments from Oscar\'s Instagram reels. The gallery also has fourteen photos and two short clips from Rocks Lane Chiswick.') => `<section id="photos" class="photos ${cls}"><h2>${h}</h2><p>${intro}</p><ul class="pstrip" tabindex="0" aria-label="Stills of Oscar, scroll sideways">${STRIP.map(([f, w, h, a]) => `<li><a href="/gallery/#instagram"><img src="/assets/img/${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(a)}"></a></li>`).join('')}</ul>${igCredit()}<p><a href="/gallery/#volleys">Watch Oscar working on volleys, with Richard</a></p><p><a href="/gallery/">See all the photos and video</a></p></section>`;
@@ -231,7 +232,7 @@ ${playsBand('', 'Also showing: padel plays', false)}
 
   5: () => `<section class="intro">
   <div class="overphoto">${faceFig(FACE.volley, 'card')}
-  <div class="overtext"><p class="kicker">Before the drills: meet the coach</p>
+  <div class="overtext"><p class="kicker">Meet the coach</p>
   <h1 class="namebig"><span class="ns">Train with </span><span class="nb">Oscar</span></h1></div></div>
   <p class="lead">Padel coach and personal trainer, ${esc(P.years_text)}.</p>
 </section>
