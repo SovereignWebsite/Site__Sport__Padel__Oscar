@@ -82,3 +82,6 @@ main>.hero-photo{display:flex;align-items:flex-end;min-height:calc(100vh - 8rem)
 .hero-over{padding:1rem 1rem 1.25rem}
 .hero-over .lead{font-size:1.05rem;margin:.2rem 0 .8rem}
 }
+/* design.b round 5, fix 3: a picture on each offer, out of the flat text panels */
+.courtmap .zone .zpic{display:block;max-width:none;width:calc(100% + 1.4rem);margin:-1rem -.7rem .7rem;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;border-bottom:2px solid #fff}
+@media (max-width:560px){.courtmap .zone .zpic{aspect-ratio:16/10}}

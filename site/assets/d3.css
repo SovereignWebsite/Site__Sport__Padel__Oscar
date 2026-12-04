@@ -62,3 +62,17 @@ main>section.cover{display:flex;flex-direction:column;justify-content:flex-end;m
 .cover::after{display:block;background:linear-gradient(to top,rgba(0,0,0,.92) 0,rgba(0,0,0,.7) 38%,rgba(0,0,0,0) 62%)}
 .cover-text{background:none;padding:1rem 1rem 1.25rem}
 }
+/* design.b round 5, fix 2: the Poster's own opening. Phones: the serve-toss still full bleed, the name across the top like a bill, the line and button at the foot. Wide: the still at its own size on the right, so it stays sharp. */
+@media (max-width:699px){
+.cover-img{object-position:center 20%}
+.cover-text{display:flex;flex-direction:column;min-height:calc(100svh - 6rem);padding-top:.6rem}
+.cover-text .lead{margin-top:auto}
+.cover h1{color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.55)}
+.cover h1 span{color:var(--ball,#d6f23a)}
+.cover::after{background:linear-gradient(to bottom,rgba(0,0,0,.7) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.92) 85%)}
+}
+@media (min-width:700px){
+main>section.cover{min-height:min(80vh,42rem)}
+.cover-img{left:auto;right:max(0px,calc((100vw - 72rem)/2));width:auto;max-width:55%;height:100%;aspect-ratio:4/5;object-position:center 20%}
+.cover::after{background:linear-gradient(to right,#0a1830 0,#0a1830 35%,rgba(10,24,48,0) 60%)}
+}

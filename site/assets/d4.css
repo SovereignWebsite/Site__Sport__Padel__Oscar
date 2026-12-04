@@ -14,3 +14,8 @@ main>section.contact{margin-left:auto;margin-right:auto}
 /* design.b round 6: contact box clear of the phone's edges */
 @media (max-width:599px){main>section.contact{margin-left:1rem;margin-right:1rem;padding:.9rem!important}}
 @media (max-width:799px){.d4 main h1{font-size:clamp(2.6rem,11vw,3.4rem);line-height:1.05}}
+/* design.b round 5, fix 4: two action pictures inline after the offers */
+.inpics{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.2rem 0 .4rem}
+.inpics figure{margin:0}
+.inpics img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.inpics figcaption{font-size:1rem;color:var(--muted);margin-top:.3rem}

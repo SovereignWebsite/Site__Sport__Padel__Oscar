@@ -30,8 +30,8 @@ const DESIGNS = [
     alt: 'Design 3, Poster: Oscar\'s photo filling the screen, his name in large type and an Instagram button.' },
   { n: 4, slug: 'plain', name: 'Plain page', idea: 'Text first, serif, no decoration: it reads like a short letter and prints cleanly.', best: 'Speed, print, and people on slow phones.', weak: 'Looks like the least energetic of the five for a sports coach.', dark: 'no',
     alt: 'Design 4, Plain page: a serif headline and short text, with a link to message Oscar on Instagram.' },
-  { n: 5, slug: 'cards', name: 'Drill cards', idea: 'Swipeable cards for each service and a button fixed at the bottom of the screen.', best: 'Phones: the main action is always one thumb away.', weak: 'Swiping hides the second and third card until you move.', dark: 'no',
-    alt: 'Design 5, Drill cards: a headline, the first of three swipeable service cards, and a bar fixed at the bottom with an Instagram button.' }
+  { n: 5, slug: 'cards', name: 'Drill cards', idea: 'A drill card for each service, stacked on phones, and a button fixed at the bottom of the screen.', best: 'Phones: the main action is always one thumb away.', weak: 'The fixed button takes a strip of the screen on phones.', dark: 'no',
+    alt: 'Design 5, Drill cards: a headline, the first of three service cards, and a bar fixed at the bottom with an Instagram button.' }
 ];
 const THUMB = { w: 117, h: 253 };
 
@@ -141,6 +141,10 @@ const IGS = [
   ['ig-ready-look', 800, 1000, 'Oscar in white, racket across his body, looking up at the ball.'],
   ['ig-serve-ready', 800, 1000, 'Oscar in white at the back of the court, ball and racket in hand, ready to serve.'],
 ];
+// design.b round 5: a picture on each of Court's offers, and two inline on the Plain page (stills from Oscar's reels)
+const igImg = (id, cls = '') => { const g = IGS.find((x) => x[0] === id); return `<img class="${cls}" src="/assets/img/${g[0]}.webp" width="${g[1]}" height="${g[2]}" alt="${esc(g[3])}" loading="lazy">`; };
+const ZONE_PICS = ['ig-low-volley', 'ig-lunge', 'ig-serve-load'];
+const zonePic = (i) => igImg(ZONE_PICS[i % ZONE_PICS.length], 'zpic');
 const igCredit = () => `<p class="igcredit">Stills from Oscar's Instagram reels, <a href="${IG}" rel="noopener">@${esc(P.instagram.handle)}</a>.</p>`;
 const STRIP = IGS.slice(0, 3);
 const photosBand = (cls = '', h = 'Photos and video', intro = 'Moments from Oscar\'s Instagram reels. The gallery also has fourteen photos and two short clips from Rocks Lane Chiswick.') => `<section id="photos" class="photos ${cls}"><h2>${h}</h2><p>${intro}</p><ul class="pstrip" tabindex="0" aria-label="Stills of Oscar, scroll sideways">${STRIP.map(([f, w, h, a]) => `<li><a href="/gallery/#instagram"><img src="/assets/img/${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(a)}"></a></li>`).join('')}</ul>${igCredit()}<p><a href="/gallery/#volleys">Watch Oscar working on volleys, with Richard</a></p><p><a href="/gallery/">See all the photos and video</a></p></section>`;
@@ -175,7 +179,7 @@ const HOME = {
     <p class="hero-credit">${esc(FACE.a.credit)}</p>
   </div>
 </section>
-<section id="offer" class="band courtmap"><h2>What Oscar offers, set out like a court</h2><ol class="zones">${c.offers.map((o, i) => `<li class="zone z${i + 1}"><span class="zn">${i + 1}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p></li>`).join('')}</ol><p class="note">One area for each thing he offers.</p></section>
+<section id="offer" class="band courtmap"><h2>What Oscar offers, set out like a court</h2><ol class="zones">${c.offers.map((o, i) => `<li class="zone z${i + 1}">${zonePic(i)}<span class="zn">${i + 1}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p></li>`).join('')}</ol><p class="note">One area for each thing he offers.</p></section>
 <section id="about" class="band"><h2>About Oscar</h2>${portrait('small')}${aboutText}</section>
 ${photosBand('band')}
 ${playsBand('band')}
@@ -197,12 +201,12 @@ ${playsBand('board', 'Tactics board')}
 <section id="contact" class="contact"><h2><span class="game">Game.</span> Get in touch</h2>${contactBlock}</section>`,
 
   3: () => `<section class="cover">
-  <img class="cover-img" src="${FACE.b.tall}" width="900" height="1200" alt="${esc(FACE.b.alt)}" fetchpriority="high">
+  <img class="cover-img" src="/assets/img/ig-serve-toss.webp" width="800" height="1000" alt="${esc(IGS.find((x) => x[0] === 'ig-serve-toss')[3])}" fetchpriority="high">
   <div class="cover-text">
     <h1>Oscar<span>padel coach</span></h1>
     <p class="lead">Personal trainer. ${esc(P.years_text)}.</p>
     <p>${igBtn()}</p>
-    <p class="cover-credit">${esc(photo.credit)}</p>
+    <p class="cover-credit">Still from Oscar's Instagram reel, <a href="${IG}" rel="noopener">@${esc(P.instagram.handle)}</a>.</p>
   </div>
 </section>
 <div class="ticker" aria-hidden="true"><span>${c.offers.map((o) => esc(o.title)).join(' &middot; ')}</span></div>
@@ -219,7 +223,8 @@ ${playsBand('', 'Also showing: padel plays', false)}
   <p>${igBtn()}</p>
   <p>${esc(c.contact.text)}</p>
 </section>
-<section id="offer"><h2>What Oscar offers</h2><dl class="offers">${c.offers.map((o) => `<dt>${esc(o.title)}</dt><dd>${esc(o.text)}</dd>`).join('')}</dl></section>
+<section id="offer"><h2>What Oscar offers</h2><dl class="offers">${c.offers.map((o) => `<dt>${esc(o.title)}</dt><dd>${esc(o.text)}</dd>`).join('')}</dl>
+<div class="inpics"><figure>${igImg('ig-lunge')}<figcaption>Reaching a low ball at Rocks Lane.</figcaption></figure><figure>${igImg('ig-serve-toss')}<figcaption>The serve toss, indoors.</figcaption></figure></div>${igCredit()}</section>
 <section id="about"><h2>About Oscar</h2>${ABOUT[4]}${portrait('small')}</section>
 <section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>
 <section id="photos" class="seealso"><h2>See also</h2><ul><li><a href="/gallery/">Photos and video</a>: stills from Oscar's Instagram reels, and fourteen photos and two short clips of him on court at Rocks Lane Chiswick.</li><li id="plays"><a href="/plays/">Padel plays</a>: animated plays from the Padel Studio, part of the Padel family.</li></ul></section>`,
@@ -228,10 +233,11 @@ ${playsBand('', 'Also showing: padel plays', false)}
   <div class="overphoto">${faceFig(FACE.volley, 'card')}
   <div class="overtext"><p class="kicker">Before the drills: meet the coach</p>
   <h1 class="namebig"><span class="ns">Train with </span><span class="nb">Oscar</span></h1></div></div>
-  <p class="lead">Padel coach and personal trainer, ${esc(P.years_text)}. Three drill cards below, one for each thing he offers.</p>
+  <p class="lead">Padel coach and personal trainer, ${esc(P.years_text)}.</p>
 </section>
-<section id="offer" aria-labelledby="offer-h"><h2 id="offer-h">What Oscar offers <span class="hint">Swipe for more</span></h2>
-  <ul class="cards" tabindex="0" aria-label="Services, scroll sideways">${offerItems('li', (o, i) => `${court('mini', ROUTES[i % 3])}<span class="step">${i + 1} of ${c.offers.length}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>`)}</ul>
+<section id="offer" aria-labelledby="offer-h"><h2 id="offer-h">What Oscar offers</h2>
+  <p>Three drill cards, one for each thing he offers.</p>
+  <ul class="cards">${offerItems('li', (o, i) => `${court('mini', ROUTES[i % 3])}<span class="step">${i + 1} of ${c.offers.length}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>`)}</ul>
 </section>
 ${playsBand('drill', 'Next card: watch a play', false)}
 <section id="photos" class="drill"><h2>Last card: see him on court</h2><a class="onecard" href="/gallery/"><img src="/assets/img/court-1607-800.webp" width="600" height="800" loading="lazy" alt="Oscar on court, holding his racket up at chest height."><span>Fourteen photos and two short clips from Rocks Lane Chiswick</span></a></section>
