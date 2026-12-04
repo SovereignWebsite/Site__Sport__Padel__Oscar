@@ -11,7 +11,7 @@ const c = JSON.parse(readFileSync('site/data/coach.json', 'utf8'));
 const S = c.site, P = c.coach, IG = P.instagram.url, photo = c.photos[0];
 // Face-led first screens (Dinis, 4 Dec: coach sites built around the coach's face). Crops of the approved photos IMG_1606 and IMG_1609.
 const FACE = {
-  a: { tall: '/assets/img/face-1606-portrait.webp', wide: '/assets/img/face-1606-1600.webp', wide_small: '/assets/img/face-1606-960.webp', alt: 'Oscar on court at Rocks Lane Chiswick in a blue beanie and jacket, racket out to his side, talking as he coaches.' },
+  a: { tall: '/assets/img/face-court-portrait.webp', wide: '/assets/img/face-1606-1600.webp', wide_small: '/assets/img/face-1606-960.webp', alt: 'Oscar on court in a blue beanie and jacket, racket out to his side, talking as he coaches.', credit: 'Photos by Dinis Cruz, 26 November and 1 December 2026.' },
   b: { tall: '/assets/img/face-1609-portrait.webp', alt: 'Oscar on court at Rocks Lane Chiswick in a blue beanie and jacket, racket raised, mid-sentence.' },
 };
 const faceFig = (f, cls) => `<figure class="lead-photo face ${cls}"><img src="${f.tall}" width="900" height="1200" alt="${esc(f.alt)}" fetchpriority="high"></figure>`;
@@ -142,7 +142,8 @@ const igCredit = () => `<p class="igcredit">Stills from Oscar's Instagram reels,
 const STRIP = IGS.slice(0, 3);
 const photosBand = (cls = '', h = 'Photos and video', intro = 'Moments from Oscar\'s Instagram reels. The gallery also has fourteen photos and two short clips from Rocks Lane Chiswick.') => `<section id="photos" class="photos ${cls}"><h2>${h}</h2><p>${intro}</p><ul class="pstrip">${STRIP.map(([f, w, h, a]) => `<li><a href="/gallery/#instagram"><img src="/assets/img/${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(a)}"></a></li>`).join('')}</ul>${igCredit()}<p><a href="/gallery/">See all the photos and video</a></p></section>`;
 const playsBand = (cls = '', h = 'Plays on court', draw = true) => `<section id="plays" class="plays-band ${cls}"><h2>${h}</h2>${draw ? `<figure class="strip">${court()}<figcaption>A padel court seen from above: 20 by 10 metres, with glass walls at both ends.</figcaption></figure>` : ''}<p>Animated padel plays from the Padel Studio, part of the Padel family.</p><p><a href="/plays/">Watch the plays</a></p></section>`;
-const portrait = (cls = '') => `<figure class="portrait ${cls}"><img src="${photo.file}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}"><figcaption>${esc(photo.credit)}</figcaption></figure>`;
+// Oscar's Instagram profile photo, handed over by Dinis Cruz in the keeper's session on 4 Dec 2026 (public-media rule).
+const portrait = (cls = '') => `<figure class="portrait avatar ${cls}"><img src="/assets/img/oscar-profile-640.webp" width="640" height="640" alt="Oscar outdoors at sunset, arms folded, in a plain light grey T-shirt." loading="lazy"><figcaption>Oscar's profile photo, from <a href="${IG}" rel="noopener">@${esc(P.instagram.handle)}</a> on Instagram.</figcaption></figure>`;
 const ABOUT = {
   2: `<p>Ten-plus years on the scoreboard: ${esc(P.first_name)} has coached for ${esc(P.years)} years. His own line: &ldquo;${esc(P.tagline)}&rdquo;</p><p>The rest of the score, where he coaches and who he works with, Oscar will fill in himself.</p>`,
   3: `<p>Padel coach. Personal trainer. ${esc(P.years_text)}. And one line from him: &ldquo;${esc(P.tagline)}&rdquo;</p><p>More to come from Oscar himself.</p>`,
@@ -169,11 +170,11 @@ const HOME = {
     <p class="lead">${esc(P.years_text)}. ${esc(P.tagline)}</p>
     <ol class="minicourt" aria-label="What he offers">${c.offers.map((o, i) => `<li><span>${i + 1}</span>${esc(o.title)}</li>`).join('')}</ol>
     <p class="hero-actions">${igBtn()} <a class="btn ghost" href="/gallery/">Photos and video</a></p>
-    <p class="hero-credit">${esc(photo.credit)}</p>
+    <p class="hero-credit">${esc(FACE.a.credit)}</p>
   </div>
 </section>
 <section id="offer" class="band courtmap"><h2>What Oscar offers, set out like a court</h2><ol class="zones">${c.offers.map((o, i) => `<li class="zone z${i + 1}"><span class="zn">${i + 1}</span><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p></li>`).join('')}</ol><p class="note">One area for each thing he offers.</p></section>
-<section id="about" class="band"><h2>About Oscar</h2>${aboutText}</section>
+<section id="about" class="band"><h2>About Oscar</h2>${portrait('small')}${aboutText}</section>
 ${photosBand('band')}
 ${playsBand('band')}
 <section id="contact" class="band contact"><h2>Get in touch</h2>${contactBlock}</section>`,
@@ -205,7 +206,7 @@ ${playsBand('board', 'Tactics board')}
 <div class="ticker" aria-hidden="true"><span>${c.offers.map((o) => esc(o.title)).join(' &middot; ')}</span></div>
 ${photosBand('wall', 'On court', 'Moments from his Instagram reels. More photos and clips from Rocks Lane Chiswick in the gallery.')}
 <section id="offer"><h2>On the bill</h2><ul class="offers">${offerItems('li', (o) => `<strong>${esc(o.title)}</strong><span>${esc(o.text)}</span>`)}</ul></section>
-<section id="about"><h2>About</h2>${ABOUT[3]}</section>
+<section id="about"><h2>About</h2>${portrait('small')}${ABOUT[3]}</section>
 ${playsBand('', 'Also showing: padel plays', false)}
 <section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
@@ -346,7 +347,7 @@ const galleryBody = () => `<section class="gallery" aria-labelledby="gh" data-va
 
 // Floating "5 designs" button (Dinis, 4 Dec, via b.padel.studio: the five designs always visible, to mix and match).
 // Adapted from dima.b's tools/fab.py: details/summary, CSS only, no script.
-const fab = (here) => `<details class="fab"><summary>5 designs</summary><div class="fab-panel"><p>Five looks for this site. Open one, then mix and match: Oscar chooses what the site keeps.</p><ul>${DESIGNS.map((d) => { const href = d.n === 1 ? '/' : `/d/${d.n}/`; return `<li><a href="${href}"${here === href ? ' aria-current="page"' : ''}><img src="/assets/designs/d${d.n}.jpg" width="117" height="253" alt="" loading="lazy"><span class="fab-n">${d.n}. ${esc(d.name)}</span></a></li>`; }).join('')}</ul><p class="fab-all"><a href="/designs/">Compare all five</a></p></div></details>`;
+const fab = (here) => `<details class="fab"><summary>5<span class="fab-l"> designs</span></summary><div class="fab-panel"><p>Five looks for this site. Open one, then mix and match: Oscar chooses what the site keeps.</p><ul>${DESIGNS.map((d) => { const href = d.n === 1 ? '/' : `/d/${d.n}/`; return `<li><a href="${href}"${here === href ? ' aria-current="page"' : ''}><img src="/assets/designs/d${d.n}.jpg" width="117" height="253" alt="" loading="lazy"><span class="fab-n">${d.n}. ${esc(d.name)}</span></a></li>`; }).join('')}</ul><p class="fab-all"><a href="/designs/">Compare all five</a></p></div></details>`;
 const DRAFT = `<p class="draft-note"><strong>Draft.</strong> Oscar has not seen this site yet. Facts come from his public Instagram and from Dinis Cruz; <a href="/interview/">Oscar can correct them</a>.</p>`;
 function page(ctx, kind) {
   const home = kind === 'home', gal = kind === 'gallery', mat = kind === 'maturity', gui = kind === 'guidance', ply = kind === 'plays', trn = kind === 'transcripts';
