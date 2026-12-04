@@ -24,3 +24,4 @@ h1{font-size:clamp(2rem,8vw,3.2rem)}
 .cards .offer{flex:0 0 84%}
 .cards h3{font-size:1.2rem;overflow-wrap:anywhere}
 .hint{font-size:.95rem;font-weight:700;color:var(--accent)}
+@media (max-width:799px){.d5 main h1{font-size:clamp(2.6rem,12vw,3.8rem);line-height:1}}

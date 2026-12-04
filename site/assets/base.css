@@ -164,3 +164,21 @@ body{padding-bottom:5rem}
 html{scroll-padding-bottom:5.5rem}.d5{scroll-padding-bottom:10rem}
 /* design.b round 1: less chrome above the photo; the four links on one line on phones */
 @media (max-width:599px){.hd nav{display:flex;flex-wrap:nowrap;gap:1rem;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.hd nav a{white-space:nowrap}}
+/* design.b round 2: one slim bar above the photo on home pages; the site links follow the first screen */
+.sitenav{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;font-size:1rem;margin:0 0 .6rem}
+.draft-after .sitenav{padding:.2rem 0}
+@media (max-width:599px){
+.hd-home{padding:.45rem 1rem}
+.hd-home .brand{display:none}
+.hd-home .padel-family{margin:0}
+.sitenav{flex-wrap:nowrap;gap:1rem;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+}
+/* design.b round 2: bigger photos on Scoreboard, Plain page and Drill cards */
+@media (max-width:799px){.lead-photo.face img{max-height:54vh}.d5 .lead-photo.face img{max-height:58vh}}
+/* the Instagram stills larger: a swipe strip on phones */
+@media (max-width:599px){
+.photos .pstrip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;gap:.6rem;padding-bottom:.3rem}
+.photos .pstrip li{scroll-snap-align:start}
+.wall .pstrip{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr 1fr;overflow:visible}
+}
+@media (max-width:799px){.d4 .lead-photo.face img{max-height:50vh}}
