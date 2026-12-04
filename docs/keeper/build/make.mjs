@@ -140,7 +140,7 @@ const IGS = [
 ];
 const igCredit = () => `<p class="igcredit">Stills from Oscar's Instagram reels, <a href="${IG}" rel="noopener">@${esc(P.instagram.handle)}</a>.</p>`;
 const STRIP = IGS.slice(0, 3);
-const photosBand = (cls = '', h = 'Photos and video', intro = 'Moments from Oscar\'s Instagram reels. The gallery also has fourteen photos and two short clips from Rocks Lane Chiswick.') => `<section id="photos" class="photos ${cls}"><h2>${h}</h2><p>${intro}</p><ul class="pstrip">${STRIP.map(([f, w, h, a]) => `<li><a href="/gallery/#instagram"><img src="/assets/img/${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(a)}"></a></li>`).join('')}</ul>${igCredit()}<p><a href="/gallery/">See all the photos and video</a></p></section>`;
+const photosBand = (cls = '', h = 'Photos and video', intro = 'Moments from Oscar\'s Instagram reels. The gallery also has fourteen photos and two short clips from Rocks Lane Chiswick.') => `<section id="photos" class="photos ${cls}"><h2>${h}</h2><p>${intro}</p><ul class="pstrip">${STRIP.map(([f, w, h, a]) => `<li><a href="/gallery/#instagram"><img src="/assets/img/${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(a)}"></a></li>`).join('')}</ul>${igCredit()}<p><a href="/gallery/#volleys">Watch Oscar working on volleys, with Richard</a></p><p><a href="/gallery/">See all the photos and video</a></p></section>`;
 const playsBand = (cls = '', h = 'Plays on court', draw = true) => `<section id="plays" class="plays-band ${cls}"><h2>${h}</h2>${draw ? `<figure class="strip">${court()}<figcaption>A padel court seen from above: 20 by 10 metres, with glass walls at both ends.</figcaption></figure>` : ''}<p>Animated padel plays from the Padel Studio, part of the Padel family.</p><p><a href="/plays/">Watch the plays</a></p></section>`;
 // Oscar's Instagram profile photo, handed over by Dinis Cruz in the keeper's session on 4 Dec 2026 (public-media rule).
 const portrait = (cls = '') => `<figure class="portrait avatar ${cls}"><img src="/assets/img/oscar-profile-640.webp" width="640" height="640" alt="Oscar outdoors at sunset, arms folded, in a plain light grey T-shirt." loading="lazy"><figcaption>Oscar's profile photo, from <a href="${IG}" rel="noopener">@${esc(P.instagram.handle)}</a> on Instagram.</figcaption></figure>`;
@@ -337,6 +337,7 @@ const V = c.media_vault;
 const galleryBody = () => `<section class="gallery" aria-labelledby="gh" data-vault-server="${V.server}" data-vault-id="${V.vault_id}" data-vault-read-key="${V.read_key}" data-vault-refs="${V.refs.join(' ')}">
 <h1 id="gh">Photos and video</h1>
 <section id="instagram" class="igstills" aria-labelledby="igh"><h2 id="igh">From Oscar's Instagram</h2>${igCredit()}<ul class="iggrid">${IGS.map(([f, w, h, a]) => `<li><img src="/assets/img/${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(a)}"></li>`).join('')}</ul></section>
+${volleysBody()}
 <h2>On court at Rocks Lane Chiswick</h2>
 <p>${esc(V.credit)}</p>
 <p class="vstatus" role="status">These photos open from Oscar's vault and need JavaScript.</p>
@@ -348,6 +349,21 @@ const galleryBody = () => `<section class="gallery" aria-labelledby="gh" data-va
 // Floating "5 designs" button (Dinis, 4 Dec, via b.padel.studio: the five designs always visible, to mix and match).
 // Adapted from dima.b's tools/fab.py: details/summary, CSS only, no script.
 const fab = (here) => `<details class="fab"><summary>5<span class="fab-l"> designs</span></summary><div class="fab-panel"><p>Five looks for this site. Open one, then mix and match: Oscar chooses what the site keeps.</p><ul>${DESIGNS.map((d) => { const href = d.n === 1 ? '/' : `/d/${d.n}/`; return `<li><a href="${href}"${here === href ? ' aria-current="page"' : ''}><img src="/assets/designs/d${d.n}.jpg" width="117" height="253" alt="" loading="lazy"><span class="fab-n">${d.n}. ${esc(d.name)}</span></a></li>`; }).join('')}</ul><p class="fab-all"><a href="/designs/">Compare all five</a></p></div></details>`;
+
+// "Working on volleys with this legend": Oscar's own Instagram post with @rockslanepadel, Richard coaching him.
+// Silent clips and pose videos from the Padel Studio (b.padel.studio), passed on at Dinis's word on 4 Dec 2026.
+// Clip 05 is trimmed to drop a caption naming a third person; that line is left out of the text too.
+const VOLLEYS = [
+  ['01-mic', 9, 'The start', 'A new experience: Oscar wearing a microphone.', ['This is a new experience having a microphone so (Oscar)', "Don't be nervous", "You're famous now", 'Oh my god (Oscar)', 'Okay', "Let's go"], false],
+  ['02-position', 18, 'Against a cross ball', 'When the other pair play cross, stand in the right place: in front of the post, and play the middle.', ["You didn't expect that eh?", 'You playing cross', 'Make sure you stand in the right position', "I'm always going to play middle", 'See this post? In front of this post', "That's it", 'Exactly'], true],
+  ['03-volleys', 35, 'Volleys from the feed', 'With the right position, "now you\'re in control of everything".', ['Good', 'Oh yes', 'Good', 'Well done', 'You see?', "Now you're in control of everything", 'So one volley two use it'], true],
+  ['04-hand-up', 35, 'Step, hand out, hand up', 'The volley in steps: step, hand out, hand up, straight away, back again.', ['Okay, back again', 'Step', 'Good', 'Hand out', 'Good and again', 'Well done', 'Hand up', 'Straight away', "Look where you've gone", 'Yeah, so if I do that (Oscar)', 'This is very important', 'Like again', 'Step', 'Position', "That's it"], true],
+  ['05-end', 15, 'The close', 'Back to the net for the last few.', ['Oh, yes', 'I can imagine (Oscar)', 'Good'], false],
+];
+const volleysBody = () => `<section id="volleys" class="volleys" aria-labelledby="vh"><h2 id="vh">Working on volleys, with Richard</h2>
+<p>From Oscar's Instagram post &ldquo;Working on volleys with this legend&rdquo;: <a href="https://richard.padel.sport.sovereignweb.site/">Richard</a>, a fellow coach in the Padel family, works with Oscar on his volleys at Rocks Lane. Five short clips, silent; the words are the post's own captions, shown in the picture and written out below.</p>
+<p class="igcredit">Video: <a href="${IG}" rel="noopener">@${esc(P.instagram.handle)}</a> with <a href="https://www.instagram.com/rockslanepadel/" rel="noopener">@rockslanepadel</a>. Captions as posted. Pose analysis: <a href="https://padel.sport.sovereignweb.site/studio/">Padel Studio</a>.</p>
+<ol class="vclips">${VOLLEYS.map(([f, secs, title, point, lines, pose]) => `<li><figure><video controls muted playsinline preload="none" width="360" height="546" poster="/assets/img/volleys-${f}.webp"><source src="/assets/video/volleys-${f}.mp4" type="video/mp4"></video><figcaption><strong>${esc(title)}</strong> (${secs} s). ${esc(point)}</figcaption></figure><details><summary>The captions as text</summary><p>${lines.map(esc).join(' / ')}</p></details>${pose ? `<details class="pose"><summary>With the Studio's pose figure</summary><video controls muted playsinline preload="none" width="640" height="486" poster="/assets/img/volleys-${f}-avatar.webp"><source src="/assets/video/volleys-${f}-avatar.mp4" type="video/mp4"></video><p class="note">The Padel Studio's estimate of Oscar's pose, seen from behind: left and right can swap, and only the knee angles are measured.</p></details>` : ''}</li>`).join('')}</ol></section>`;
 const DRAFT = `<p class="draft-note"><strong>Draft.</strong> Oscar has not seen this site yet. Facts come from his public Instagram and from Dinis Cruz; <a href="/interview/">Oscar can correct them</a>.</p>`;
 function page(ctx, kind) {
   const home = kind === 'home', gal = kind === 'gallery', mat = kind === 'maturity', gui = kind === 'guidance', ply = kind === 'plays', trn = kind === 'transcripts';
