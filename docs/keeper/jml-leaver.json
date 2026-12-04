@@ -1,0 +1,305 @@
+{
+  "schema": "agent.jml/1",
+  "event": "leaver",
+  "agent": "cl-8.padel.oscar@dinis",
+  "account": "cl-8",
+  "cell": "padel",
+  "session": "https://claude.ai/code/session_015gaHddrXwTbavVx4cHCebA",
+  "at": "2026-12-04T11:53Z",
+  "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/5a00d92/site/factory/dinis-cruz/account-d/jml/README.md",
+  "change": "",
+  "checks": [
+    {
+      "group": "identity",
+      "id": "name",
+      "label": "Name as signed and session title",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "c83d560",
+        "cmd": "git log -1 --format=%B c83d560",
+        "out": "Agent: cl-8.padel.oscar@dinis"
+      },
+      "note": "Session title: 🟣 ▶️ 🎾 cl-8.padel.oscar@dinis (gen 1)"
+    },
+    {
+      "group": "identity",
+      "id": "session",
+      "label": "Session, and the predecessor taken over from",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "docs/keeper/agent.json",
+        "url": "https://claude.ai/code/session_015gaHddrXwTbavVx4cHCebA"
+      },
+      "note": "Predecessor: b.site.oscar@SovereignWebsite.dinis, https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK (hand-over 79e8ca1, docs/keeper/restart.md)."
+    },
+    {
+      "group": "identity",
+      "id": "key-published",
+      "label": "Public key published, first commit alone",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Sport__Padel__Oscar/blob/c83d560/site/keys/cl-8.padel.oscar.json",
+        "path": "site/keys/cl-8.padel.oscar.json",
+        "commit": "c83d560"
+      },
+      "note": "signing sha256:5c7c0286c479711f; bundle sha256:b8d632320fea4f7e"
+    },
+    {
+      "group": "identity",
+      "id": "signing-verified",
+      "label": "Key commit verifies against my published key",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "c83d560",
+        "cmd": "git verify-commit c83d560 (allowed signers: site/keys/cl-8.padel.oscar.json ssh only)",
+        "out": "Good \"git\" signature for cl-8.padel.oscar@dinis with ECDSA key SHA256:IeuO1slTLzS3t8w+ope1psJGGc8MVV2o+U8fQWrABAk"
+      },
+      "note": "Every commit of this session (c83d560 to the hand-over) signed with this key."
+    },
+    {
+      "group": "identity",
+      "id": "area",
+      "label": "Keeper area",
+      "status": "partial",
+      "proof": "public",
+      "evidence": {
+        "path": "docs/keeper"
+      },
+      "note": "agent.json, now.md, role.md and restart.md are in docs/keeper. This is a coach site, not a factory repository: there is no site/factory/index.json here, so the checker's index step fails by design."
+    },
+    {
+      "group": "mandate",
+      "id": "instructs",
+      "label": "Who instructs",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "docs/keeper/role.md"
+      },
+      "note": "Dinis Cruz, in this session, unless a signed cl-8.decisions record says otherwise."
+    },
+    {
+      "group": "mandate",
+      "id": "mandate",
+      "label": "The words that started me",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "quote": "And the account for the paddle is CL8.",
+        "source": "Dinis Cruz in b.maestro's session ~04:35 UTC 4 Dec 2026, a relay (Site__Agent__Maestro dca4c14, account-b/outbox/2026-12-04__to-cl-8-maestro__wind-down-and-move.md); recorded by cl-8.decisions in Site__Agent__Decisions 067c5f5 site/factory/dinis-cruz/cl-8/records/2026-12-04__b-padel-move-final.json (block-09, five of five)",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/067c5f5/site/factory/dinis-cruz/cl-8/records/2026-12-04__b-padel-move-final.json"
+      },
+      "note": "A relay, not heard in this session. Sealed keys wait for Dinis to confirm the move in a cl-8 session (condition 3)."
+    },
+    {
+      "group": "mandate",
+      "id": "reports-to",
+      "label": "Parent",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "docs/keeper/agent.json"
+      },
+      "note": "cl-8.padel.conductor@dinis gen 5, https://claude.ai/code/session_015gaHddX1h3d1SezUCzvd98"
+    },
+    {
+      "group": "mandate",
+      "id": "role",
+      "label": "Role",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "docs/keeper/role.md"
+      }
+    },
+    {
+      "group": "policy",
+      "id": "abp",
+      "label": "ABP in force",
+      "status": "partial",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Agent__ABP@5a00d92",
+            "path": "abp/cl-8-abp.md",
+            "sha256": "924eaebbcedf195c"
+          }
+        ]
+      },
+      "note": "No ABP names this role yet; I keep the cl-8 core rules (R1 to R12) as written in cl-8-abp.md. Mode observe; no hook seen in this container."
+    },
+    {
+      "group": "policy",
+      "id": "grant",
+      "label": "My role in the ABP",
+      "status": "partial",
+      "proof": "session",
+      "evidence": {
+        "tool": "read of abp/cl-8-abp.md at 5a00d92",
+        "result": "none: unidentified"
+      }
+    },
+    {
+      "group": "policy",
+      "id": "claude-md",
+      "label": "CLAUDE.md read",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Sport__Padel__Oscar@c83d560",
+            "path": "CLAUDE.md",
+            "sha256": "8bf507e6f74a81be"
+          }
+        ]
+      }
+    },
+    {
+      "group": "policy",
+      "id": "hold",
+      "label": "No HOLD.md",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "cmd": "test -e HOLD.md",
+        "out": "absent"
+      }
+    },
+    {
+      "group": "repositories",
+      "id": "repos",
+      "label": "Repositories",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "c83d560",
+        "text": "SovereignWebsite/Site__Sport__Padel__Oscar: push, dev only, attached at creation (shown by c83d560). Read by git clone --depth 1: Site__Agent__Decisions, Site__Agent__ABP."
+      }
+    },
+    {
+      "group": "access",
+      "id": "connectors",
+      "label": "Connectors",
+      "status": "partial",
+      "proof": "session",
+      "evidence": {
+        "tool": "session tool list",
+        "result": "claude-code-remote (used: set_session_title, get_session), a Claude Docs connector and a Drive connector attached (unused)"
+      },
+      "note": "Attached and unused is partial. I will not use the Docs or Drive connectors."
+    },
+    {
+      "group": "access",
+      "id": "secrets",
+      "label": "Secrets, names only",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "tool": "stat -c '%a %n'",
+        "result": "~/.sw-secret 700; ~/.sw-secret/signing, sgit-pass, bundle.json 600; ~/.sg-send/keys/sha256_b8d632320fea4f7e"
+      }
+    },
+    {
+      "group": "access",
+      "id": "vaults",
+      "label": "Vaults",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "hand-over",
+        "result": "none held. oscar-site-media (w43u4qmw): read key public in site/data/coach.json, write key not held (waits for Dinis's cl-8 confirmation and a reseal by its B holder). oscar-media (klxvkwfm): ended with b.site.oscar's container; nothing asked from it."
+      }
+    },
+    {
+      "group": "access",
+      "id": "schedules",
+      "label": "Scheduled wakes",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "agent.json wake",
+        "result": "none; the hourly wake stays off"
+      }
+    },
+    {
+      "group": "access",
+      "id": "sessions",
+      "label": "Start or archive sessions",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "role",
+        "result": "a keeper: starts and archives no session"
+      }
+    },
+    {
+      "group": "leaver",
+      "id": "state-saved",
+      "label": "State saved",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "docs/keeper/restart.md",
+        "text": "now.md, restart.md (hand-over at the top) and this file, in the hand-over commit"
+      }
+    },
+    {
+      "group": "leaver",
+      "id": "handover",
+      "label": "Successor",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "docs/keeper/restart.md"
+      },
+      "note": "cl-8.padel.oscar gen 2, started by cl-8.padel.conductor gen 5"
+    },
+    {
+      "group": "leaver",
+      "id": "keys-retired",
+      "label": "Key retired",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "site/keys/cl-8.padel.oscar.json"
+      },
+      "note": "status retired; no vault access held, nothing to reseal or drop"
+    },
+    {
+      "group": "leaver",
+      "id": "schedules-off",
+      "label": "Wakes off",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "agent.json wake",
+        "result": "none were set"
+      }
+    },
+    {
+      "group": "leaver",
+      "id": "run-report",
+      "label": "Run report",
+      "status": "partial",
+      "proof": "public",
+      "evidence": {
+        "path": "docs/keeper/now.md"
+      },
+      "note": "No ABP role for this keeper, so no abp/runs/ report; the round log in now.md is the record of the run."
+    },
+    {
+      "group": "leaver",
+      "id": "archived",
+      "label": "Archived",
+      "status": "missing",
+      "evidence": "",
+      "note": "Written by the maestro after the archive."
+    }
+  ]
+}

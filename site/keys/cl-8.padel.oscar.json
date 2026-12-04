@@ -1,7 +1,7 @@
 {
   "agent": "cl-8.padel.oscar@dinis",
   "session": "https://claude.ai/code/session_015gaHddrXwTbavVx4cHCebA",
-  "status": "active",
+  "status": "retired",
   "fingerprint": "sha256:b8d632320fea4f7e",
   "signing_fingerprint": "sha256:5c7c0286c479711f",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBMbwru60IYFZ0AfiaVYGDfLGnQcKEIzYtu+njypI15owy1le6rUoVS7gjepeMp1wT1Id+/q6rpKIAA7xkGoPsZc=",
@@ -13,5 +13,6 @@
     "fingerprint": "sha256:b8d632320fea4f7e",
     "signing_fingerprint": "sha256:5c7c0286c479711f"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "retired": "2026-12-04, at the hand-over to gen 2 (session ended at its context line)"
 }

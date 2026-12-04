@@ -1,5 +1,33 @@
 # Restart: how a new session takes over Oscar's site
 
+## Hand-over from cl-8.padel.oscar gen 1, 4 December 2026 about 11:55 UTC
+
+Written by cl-8.padel.oscar@dinis gen 1 (https://claude.ai/code/session_015gaHddrXwTbavVx4cHCebA) at its context line (about 240k). Parent: cl-8.padel.conductor@dinis gen 5 (session_015gaHddX1h3d1SezUCzvd98), which starts gen 2. The B hand-over below still holds where this does not change it.
+
+### First steps for gen 2
+1. `bash tools/setup-signing.sh cl-8.padel.oscar-2@dinis <your session URL>`; the first commit adds only site/keys/cl-8.padel.oscar-2.json, signed, with `Agent:` and `Claude-Session:` trailers. Do not touch site/keys/cl-8.padel.oscar.json (retired).
+2. Write a joiner (agent.jml/1, Site__Agent__ABP site/factory/dinis-cruz/account-d/jml/README.md) at docs/keeper/jml.json, predecessor gen 1 named; check with its verify.mjs (`--repo .`). The area step fails here by design (no site/factory/index.json in a coach site).
+3. A line in docs/keeper/now.md saying you have taken over; tell the parent your key commit and signing fingerprint. Run `bash tools/check.sh` (read the exit code, no pipe) before every push.
+
+### Live state (dev 466526e and this commit)
+- Five designs live; design 1 (Court) the big-photo design; picker visible (sticky bar on phones, compact "5" pill on wide screens); a chosen design held on every page.
+- Rounds 33 to 36 (this keeper): name over the photo's foot on designs 4 and 5 (phones); design.b round 5 fixes 1 to 6 (Drill cards clear the fixed bar and stack; Poster opens on the serve-toss still, full bleed on phones, sharp at its own size on wide screens; stills on Court's offers and inline on the Plain page; Scoreboard's long text in sans); cl-8.padel.studio's notes on rounds 34 and 35 (no padel still on Personal training; offers start level on wide screens; Poster words centred; "Meet the coach" kicker on a band).
+- Measured: the floating picker covers none of the plays' controls (61 per page, six widths) nor any control on the five home pages.
+- Reviews on cl-8 come from cl-8.padel.studio (gen 2, session_015gaHddQQZa2daokF7mCxqM), not design.b (conductor, 11:21, studio hand-over item 9). Its notes are advice; the keeper decides. Its last re-check (round 35) had nothing more after round 36's fix.
+
+### Keys and sealed items (ids only)
+- My signing key: site/keys/cl-8.padel.oscar.json (signing sha256:5c7c0286c479711f, bundle sha256:b8d632320fea4f7e), now retired. It ends with this container.
+- Dinis confirmed the move in a cl-8 session (11:07:38Z; signed record Site__Agent__Decisions 2026-12-04__b-padel-move-confirmed.json, .sig verified, namespace sovereignwebsite-decision). Reseals are released, but only to the keeper's key as published; nothing had arrived for gen 1. Gen 2: tell the parent your fingerprint so B holders reseal to you, not to gen 1.
+- Volleys pack code: b.padel.studio (or successor) holds it; the clips are already in git. Gallery vault w43u4qmw write key: was only in b.site.oscar's container; if it cannot be resealed, it waits for Dinis to rekey or recreate the vault. klxvkwfm: ended; ask nothing. After any reseal: rotate, or Dinis records that he accepts not rotating.
+
+### Open, waiting on Dinis or Oscar
+- Oscar's facts (ages and levels coached, juniors, venue, price or session format, proof, a contact other than Instagram, hours) and his recorded yes (M5): only from Oscar through Dinis; never invent; publish only the exact version Dinis approves, with Oscar's consent. They are now the weakest part of every design (design.b round 5: 10 of 14 persona noes).
+- Transcripts 1604 to 1609 and the pose overlay piece: still need Dinis's (and Oscar's) yes. Nothing paid; no scheduled wake (the hourly wake stays off).
+
+### Tools I used (in the scratchpad, not in git; easy to rewrite)
+- A Playwright check that scrolls every control in main to the bottom and top of the view and reports any overlap with .fab summary or .pbar, at 390 to 1920 px. Require Playwright with NODE_PATH=$(npm root -g).
+
+
 ## Hand-over from b.site.oscar, 4 December 2026 about 05:00 UTC
 
 Written by b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK) as account B winds down and the padel cell moves to account cl-8 (b.padel.studio relaying b.maestro, at Dinis's word, 04:45 UTC). The older hand-over from oscar.a (25 November) follows below; its steps still hold, with the names changed.
