@@ -122,3 +122,6 @@ button.btn{border:0;cursor:pointer;font:inherit}
 .iggrid{list-style:none;padding:0;margin:.6rem 0 1.5rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
 .iggrid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
 @media (min-width:700px){.iggrid{grid-template-columns:repeat(3,1fr)}}
+.foot .yours{margin:1rem 0;padding:.8rem 1rem;border:2px solid currentColor;border-radius:6px}
+.foot .yours h2{margin-top:0}
+.foot .licence{font-size:.9rem}

@@ -120,6 +120,8 @@ function foot(ctx) {
   <a href="/transcripts/">Transcripts</a>
 </nav>
 <section class="sources" aria-label="Where the facts come from"><h2>Where the facts come from</h2><ul>${(c.sources || []).map((x) => `<li>${esc(x.fact)}: ${x.url ? `<a href="${esc(x.url)}"${x.url.startsWith('http') ? ' rel="noopener"' : ''}>${esc(x.source)}</a>` : esc(x.source)}, ${esc(x.when)}.</li>`).join('')}</ul><p>Nothing else is claimed. Oscar has not checked these yet.</p></section>
+<section class="yours" aria-labelledby="yours-h"><h2 id="yours-h">This site is yours, Oscar</h2><p>Everything here lives in one repository: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Oscar">github.com/SovereignWebsite/Site__Sport__Padel__Oscar</a>. Ask Dinis Cruz for edit access, then change it yourself or with Claude, which can read the repository and make the edits for you.</p><p>Things you can change: your words, where and whom you coach, prices, a timetable, a way to book, which photos and videos appear, and which of the five designs is live, or a mix of them.</p></section>
+<p class="licence">The site's own words, code and drawings are shared under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>. Photos and videos of Oscar stay his and are not covered by that licence.</p>
 <p>Part of the <a href="https://padel.sport.sovereignweb.site/">Padel family</a> of sites. A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Oscar">github.com/SovereignWebsite/Site__Sport__Padel__Oscar</a>.</p>
 </footer>`;
 }
