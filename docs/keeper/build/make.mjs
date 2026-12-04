@@ -343,6 +343,10 @@ const galleryBody = () => `<section class="gallery" aria-labelledby="gh" data-va
 <details class="vabout"><summary>Where these photos are kept</summary><p>${esc(V.about)}</p><p>Vault <code>${V.vault_id}</code> on <code>${V.server.replace('https://', '')}</code>.</p></details>
 </section>`;
 
+
+// Floating "5 designs" button (Dinis, 4 Dec, via b.padel.studio: the five designs always visible, to mix and match).
+// Adapted from dima.b's tools/fab.py: details/summary, CSS only, no script.
+const fab = (here) => `<details class="fab"><summary>5 designs</summary><div class="fab-panel"><p>Five looks for this site. Open one, then mix and match: Oscar chooses what the site keeps.</p><ul>${DESIGNS.map((d) => { const href = d.n === 1 ? '/' : `/d/${d.n}/`; return `<li><a href="${href}"${here === href ? ' aria-current="page"' : ''}><img src="/assets/designs/d${d.n}.jpg" width="117" height="253" alt="" loading="lazy"><span class="fab-n">${d.n}. ${esc(d.name)}</span></a></li>`; }).join('')}</ul><p class="fab-all"><a href="/designs/">Compare all five</a></p></div></details>`;
 const DRAFT = `<p class="draft-note"><strong>Draft.</strong> Oscar has not seen this site yet. Facts come from his public Instagram and from Dinis Cruz; <a href="/interview/">Oscar can correct them</a>.</p>`;
 function page(ctx, kind) {
   const home = kind === 'home', gal = kind === 'gallery', mat = kind === 'maturity', gui = kind === 'guidance', ply = kind === 'plays', trn = kind === 'transcripts';
@@ -360,7 +364,8 @@ ${hdr}
 <main id="main">
 ${main}
 </main>
-${foot(ctx)}${gal ? '\n<script src="/assets/vault-media.js" defer></script>' : ''}${gui ? '\n<script src="/assets/guidance.js" defer></script>' : ''}${ply ? '\n<script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>\n<script src="https://padel.sport.sovereignweb.site/studio/film-embed.js" defer></script>\n<script src="https://padel.sport.sovereignweb.site/lib/level-finder.js" defer></script>\n<script src="https://padel.sport.sovereignweb.site/lib/court-lab.js" defer></script>' : ''}
+${foot(ctx)}
+${fab(home ? ctx.base : '')}${gal ? '\n<script src="/assets/vault-media.js" defer></script>' : ''}${gui ? '\n<script src="/assets/guidance.js" defer></script>' : ''}${ply ? '\n<script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>\n<script src="https://padel.sport.sovereignweb.site/studio/film-embed.js" defer></script>\n<script src="https://padel.sport.sovereignweb.site/lib/level-finder.js" defer></script>\n<script src="https://padel.sport.sovereignweb.site/lib/court-lab.js" defer></script>' : ''}
 </body>
 </html>
 `;
@@ -423,6 +428,7 @@ ${DESIGNS.map((d) => `<tr><th scope="row"><a href="${d.n === 1 ? '/' : `/d/${d.n
 ${row(true)}
 </main>
 ${foot({ base: '/' })}
+${fab('/designs/')}
 </body>
 </html>
 `);

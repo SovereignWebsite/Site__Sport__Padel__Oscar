@@ -125,3 +125,21 @@ button.btn{border:0;cursor:pointer;font:inherit}
 .foot .yours{margin:1rem 0;padding:.8rem 1rem;border:2px solid currentColor;border-radius:6px}
 .foot .yours h2{margin-top:0}
 .foot .licence{font-size:.9rem}
+/* Floating "5 designs" button (4 Dec 2026), adapted from dima.b's fab */
+.fab{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:70;font:600 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}
+.d5 .fab{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 76px)}
+.fab summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.5rem 1.1rem;border-radius:999px;background:#0b1f3f;color:#fff;border:2px solid #d6f23a;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.fab summary::-webkit-details-marker{display:none}
+.fab summary::before{content:"";width:16px;height:16px;background:conic-gradient(#d6f23a 0 25%,#fff 0 50%,#d6f23a 0 75%,#fff 0);border-radius:3px}
+.fab summary:hover,.fab summary:focus-visible{background:#1b3a6b}
+.fab .fab-panel{position:absolute;right:0;bottom:calc(100% + 10px);width:min(34rem,calc(100vw - 24px));max-height:min(70vh,36rem);overflow:auto;padding:14px;background:#0b1f3f;color:#fff;border-radius:16px;border:1px solid #2c3a4a;box-shadow:0 18px 48px rgba(0,0,0,.45)}
+.fab .fab-panel p{margin:0 0 10px;font-weight:400;color:#dbe4ef}
+.fab .fab-panel a{color:#fff}
+.fab ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(6.5rem,1fr));gap:10px}
+.fab li a{display:block;padding:6px;border-radius:10px;border:1px solid #2c3a4a;text-decoration:none;background:#12294f;height:100%}
+.fab li a:hover,.fab li a:focus-visible{outline:2px solid #d6f23a;outline-offset:1px}
+.fab li a[aria-current=page]{border:2px solid #d6f23a}
+.fab img{display:block;width:100%;height:auto;border-radius:6px;margin-bottom:6px}
+.fab .fab-n{display:block;font-size:14px}
+.fab .fab-all a{display:inline-flex;align-items:center;min-height:44px}
+@media print{.fab{display:none}}

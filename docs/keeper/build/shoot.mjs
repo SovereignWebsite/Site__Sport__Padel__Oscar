@@ -15,6 +15,7 @@ for (const dark of [false, true]) {
   const pg = await ctx.newPage();
   for (let n = 1; n <= 5; n++) {
     await pg.goto(`http://127.0.0.1:${port}${n === 1 ? '/' : `/d/${n}/`}`);
+    await pg.addStyleTag({ content: '.fab{display:none}' });
     const buf = await pg.screenshot({ type: 'jpeg', quality: 70 });
     writeFileSync(`site/assets/designs/d${n}${dark ? '-dark' : ''}.jpg`, buf);
     console.log(n, dark ? 'dark' : 'light', buf.length);
