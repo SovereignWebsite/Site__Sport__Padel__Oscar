@@ -213,8 +213,8 @@ ${playsBand('', 'Also showing: padel plays', false)}
 <section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>`,
 
   4: () => `<section>
-  ${faceFig(FACE.b, 'plate')}
-  <h1 class="namebig"><span class="nb">Oscar</span><span class="visually-hidden">, </span><span class="ns">padel coach</span></h1>
+  <div class="overphoto">${faceFig(FACE.b, 'plate')}
+  <h1 class="namebig"><span class="nb">Oscar</span><span class="visually-hidden">, </span><span class="ns">padel coach</span></h1></div>
   <p class="lead">${esc(P.role)}, with ${esc(P.years_text)}. ${esc(P.tagline)}</p>
   <p>${igBtn()}</p>
   <p>${esc(c.contact.text)}</p>
@@ -225,9 +225,9 @@ ${playsBand('', 'Also showing: padel plays', false)}
 <section id="photos" class="seealso"><h2>See also</h2><ul><li><a href="/gallery/">Photos and video</a>: stills from Oscar's Instagram reels, and fourteen photos and two short clips of him on court at Rocks Lane Chiswick.</li><li id="plays"><a href="/plays/">Padel plays</a>: animated plays from the Padel Studio, part of the Padel family.</li></ul></section>`,
 
   5: () => `<section class="intro">
-  ${faceFig(FACE.volley, 'card')}
-  <p class="kicker">Before the drills: meet the coach</p>
-  <h1 class="namebig"><span class="ns">Train with </span><span class="nb">Oscar</span></h1>
+  <div class="overphoto">${faceFig(FACE.volley, 'card')}
+  <div class="overtext"><p class="kicker">Before the drills: meet the coach</p>
+  <h1 class="namebig"><span class="ns">Train with </span><span class="nb">Oscar</span></h1></div></div>
   <p class="lead">Padel coach and personal trainer, ${esc(P.years_text)}. Three drill cards below, one for each thing he offers.</p>
 </section>
 <section id="offer" aria-labelledby="offer-h"><h2 id="offer-h">What Oscar offers <span class="hint">Swipe for more</span></h2>
