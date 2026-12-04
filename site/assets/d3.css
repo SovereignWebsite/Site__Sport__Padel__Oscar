@@ -54,3 +54,11 @@ main>section.cover{display:flex;flex-direction:column}
 /* Face-led (4 Dec): the cover is framed on his face */
 @media (max-width:699px){.cover-img{height:56vh;object-position:center 12%}}
 @media (min-width:700px){.cover-img{object-position:right 20%}}
+/* design.b round 3 note: Dinis's test 1 on all five: on phones the Poster becomes a full-bleed photo with the name over its foot */
+@media (max-width:699px){
+main>section.cover{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100vh - 6rem);min-height:calc(100svh - 6rem)}
+.cover-text{order:0}
+.cover-img{position:absolute;inset:0;height:100%;object-position:center 12%}
+.cover::after{display:block;background:linear-gradient(to top,rgba(0,0,0,.92) 0,rgba(0,0,0,.7) 38%,rgba(0,0,0,0) 62%)}
+.cover-text{background:none;padding:1rem 1rem 1.25rem}
+}
