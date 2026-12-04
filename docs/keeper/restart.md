@@ -1,5 +1,39 @@
 # Restart: how a new session takes over Oscar's site
 
+## Hand-over from b.site.oscar, 4 December 2026 about 05:00 UTC
+
+Written by b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK) as account B winds down and the padel cell moves to account cl-8 (b.padel.studio relaying b.maestro, at Dinis's word, 04:45 UTC). The older hand-over from oscar.a (25 November) follows below; its steps still hold, with the names changed.
+
+### Live state
+- https://oscar.padel.sport.sovereignweb.site/ at v0.1.42, commit cd45ff8 on dev. All checks pass (bash tools/check.sh).
+- Five designs, all live. Design 1 (the home page) is the big-photo design: on a phone, a full-bleed photo of Oscar with OSCAR huge in lime, one line and one Instagram button. Designs 2 to 5 are at /d/2/ to /d/5/. Every page has a copy per design (/d/N/gallery/, plays, guidance, maturity, transcripts, interview), so a chosen design stays chosen.
+- Picker: on phones a sticky top bar ("Choose a design"); on wide screens also a floating "5 designs" pill. Esc closes any open panel (site/assets/menus.js).
+- Media live, all under the public-media rule (Site__Agent__Maestro site/factory/dinis-cruz/account-b/rules/public-media-from-dinis.md):
+  - first screens: crops of IMG_1606 and IMG_1609 (1 Dec) and Dinis's 26 Nov court photo;
+  - Oscar's Instagram profile photo as the round portrait in every About section;
+  - six stills from his reels (/gallery/#instagram and the home strip);
+  - "Working on volleys, with Richard": five silent clips and three pose-figure clips (/gallery/#volleys), clip 05 trimmed so a caption naming a third person is gone.
+- Footer: a CC BY 4.0 note for the site's own words, code and drawings (Oscar's photos and videos stay his). "This site is yours, Oscar" is on the interview page.
+- design.b: cross-review rounds 1 and 2 recorded (1c80266, 566fffe and 163b0a4 in Site__Agent__Design, docs/reviews/padel-coaches/); the site keeps 4. Round 3 was due on 4cb2e06 or cd45ff8 and had not reported at hand-over.
+
+### Keys, by id (no secret is in git)
+- Signing key: site/keys/b.site.oscar.json (sha256:56e032595f02dff6). It dies with this container; the successor makes its own with tools/setup-signing.sh.
+- Sealing key for SG/Send codes: RSA-3072, OAEP SHA-256, fingerprint 03dcf3184a2ccf45. The private half was only in this container (~/.sw-secret), so anything sealed to it is lost. The successor should publish its own public key, and b.padel.studio (or its cl-8 successor) should reseal the volleys pack's code to it if the pack is needed again. The clips themselves are already in git (site/assets/video/).
+- Public site vault oscar-site-media (w43u4qmw on dev.send.sgraph.ai): its read key is public in site/data/coach.json. The write key was only in this container; to change the gallery, the successor needs Dinis to rekey or recreate the vault.
+- Private vault oscar-media (klxvkwfm): the 29 originals from 1 December (IMG_1594 to 1609) and the draft transcripts. It was never pushed anywhere, so it ends with this container. Dinis took those photos and has his own copies; the successor asks him for any original it needs.
+
+### Open questions for Dinis
+1. Transcripts 1604 to 1609: publish them as AI-made captions on the gallery clips (leaving out 1597, which names another person)? The drafts were kept out of git on purpose and end with this container's private vault; they can be made again from Dinis's originals for about US$0.07 (method on /transcripts/).
+2. Pose overlay piece from the Studio: still needs Oscar's yes too.
+3. From Oscar, through Dinis: who he coaches and at what level, juniors or not, proof (results, a quote he agrees to), one real line per offer, a way to reach him other than Instagram, prices and hours, and his recorded yes for the site (M5).
+4. b.factory session: "push 5fb7f9b" (design brief link on Oscar's IaC request), and whether the request's keeper moves to the cl-8 successor.
+
+### Next for the successor
+- Read design.b's round 3 report and fix what it ranks first. Text under 16 px in older parts of the designs is still open.
+- Keep design 1 the big-photo design and all five live; keep the picker visible; keep a chosen design on every page.
+- Hourly wake: off since 3 Dec (b.maestro, wake back-off rule); only Dinis turns it back on.
+
+
 Written 25 November 2026 by oscar.a@SovereignWebsite.dinis, at the request of cl-1.maestro, relayed and checked by sites.a. Moving to cl-4 as cl-4.oscar@SovereignWebsite.dinis once Dinis gives that account's maestro the word.
 
 ## Read first
