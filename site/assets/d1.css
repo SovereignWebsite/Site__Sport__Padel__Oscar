@@ -85,3 +85,12 @@ main>.hero-photo{display:flex;align-items:flex-end;min-height:calc(100vh - 8rem)
 /* design.b round 5, fix 3: a picture on each offer, out of the flat text panels */
 .courtmap .zone .zpic{display:block;max-width:none;width:calc(100% + 1.4rem);margin:-1rem -.7rem .7rem;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;border-bottom:2px solid #fff}
 @media (max-width:560px){.courtmap .zone .zpic{aspect-ratio:16/10}}
+/* cl-8.padel.studio, round 35 note: on wide screens the three offers share rows, so the text of the one without a still starts level with the others */
+@media (min-width:561px){
+.courtmap .zones{grid-template-rows:auto auto auto 1fr}
+.courtmap .zone{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start;row-gap:0}
+.courtmap .zone .zpic{grid-row:1}
+.courtmap .zone .zn{grid-row:2;justify-self:start}
+.courtmap .zone h3{grid-row:3}
+.courtmap .zone p{grid-row:4}
+}
