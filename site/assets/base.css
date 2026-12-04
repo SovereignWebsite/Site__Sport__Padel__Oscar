@@ -117,3 +117,8 @@ button.btn{border:0;cursor:pointer;font:inherit}
 .draft-after .draft-note{margin:0}
 @media (min-width:800px){.lead-photo.face{max-width:30rem}}
 @media (max-width:799px){.lead-photo.face img{max-height:40vh}.d5 .lead-photo.face img{max-height:52vh}}
+/* Stills from Oscar's Instagram reels (4 Dec 2026) */
+.igcredit{font-size:.9rem;margin:.2rem 0 .6rem}
+.iggrid{list-style:none;padding:0;margin:.6rem 0 1.5rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+.iggrid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+@media (min-width:700px){.iggrid{grid-template-columns:repeat(3,1fr)}}

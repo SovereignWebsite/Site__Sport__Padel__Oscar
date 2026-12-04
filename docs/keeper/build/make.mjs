@@ -127,8 +127,18 @@ function foot(ctx) {
 const court = (cls = '', path = '') => `<svg class="court ${cls}" viewBox="0 0 200 100" width="200" height="100" aria-hidden="true" focusable="false"><rect class="cf" width="200" height="100" rx="4" fill="#1b4f9c"/><g class="cl" fill="none" stroke="#ffffff" stroke-width="1.2"><rect x="6" y="6" width="188" height="88"/><line x1="100" y1="6" x2="100" y2="94"/><line x1="55" y1="6" x2="55" y2="94"/><line x1="145" y1="6" x2="145" y2="94"/><line x1="55" y1="50" x2="145" y2="50"/></g>${path ? `<path class="route" d="${path}" fill="none" stroke="#d6f23a" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>` : ''}<circle class="ball" cx="150" cy="30" r="3.4" fill="#d6f23a"/></svg>`;
 const ROUTES = ['M40 70 L100 30 L160 70', 'M30 30 L80 70 L130 40 L170 60', 'M100 80 L100 50 L150 25'];
 const igBtn = (cls = 'btn') => `<a class="${cls}" href="${IG}" rel="noopener">Message Oscar on Instagram</a>`;
-const STRIP = [['court-1606', 'Oscar on court at Rocks Lane Chiswick, racket raised in his right hand.'], ['court-1607', 'Oscar on court, holding his racket up at chest height.'], ['court-1609', 'Oscar on court, racket raised above his shoulder.']];
-const photosBand = (cls = '', h = 'Photos and video', intro = 'Oscar on court at Rocks Lane Chiswick: fourteen photos and two short clips.') => `<section id="photos" class="photos ${cls}"><h2>${h}</h2><p>${intro}</p><ul class="pstrip">${STRIP.map(([f, a]) => `<li><a href="/gallery/"><img src="/assets/img/${f}-800.webp" width="600" height="800" loading="lazy" alt="${esc(a)}"></a></li>`).join('')}</ul><p><a href="/gallery/">See all the photos and video</a></p></section>`;
+// Stills from Oscar's public Instagram reels, handed over by Dinis Cruz on 4 Dec 2026 (public-media rule). Credit and link the account.
+const IGS = [
+  ['ig-low-volley', 640, 800, 'Oscar in a light blue shirt at Rocks Lane, crouching low to play a ball off the floor.'],
+  ['ig-lunge', 640, 800, 'Oscar in a light blue shirt at Rocks Lane, lunging wide to reach a low ball.'],
+  ['ig-serve-load', 800, 1000, 'Oscar in white on an indoor court, racket raised behind his head, about to serve.'],
+  ['ig-serve-toss', 800, 1000, 'Oscar in white, tossing the ball up to serve, racket drawn back.'],
+  ['ig-ready-look', 800, 1000, 'Oscar in white, racket across his body, looking up at the ball.'],
+  ['ig-serve-ready', 800, 1000, 'Oscar in white at the back of the court, ball and racket in hand, ready to serve.'],
+];
+const igCredit = () => `<p class="igcredit">Stills from Oscar's Instagram reels, <a href="${IG}" rel="noopener">@${esc(P.instagram.handle)}</a>.</p>`;
+const STRIP = IGS.slice(0, 3);
+const photosBand = (cls = '', h = 'Photos and video', intro = 'Moments from Oscar\'s Instagram reels. The gallery also has fourteen photos and two short clips from Rocks Lane Chiswick.') => `<section id="photos" class="photos ${cls}"><h2>${h}</h2><p>${intro}</p><ul class="pstrip">${STRIP.map(([f, w, h, a]) => `<li><a href="/gallery/#instagram"><img src="/assets/img/${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(a)}"></a></li>`).join('')}</ul>${igCredit()}<p><a href="/gallery/">See all the photos and video</a></p></section>`;
 const playsBand = (cls = '', h = 'Plays on court', draw = true) => `<section id="plays" class="plays-band ${cls}"><h2>${h}</h2>${draw ? `<figure class="strip">${court()}<figcaption>A padel court seen from above: 20 by 10 metres, with glass walls at both ends.</figcaption></figure>` : ''}<p>Animated padel plays from the Padel Studio, part of the Padel family.</p><p><a href="/plays/">Watch the plays</a></p></section>`;
 const portrait = (cls = '') => `<figure class="portrait ${cls}"><img src="${photo.file}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}"><figcaption>${esc(photo.credit)}</figcaption></figure>`;
 const ABOUT = {
@@ -176,7 +186,7 @@ ${playsBand('band')}
   </ul>
 </section>
 <section id="offer"><h2>The score</h2><p class="note">New to padel? A game is scored 15, 30, 40, then game, like tennis. Here each point is one thing Oscar offers.</p><ol class="offers">${offerItems('li', (o, i) => `<span class="num">${['15', '30', '40'][i] || i + 1}</span><span><strong>${esc(o.title)}</strong><br>${esc(o.text)}</span>`)}</ol></section>
-${photosBand('replays', 'Replays', 'Fourteen photos and two short clips from court at Rocks Lane Chiswick.')}
+${photosBand('replays', 'Replays', 'Moments from his Instagram reels, plus fourteen photos and two clips from Rocks Lane Chiswick in the gallery.')}
 ${playsBand('board', 'Tactics board')}
 <section id="about"><h2>The player</h2>${ABOUT[2]}${portrait('small')}</section>
 <section id="contact" class="contact"><h2><span class="game">Game.</span> Get in touch</h2>${contactBlock}</section>`,
@@ -191,7 +201,7 @@ ${playsBand('board', 'Tactics board')}
   </div>
 </section>
 <div class="ticker" aria-hidden="true"><span>${c.offers.map((o) => esc(o.title)).join(' &middot; ')}</span></div>
-${photosBand('wall', 'On court', 'Fourteen photos and two short clips, Rocks Lane Chiswick.')}
+${photosBand('wall', 'On court', 'Moments from his Instagram reels. More photos and clips from Rocks Lane Chiswick in the gallery.')}
 <section id="offer"><h2>On the bill</h2><ul class="offers">${offerItems('li', (o) => `<strong>${esc(o.title)}</strong><span>${esc(o.text)}</span>`)}</ul></section>
 <section id="about"><h2>About</h2>${ABOUT[3]}</section>
 ${playsBand('', 'Also showing: padel plays', false)}
@@ -207,7 +217,7 @@ ${playsBand('', 'Also showing: padel plays', false)}
 <section id="offer"><h2>What Oscar offers</h2><dl class="offers">${c.offers.map((o) => `<dt>${esc(o.title)}</dt><dd>${esc(o.text)}</dd>`).join('')}</dl></section>
 <section id="about"><h2>About Oscar</h2>${ABOUT[4]}${portrait('small')}</section>
 <section id="contact" class="contact"><h2>Get in touch</h2>${contactBlock}</section>
-<section id="photos" class="seealso"><h2>See also</h2><ul><li><a href="/gallery/">Photos and video</a>: fourteen photos and two short clips of Oscar on court at Rocks Lane Chiswick.</li><li id="plays"><a href="/plays/">Padel plays</a>: animated plays from the Padel Studio, part of the Padel family.</li></ul></section>`,
+<section id="photos" class="seealso"><h2>See also</h2><ul><li><a href="/gallery/">Photos and video</a>: stills from Oscar's Instagram reels, and fourteen photos and two short clips of him on court at Rocks Lane Chiswick.</li><li id="plays"><a href="/plays/">Padel plays</a>: animated plays from the Padel Studio, part of the Padel family.</li></ul></section>`,
 
   5: () => `<section class="intro">
   ${faceFig(FACE.a, 'card')}
@@ -323,6 +333,8 @@ const transcriptsBody = () => `<section class="transcripts" aria-labelledby="th"
 const V = c.media_vault;
 const galleryBody = () => `<section class="gallery" aria-labelledby="gh" data-vault-server="${V.server}" data-vault-id="${V.vault_id}" data-vault-read-key="${V.read_key}" data-vault-refs="${V.refs.join(' ')}">
 <h1 id="gh">Photos and video</h1>
+<section id="instagram" class="igstills" aria-labelledby="igh"><h2 id="igh">From Oscar's Instagram</h2>${igCredit()}<ul class="iggrid">${IGS.map(([f, w, h, a]) => `<li><img src="/assets/img/${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(a)}"></li>`).join('')}</ul></section>
+<h2>On court at Rocks Lane Chiswick</h2>
 <p>${esc(V.credit)}</p>
 <p class="vstatus" role="status">These photos open from Oscar's vault and need JavaScript.</p>
 <div class="vgrid"></div>
