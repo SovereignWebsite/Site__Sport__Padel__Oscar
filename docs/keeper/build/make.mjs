@@ -5,6 +5,7 @@
 // The stylesheets in site/assets/ are written by hand. The thumbnails in site/assets/designs/ come from shoot.mjs.
 // To reuse for another coach: replace site/data/coach.json and the photo; the rest follows.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname } from 'node:path';
 
 const c = JSON.parse(readFileSync('site/data/coach.json', 'utf8'));
@@ -35,7 +36,8 @@ const DESIGNS = [
 const THUMB = { w: 117, h: 253 };
 
 const path = (ctx, rest = '') => `${ctx.base}${rest}`;
-const shot = (d, dark) => `/assets/designs/d${d.n}${dark ? '-dark' : ''}.jpg`;
+const shotV = (f) => { try { return createHash('sha1').update(readFileSync(`site${f}`)).digest('hex').slice(0, 8); } catch { return '0'; } };
+const shot = (d, dark) => { const f = `/assets/designs/d${d.n}${dark ? '-dark' : ''}.jpg`; return `${f}?v=${shotV(f)}`; };
 
 function head(ctx, { title, desc, url }) {
   const full = `${S.url}${url}`, img = `${S.url}/assets/share/card-1200x630.jpg`;
@@ -155,7 +157,7 @@ const offerItems = (tag = 'li', wrap = (o, i) => `<h3>${esc(o.title)}</h3><p>${e
   c.offers.map((o, i) => `<${tag} class="offer">${wrap(o, i)}</${tag}>`).join('\n');
 const aboutText = `<p>${esc(P.first_name)} is a padel coach and personal trainer with ${esc(P.years_text.replace(/^10\+ years of /, '10+ years of '))}. His line on Instagram is &ldquo;${esc(P.tagline)}&rdquo;</p>
 <p>This site is new. Oscar will add the rest himself: where he coaches, who he works with and what a session looks like.</p>`;
-const contactBlock = `<p>${esc(c.contact.text)}</p><p>${igBtn()}</p><p class="handle">@${esc(P.instagram.handle)} on Instagram</p>`;
+const contactBlock = `<p>${esc(c.contact.text)}</p><p>${igBtn()}</p><p class="handle">@${esc(P.instagram.handle)} on Instagram</p><div class="who"><h3>Who is it for?</h3><ul><li><strong>For you:</strong> message Oscar on Instagram and say what you want to work on.</li><li><strong>For someone else, such as a teenager:</strong> ask Oscar first whether he coaches them. He has not said yet which ages and levels he coaches.</li></ul></div>`;
 const instagramLink = `<a href="${IG}" rel="noopener">@${esc(P.instagram.handle)}</a>`;
 
 // Each design has its own structure on a phone, not only its own colours.
@@ -350,7 +352,7 @@ ${volleysBody()}
 
 // Floating "5 designs" button (Dinis, 4 Dec, via b.padel.studio: the five designs always visible, to mix and match).
 // Adapted from dima.b's tools/fab.py: details/summary, CSS only, no script.
-const fab = (cur, rest = '') => `<details class="fab"><summary>5<span class="fab-l"> designs</span></summary><div class="fab-panel"><p>Five looks for this site. Open one, then mix and match: Oscar chooses what the site keeps. The one you pick stays as you move around.</p><ul>${DESIGNS.map((d) => { const href = (d.n === 1 ? '/' : `/d/${d.n}/`) + rest; return `<li><a href="${href}"${cur === d.n ? ' aria-current="page"' : ''}><img src="/assets/designs/d${d.n}.jpg" width="117" height="253" alt="" loading="lazy"><span class="fab-n">${d.n}. ${esc(d.name)}</span></a></li>`; }).join('')}</ul><p class="fab-all"><a href="/designs/">Compare all five</a></p></div></details>`;
+const fab = (cur, rest = '') => `<details class="fab"><summary>5<span class="fab-l"> designs</span></summary><div class="fab-panel"><p>Five looks for this site. Open one, then mix and match: Oscar chooses what the site keeps. The one you pick stays as you move around.</p><ul>${DESIGNS.map((d) => { const href = (d.n === 1 ? '/' : `/d/${d.n}/`) + rest; return `<li><a href="${href}"${cur === d.n ? ' aria-current="page"' : ''}><img src="${shot(d)}" width="117" height="253" alt="" loading="lazy"><span class="fab-n">${d.n}. ${esc(d.name)}</span></a></li>`; }).join('')}</ul><p class="fab-all"><a href="/designs/">Compare all five</a></p></div></details>`;
 
 // "Working on volleys with this legend": Oscar's own Instagram post with @rockslanepadel, Richard coaching him.
 // Silent clips and pose videos from the Padel Studio (b.padel.studio), passed on at Dinis's word on 4 Dec 2026.

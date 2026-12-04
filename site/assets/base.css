@@ -182,3 +182,29 @@ html{scroll-padding-bottom:5.5rem}.d5{scroll-padding-bottom:10rem}
 .wall .pstrip{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr 1fr;overflow:visible}
 }
 @media (max-width:799px){.d4 .lead-photo.face img{max-height:50vh}}
+/* design.b cross-review round 2 */
+/* phones: the design picker bar stays at the top instead of a floating pill, so nothing is ever covered mid-page */
+@media (max-width:599px){
+.pbar{position:sticky;top:0;z-index:60}
+.fab{display:none}
+html{scroll-padding-top:3.5rem;scroll-padding-bottom:1rem}
+body{padding-bottom:0}
+.d5{padding-bottom:6rem}
+.d5{scroll-padding-bottom:6rem}
+}
+/* a visible focus ring on every control */
+a:focus-visible,summary:focus-visible,video:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #1b4f9c;outline-offset:2px}
+@media (prefers-color-scheme:dark){a:focus-visible,summary:focus-visible,video:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline-color:#d6f23a}}
+/* the gallery shorter on phones: the stills and the volleys clips as swipe strips */
+@media (max-width:599px){
+.iggrid,.vclips{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem}
+.iggrid li,.vclips li{scroll-snap-align:start}
+}
+/* no text under 16 px in the parts this keeper added */
+.igcredit,.hero-credit,.portrait figcaption,.vclips figcaption,.vclips details,.licence,.note,.cover-credit,.sources,.foot .site-links,.pnote,.fab .fab-n{font-size:1rem}
+.who{margin-top:1rem}.who h3{margin:.2rem 0}.who ul{padding-left:1.2rem;margin:.3rem 0}
+@media (max-width:599px){
+body>aside.pbar{position:sticky;top:0}
+.vgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem}
+.vgrid .vitem{scroll-snap-align:start}
+}
