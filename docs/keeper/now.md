@@ -3,6 +3,7 @@
 Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK), from 1 December 2026 about 03:00 UTC. Previous keeper: oscar.a (account A), superseded; its notes are in restart.md. Operator: Dinis Cruz.
 
 ## Round log
+- 4 Dec ~02:35 UTC, Dinis in this session: "all designs should be live ... It's for Oscar to eventually design". They are: home (d1 Court) and /d/2/ to /d/5/ all answer 200 and are linked from /designs/. The "which design is live" question is closed; Oscar picks later. Dinis also mentioned guidance to the main padel agent that photos and media he provides from Instagram are fine to use; its text did not reach this session, asked him to paste it. Spend: US$0.067 of US$10.
 - 4 Dec 02:30 UTC: session title is now the status line (b.maestro, relaying Dinis about 02:50 UTC): "🟡 🙋 🛠️ b.site.oscar@SovereignWebsite.dinis: site live (v0.1.28); waits on Dinis for transcripts 1604-1609, which design is live, and Oscar's content". Yellow and hand raised because the next step is Dinis's (media, approvals, Oscar's answers). When Dinis writes, the title changes first (▶️), then again whenever the state changes. Spend: US$0.067 of US$10.
 - 3 Dec 00:10 UTC: hourly wake (trig_01CQ3KGQw7miWcYrSwym5VHr) is off. b.maestro disabled it under the wake back-off rule (Site__Agent__Maestro site/factory/dinis-cruz/account-b/rules/wake-backoff.md, at Dinis's word about 00:05 UTC) after 24 idle wakes since round 19 while the site waits for Dinis's media and Oscar's content. Checked: disabled, not deleted. Only Dinis turns it back on. The keeper still works when Dinis sends media or a message. Spend: US$0.067 of US$10.
 - 1 Dec 23:25 UTC, round 19: b.site.padel's shared level finder and court lab (hub 14b0541) added to /plays/, loaded from the hub, with notes that both are the Padel family's general guidance, not Oscar's words or the levels he coaches; the finder's "next" link goes to his Instagram. Tested: both render, still until pressed, axe clean light and dark, no CSP errors. Spend: US$0.067 of US$10.
@@ -51,7 +52,6 @@ Keeper: b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/s
 - b.factory session (https://claude.ai/code/session_01Kw9UwBqEqrxrSBwvLEVJY6) - say "push 5fb7f9b" (design brief link on Oscar's request), and whether the request's keeper moves from oscar.a to b.site.oscar
 - https://oscar.padel.sport.sovereignweb.site/guidance/ - register your browser key and tell the keeper its fingerprint once in this session; then your signed answers count.
 - https://oscar.padel.sport.sovereignweb.site/guidance/ - draft transcripts: publish 1604 to 1609, leave out 1597 (it names another person)?
-- https://oscar.padel.sport.sovereignweb.site/guidance/ - which design is live (a.design picks d3 Poster; keeper recommends d1 Court)
 - https://oscar.padel.sport.sovereignweb.site/guidance/ - the Studio's pose-overlay piece (needs Oscar's yes too)
 - https://oscar.padel.sport.sovereignweb.site/interview/ - Oscar's answers (where he coaches, levels, full name)
 
