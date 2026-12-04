@@ -211,3 +211,23 @@ body>aside.pbar{position:sticky;top:0}
 /* design.b round 2 (clean run): on phones the preview line goes, so every design's top bar is 45 px like design 1 */
 @media (max-width:599px){.pbar .pnote{display:none}}
 @media (max-width:799px){.d2 .lead-photo.face img{max-height:58vh}.d4 .lead-photo.face img{max-height:56vh}.d5 .lead-photo.face img{max-height:62vh}}
+/* design.b cross-review round 3: no text under 16 px anywhere this keeper builds */
+.pbar,.pbar *,.fab summary,.fab .fab-panel p,.fab .fab-panel a,.padel-family,.padel-family a,.draft-note,.draft-note *,.hero-over .kicker,.hero-credit,.zone p,.strip figcaption,.handle,.licence,.licence a,.foot p,.foot a,.sitenav a,.note,.cover-credit,.intro .kicker,.hint,.step,.vitem figcaption,.tiles span{font-size:1rem!important}
+@media (max-width:599px){.d2 .sitenav{gap:.4rem}}
+/* the scrolling strips can be reached and seen by keyboard */
+.iggrid:focus-visible,.vclips:focus-visible,.vgrid:focus-visible,.pstrip:focus-visible{outline:3px solid #1b4f9c;outline-offset:3px}
+/* Drill cards: focus never hides under the fixed Instagram bar, at any width */
+html:has(body.d5){scroll-padding-bottom:6.5rem}
+/* wide screens: the pill keeps clear of the last controls */
+@media (min-width:600px){body{padding-bottom:6rem}html{scroll-padding-bottom:6rem}html:has(body.d5){scroll-padding-bottom:11rem}}
+/* design.b round 3, fix 4: designs 2, 4 and 5 run the first photo edge to edge on phones */
+@media (max-width:599px){
+.lead-photo.face{margin-left:-1rem;margin-right:-1rem;max-width:none}
+.lead-photo.face img{width:100%;object-fit:cover;border-radius:0;border-left:0;border-right:0}
+.d2 .lead-photo.face img{height:58vh;max-height:none}
+.d4 .lead-photo.face img{height:56vh;max-height:none}
+.d5 .lead-photo.face img{height:62vh;max-height:none}
+.d2 .padel-family{flex-wrap:nowrap;gap:.5rem}
+.d2 .padel-family a{white-space:nowrap}
+}
+@media (max-width:599px){.d2 .padel-family{flex-wrap:wrap;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.d2 .padel-family a{white-space:normal}}

@@ -5,7 +5,7 @@
 Written by b.site.oscar@SovereignWebsite.dinis (account B, https://claude.ai/code/session_01Kw9UwEVYWcv1JsnLSGxUVK) as account B winds down and the padel cell moves to account cl-8 (b.padel.studio relaying b.maestro, at Dinis's word, 04:45 UTC). The older hand-over from oscar.a (25 November) follows below; its steps still hold, with the names changed.
 
 ### Live state
-- https://oscar.padel.sport.sovereignweb.site/ at v0.1.42, commit cd45ff8 on dev. All checks pass (bash tools/check.sh).
+- https://oscar.padel.sport.sovereignweb.site/ (version.json gives the live commit). All checks pass (bash tools/check.sh). design.b round 3 (c73640b) dropped the rating to 1 until its fixes 1 to 3 pass; round 31 made them.
 - Five designs, all live. Design 1 (the home page) is the big-photo design: on a phone, a full-bleed photo of Oscar with OSCAR huge in lime, one line and one Instagram button. Designs 2 to 5 are at /d/2/ to /d/5/. Every page has a copy per design (/d/N/gallery/, plays, guidance, maturity, transcripts, interview), so a chosen design stays chosen.
 - Picker: on phones a sticky top bar ("Choose a design"); on wide screens also a floating "5 designs" pill. Esc closes any open panel (site/assets/menus.js).
 - Media live, all under the public-media rule (Site__Agent__Maestro site/factory/dinis-cruz/account-b/rules/public-media-from-dinis.md):
