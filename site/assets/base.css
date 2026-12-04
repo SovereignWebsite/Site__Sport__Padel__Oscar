@@ -231,3 +231,13 @@ html:has(body.d5){scroll-padding-bottom:6.5rem}
 .d2 .padel-family a{white-space:nowrap}
 }
 @media (max-width:599px){.d2 .padel-family{flex-wrap:wrap;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.d2 .padel-family a{white-space:normal}}
+/* design.b round 4: the name huge on Scoreboard, Plain page and Drill cards, towards the Night Session scale */
+h1.namebig{line-height:.9}
+h1.namebig .nb{display:block;font-size:clamp(4.2rem,22vw,8rem);letter-spacing:-.02em}
+h1.namebig .ns{display:block;font-size:clamp(1.2rem,5vw,1.8rem);letter-spacing:.04em;margin:.25rem 0 .1rem}
+.d5 h1.namebig .ns{margin:0 0 .1rem}
+/* the pill stays a compact "5" until the page margins can hold the full label */
+@media (max-width:1599px){.fab summary{padding:.5rem .8rem;gap:.35rem}.fab .fab-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media (max-width:599px){.d4 .lead-photo.face img{height:48vh}}
+h1.namebig .ns{text-transform:uppercase;font-size:clamp(1rem,4.5vw,1.5rem);letter-spacing:.14em}
+@media (max-width:599px){.d5 .lead-photo.face img{height:50vh}}

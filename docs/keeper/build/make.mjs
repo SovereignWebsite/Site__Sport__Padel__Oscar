@@ -183,7 +183,7 @@ ${playsBand('band')}
 
   2: () => `<section class="top">
   ${faceFig(FACE.serve, 'screen')}
-  <h1>Oscar, padel coach</h1>
+  <h1 class="namebig"><span class="nb">Oscar</span><span class="visually-hidden">, </span><span class="ns">padel coach</span></h1>
   <p>${igBtn()}</p>
   <ul class="tiles">
     <li><span class="big">${esc(P.years)}</span><span>years of coaching experience</span></li>
@@ -214,7 +214,7 @@ ${playsBand('', 'Also showing: padel plays', false)}
 
   4: () => `<section>
   ${faceFig(FACE.b, 'plate')}
-  <h1>Oscar, padel coach</h1>
+  <h1 class="namebig"><span class="nb">Oscar</span><span class="visually-hidden">, </span><span class="ns">padel coach</span></h1>
   <p class="lead">${esc(P.role)}, with ${esc(P.years_text)}. ${esc(P.tagline)}</p>
   <p>${igBtn()}</p>
   <p>${esc(c.contact.text)}</p>
@@ -227,7 +227,7 @@ ${playsBand('', 'Also showing: padel plays', false)}
   5: () => `<section class="intro">
   ${faceFig(FACE.volley, 'card')}
   <p class="kicker">Before the drills: meet the coach</p>
-  <h1>Train with Oscar</h1>
+  <h1 class="namebig"><span class="ns">Train with </span><span class="nb">Oscar</span></h1>
   <p class="lead">Padel coach and personal trainer, ${esc(P.years_text)}. Three drill cards below, one for each thing he offers.</p>
 </section>
 <section id="offer" aria-labelledby="offer-h"><h2 id="offer-h">What Oscar offers <span class="hint">Swipe for more</span></h2>
