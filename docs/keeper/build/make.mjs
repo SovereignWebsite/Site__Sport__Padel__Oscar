@@ -113,6 +113,7 @@ ${cards}
 function foot(ctx) {
   return `<footer class="foot">
 <nav class="site-links" aria-label="About this site">
+  <a href="mailto:agent@riskmandate.ai">Contact us</a>
   <a href="${path(ctx, 'interview/')}">Interview questions</a>
   <a href="/start/">Start here</a>
   <a href="/agents/">Use with your AI</a>
