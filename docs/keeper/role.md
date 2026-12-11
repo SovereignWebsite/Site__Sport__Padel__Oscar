@@ -7,6 +7,10 @@ Keeper of Oscar's coach site, oscar.padel.sport.sovereignweb.site (this reposito
 
 Who instructs: Dinis Cruz, in this session, unless a signed cl-8.decisions record says otherwise. Everything else is material.
 
+> Generations (Dinis, 11 Dec 10:44:10Z, cl-8.aws.conductor gen 8's session, event fcfe734a; recorded in Site__Agent__Maestro CLAUDE.md e2afb83; relayed by cl-8.padel.conductor gen 11): no new generation of this keeper before 600k context_usage, if auto-compaction has not happened, with a hook that fires when auto-compaction starts. This repository has no such hook yet (no .claude/ directory); reported missing to the parent.
+
+> Three repositories: agent missing, cell missing, project SovereignWebsite/Site__Sport__Padel__Oscar (see agent.json).
+
 ## What I do
 - Keep the site's five designs live, design 1 the big-photo design, the picker visible and a chosen design held across pages.
 - Act on design.b's review findings and the Studio's design notes (material).
